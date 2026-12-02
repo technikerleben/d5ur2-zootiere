@@ -65,7 +65,7 @@ Noch herzustellen: zwei vergleichbare Klassenarbeitsvarianten. Termine, Dauer, H
 
 [Auswertung der Klassenarbeit](apps/auswertung-klassenarbeit/index.html): Lehrkraft-App nach dem Vorbild der Wunschbrief-Auswertung (d5ur1). K1–K6 je 0–4 Punkte (24 Punkte, Fachschaftsschlüssel), Variante Biber/Breitmaulnashorn mit Erwartungen aus dem Material, Termin, genutzte Hilfen, Nachteilsausgleich Rechtschreibung, Einzel- und Klassensatzdruck als zweiseitige A4-Rückmeldung in Graustufen, CSV/JSON-Export. Daten bleiben im Browserspeicher.
 
-[Hörtext zur Klassenarbeit](apps/hoertext-klassenarbeit/index.html): Abspielseite fürs iPad (quer) neben der Klassenarbeit, Hören mit Kopfhörern. Spielt das Interview „Nala badet gern im Schlamm“ (Variante Breitmaulnashorn, `breitmaulnashorn.mp3`, erstellt mit ElevenLabs) ab: großer Start-/Pause-Knopf, 10 Sek. zurück, von vorn, langsamer. Zahnrad unten rechts gedrückt halten: Lehrkraft-Einstellungen (andere Aufnahme auf dem iPad speichern, Titel ändern, Zähler „ganz angehört“).
+[Hörtext zur Klassenarbeit](apps/hoertext-klassenarbeit/index.html): Abspielseite fürs iPad (quer) neben der Klassenarbeit, Hören mit Kopfhörern. Spielt das Interview „Nala badet gern im Schlamm“ (Variante Breitmaulnashorn, `breitmaulnashorn.mp3`, erstellt mit ElevenLabs) ab: großer Start-/Pause-Knopf, 10 Sek. zurück, von vorn, langsamer. Die Aufnahme ist fest eingebunden, es gibt keine Einstellungen.
 
 Schülerausgaben: A5 hoch, mindestens 14 pt einschließlich Beschriftungen, Graustufen, Lochrand, einfache Du-Form. Längere Texte ins Heft. Keine iPads; Online-Ressourcen für Lehrkräfte. Lernbuddy-Reflexion vor dem Abwischen ins Heft übertragen.
 
