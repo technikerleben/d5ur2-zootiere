@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Hörtext Klassenarbeit</title>
+<style>
+/* VOICE: ruhig und klar, prüfungstauglich – nichts lenkt vom Hören ab
+   IDEA: ein einfaches Abspielgerät, das neben dem Arbeitsblatt liegt
+   PICTURE: der große runde Abspielknopf mit Fortschrittsring
+   COLOUR and TYPE: HBG-SRL-Farben (Schieferblau, Rostorange, Salbeigrün), Systemschrift
+   LAYOUT: Querformat zweispaltig (Hinweise | Player), schmal gestapelt */
+:root{
+  --col-slate-dark:#2C3D4C;--col-slate:#3E5668;--col-slate-mid:#6A8599;--col-slate-pale:#D0DCE6;--col-slate-ghost:#EEF3F7;
+  --col-rust-dark:#9E4E22;--col-rust:#D97A4A;--col-rust-pale:#F5DDD1;
+  --col-sage-dark:#4D8B3F;--col-sage:#7DBB6F;--col-sage-pale:#DDF0D8;
+  --col-warning:#C17B00;--col-warning-pale:#FFF3CC;--col-warning-text:#5C4400;
+  --col-bg:#F5F4F1;--col-white:#FFFFFF;--col-text:#1E2A35;--col-text-muted:#5A6A78;--col-border:#D4D0C8;
+  --col-disabled-bg:#EBEBEA;--col-disabled-text:#7A7672;--col-focus:#3E5668;--col-shadow:rgba(62,86,104,.12);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{font:18px/1.5 -apple-system,'Helvetica Neue',Arial,sans-serif;background:var(--col-bg);color:var(--col-text);
+  display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+:focus-visible{outline:3px solid var(--col-focus);outline-offset:3px;border-radius:6px}
+header{background:var(--col-slate);color:#fff;padding:14px max(4vw,20px);display:flex;justify-content:space-between;align-items:center;gap:16px}
+header h1{font-size:1.5rem;line-height:1.2;font-weight:700;text-wrap:balance}
+header .meta{font-size:.9rem;color:var(--col-slate-pale)}
+.mark{font-weight:800;font-size:1.3rem;white-space:nowrap}.mark span{color:#EBA882;font-size:.8rem;margin-left:4px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;padding:24px max(4vw,20px);max-width:1100px;width:100%;margin:0 auto;align-items:stretch}
+.card{background:var(--col-white);border-radius:16px;box-shadow:0 2px 10px var(--col-shadow);padding:24px}
+.hint h2{font-size:1.2rem;margin-bottom:12px}
+.hint ol{list-style:none;display:grid;gap:14px}
+.hint li{display:flex;gap:12px;align-items:flex-start}
+.hint .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--col-slate-pale);color:var(--col-slate-dark);display:grid;place-items:center;font-weight:700}
+.count{margin-top:20px;padding:10px 14px;border-left:4px solid var(--col-sage-dark);background:var(--col-sage-pale);border-radius:0 8px 8px 0;color:#2D5C25;font-size:.95rem}
+.player{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.ring{position:relative;width:min(240px,46vw);aspect-ratio:1}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .bg{stroke:var(--col-slate-pale)}
+.ring .fg{stroke:var(--col-rust);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.play{position:absolute;inset:18px;border-radius:50%;border:none;background:var(--col-rust-dark);color:#fff;cursor:pointer;
+  display:grid;place-items:center;box-shadow:0 6px 18px rgba(158,78,34,.35);transition:background .2s,transform .1s}
+.play:active{transform:scale(.97);background:#7D3C18}
+.play svg{width:42%;height:42%;position:static;transform:none;fill:#fff}
+.play:disabled{background:var(--col-disabled-bg);box-shadow:none;cursor:not-allowed}
+.play:disabled svg{fill:var(--col-disabled-text)}
+.status{font-size:1.15rem;font-weight:600;color:var(--col-slate-dark);text-align:center;min-height:1.6em}
+.bar{width:100%;max-width:520px}
+.bar input{width:100%;height:44px;accent-color:var(--col-rust-dark);cursor:pointer}
+.times{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;color:var(--col-text-muted);font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{min-height:56px;min-width:56px;padding:10px 20px;border-radius:12px;border:2px solid var(--col-slate);background:var(--col-white);
+  color:var(--col-slate);font:600 1.05rem/1.2 inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s}
+.btn:active{background:var(--col-slate-ghost)}
+.btn[aria-pressed=true]{background:var(--col-slate);color:#fff}
+.btn:disabled{border-color:var(--col-disabled-bg);color:var(--col-disabled-text);cursor:not-allowed}
+.btn svg{width:22px;height:22px;fill:currentColor;flex:none}
+.empty{display:none;border-left:4px solid var(--col-warning);background:var(--col-warning-pale);color:var(--col-warning-text);padding:12px 16px;border-radius:0 8px 8px 0;max-width:520px;font-size:1rem}
+body.leer .empty{display:block}
+.gear{position:fixed;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;border:1px solid var(--col-border);background:var(--col-white);
+  color:var(--col-text-muted);cursor:pointer;display:grid;place-items:center;opacity:.55;touch-action:none}
+.gear svg{width:24px;height:24px;fill:currentColor}
+.gear.halten{opacity:1;box-shadow:0 0 0 6px var(--col-slate-pale)}
+.tip{position:fixed;right:68px;bottom:22px;font-size:.85rem;color:var(--col-text-muted);background:var(--col-white);padding:4px 10px;border-radius:8px;box-shadow:0 2px 8px var(--col-shadow);display:none}
+.overlay{position:fixed;inset:0;background:rgba(30,42,53,.55);display:none;place-items:center;padding:20px;z-index:10}
+.overlay.offen{display:grid}
+.panel{background:var(--col-white);border-radius:16px;padding:24px;width:min(560px,100%);display:grid;gap:16px;-webkit-user-select:text;user-select:text}
+.panel h2{font-size:1.3rem}
+.panel label{font-weight:600;font-size:.95rem;display:grid;gap:6px}
+.panel input[type=text]{font:16px inherit;font-family:inherit;padding:10px 14px;border:2px solid var(--col-border);border-radius:8px}
+.panel input[type=file]{font-size:16px}
+.panel .info{font-size:.95rem;color:var(--col-text-muted)}
+.btn-p{background:var(--col-rust-dark);border-color:var(--col-rust-dark);color:#fff}
+@media(max-width:760px){main{grid-template-columns:1fr}.hint{order:2}header h1{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="leer">
+<header>
+  <div>
+    <h1 id="titel">Interview: Nala badet gern im Schlamm</h1>
+    <div class="meta" id="untertitel">Hörtext zur Klassenarbeit · Das Breitmaulnashorn</div>
+  </div>
+  <div class="mark">HBG<span>Deutsch 5</span></div>
+</header>
+
+<main>
+  <section class="card hint" aria-labelledby="h-hint">
+    <h2 id="h-hint">So hörst du den Text</h2>
+    <ol>
+      <li><span class="n">1</span><span>Setze die Kopfhörer auf.</span></li>
+      <li><span class="n">2</span><span>Tippe auf den großen Knopf. Das Interview startet.</span></li>
+      <li><span class="n">3</span><span>Lies im Interview auf deinem Blatt mit.</span></li>
+      <li><span class="n">4</span><span>Du hast etwas nicht verstanden? Tippe auf <b>10 Sek. zurück</b>.</span></li>
+      <li><span class="n">5</span><span>Die Lautstärke stellst du mit den Tasten am iPad ein.</span></li>
+    </ol>
+    <p class="count" id="zaehler" hidden></p>
+  </section>
+
+  <section class="card player" aria-label="Abspieler">
+    <div class="ring">
+      <svg viewBox="0 0 220 220" aria-hidden="true"><circle class="bg" cx="110" cy="110" r="100"/><circle class="fg" id="ringFg" cx="110" cy="110" r="100"/></svg>
+      <button class="play" id="play" aria-label="Abspielen" disabled>
+        <svg viewBox="0 0 24 24" id="icoPlay"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+        <svg viewBox="0 0 24 24" id="icoPause" hidden><rect x="6" y="5" width="4.5" height="14" rx="1.2"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.2"/></svg>
+      </button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite">Bereit</p>
+    <div class="bar">
+      <input type="range" id="pos" min="0" max="100" step="0.1" value="0" aria-label="Stelle im Hörtext" disabled>
+      <div class="times"><span id="tNow">0:00</span><span id="tAll">0:00</span></div>
+    </div>
+    <div class="row">
+      <button class="btn" id="zurueck" disabled><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>10 Sek. zurück</button>
+      <button class="btn" id="vorn" disabled><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM10 12l9-6.5v13z"/></svg>Von vorn</button>
+      <button class="btn" id="langsam" aria-pressed="false" disabled><svg viewBox="0 0 24 24"><path d="M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 16a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm.75-11h-1.5v5.3l4.5 2.7.75-1.25-3.75-2.2z"/></svg>Langsamer</button>
+    </div>
+    <p class="empty" id="leer">Noch keine Aufnahme geladen. Lehrkraft: Zahnrad unten rechts antippen.</p>
+  </section>
+</main>
+
+<button class="gear" id="gear" aria-label="Einstellungen für Lehrkräfte (gedrückt halten)">
+  <svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+</button>
+<div class="tip" id="tip">Gedrückt halten …</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="h-panel">
+  <div class="panel">
+    <h2 id="h-panel">Einstellungen für Lehrkräfte</h2>
+    <label>Aufnahme wählen (MP3, M4A, WAV)
+      <input type="file" id="datei" accept="audio/*,.mp3,.m4a,.wav">
+    </label>
+    <p class="info" id="dateiInfo">Keine Aufnahme gespeichert.</p>
+    <label>Titel oben auf der Seite
+      <input type="text" id="titelEin" maxlength="80">
+    </label>
+    <label>Zeile darunter
+      <input type="text" id="untertitelEin" maxlength="100">
+    </label>
+    <p class="info">Die Aufnahme bleibt nur auf diesem iPad gespeichert. Tipp: Mit „Geführter Zugriff“ (iPad-Bedienungshilfen) bleibt das Kind auf dieser Seite.</p>
+    <div class="row" style="justify-content:flex-start">
+      <button class="btn btn-p" id="fertig">Fertig</button>
+      <button class="btn" id="reset">Zähler auf 0</button>
+      <button class="btn" id="entfernen">Aufnahme entfernen</button>
+    </div>
+  </div>
+</div>
+
+<audio id="audio" preload="auto"></audio>
+
+<script>
+{
+  /* Optional: Liegt eine Audiodatei mit diesem Namen neben der Seite, wird sie automatisch geladen. */
+  const AUDIO_DATEI = 'breitmaulnashorn.mp3';
+  const KEY = 'hbg_hoertext_';
+  const $ = id => document.getElementById(id);
+  const audio = $('audio'), play = $('play'), pos = $('pos'), ring = $('ringFg');
+  const U = 2 * Math.PI * 100;
+  ring.style.strokeDasharray = U; ring.style.strokeDashoffset = U;
+  let objUrl = null, wakeLock = null, bereit = false;
+
+  const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(KEY + k); localStorage.setItem(KEY + k, v); } catch (e) { return null; } };
+
+  /* IndexedDB: Aufnahme dauerhaft auf diesem Gerät */
+  const idb = () => new Promise((res, rej) => { const r = indexedDB.open('hbg-hoertext', 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const tx = (mode, fn) => idb().then(db => new Promise((res, rej) => { const t = db.transaction('f', mode); const q = fn(t.objectStore('f')); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }));
+  const idbGet = () => tx('readonly', s => s.get('audio'));
+  const idbPut = v => tx('readwrite', s => s.put(v, 'audio'));
+  const idbDel = () => tx('readwrite', s => s.delete('audio'));
+
+  const fmt = s => { if (!isFinite(s)) s = 0; s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const setStatus = t => { $('status').textContent = t; };
+  const steuerung = an => { [play, pos, $('zurueck'), $('vorn'), $('langsam')].forEach(b => b.disabled = !an); document.body.classList.toggle('leer', !an); };
+
+  function zaehlerZeigen() {
+    const n = parseInt(ls('zaehler') || '0', 10);
+    $('zaehler').hidden = n === 0;
+    $('zaehler').textContent = '✓ Ganz angehört: ' + n + (n === 1 ? '-mal' : '-mal');
+  }
+
+  function quelle(src, name) {
+    bereit = false;
+    audio.src = src; audio.load();
+    $('dateiInfo').textContent = name ? 'Gespeichert: ' + name : 'Keine Aufnahme gespeichert.';
+  }
+
+  async function laden() {
+    try {
+      const d = await idbGet();
+      if (d && d.buf) {
+        objUrl = URL.createObjectURL(new Blob([d.buf], { type: d.type || 'audio/mpeg' }));
+        quelle(objUrl, d.name); return;
+      }
+    } catch (e) {}
+    quelle(AUDIO_DATEI, '');
+    $('dateiInfo').textContent = 'Keine eigene Aufnahme gespeichert.';
+  }
+
+  audio.addEventListener('loadedmetadata', () => {
+    bereit = true; steuerung(true);
+    pos.max = isFinite(audio.duration) ? audio.duration : 0;
+    $('tAll').textContent = fmt(audio.duration);
+    setStatus('Bereit. Tippe auf den Knopf.');
+  });
+  audio.addEventListener('error', () => {
+    if (!audio.getAttribute('src')) return;
+    steuerung(false); setStatus('Keine Aufnahme');
+  });
+  audio.addEventListener('timeupdate', () => {
+    const d = audio.duration, t = audio.currentTime;
+    if (!pos.dataset.zieht) pos.value = t;
+    $('tNow').textContent = fmt(t);
+    ring.style.strokeDashoffset = isFinite(d) && d > 0 ? U * (1 - t / d) : U;
+  });
+  audio.addEventListener('play', async () => {
+    $('icoPlay').hidden = true; $('icoPause').hidden = false;
+    play.setAttribute('aria-label', 'Anhalten'); setStatus('Läuft …');
+    try { wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
+  });
+  audio.addEventListener('pause', () => {
+    $('icoPlay').hidden = false; $('icoPause').hidden = true;
+    play.setAttribute('aria-label', 'Abspielen');
+    if (!audio.ended) setStatus('Angehalten. Tippe zum Weiterhören.');
+    try { wakeLock && wakeLock.release(); } catch (e) {} wakeLock = null;
+  });
+  audio.addEventListener('ended', () => {
+    ls('zaehler', String(parseInt(ls('zaehler') || '0', 10) + 1)); zaehlerZeigen();
+    setStatus('Fertig. Tippe, um noch einmal zu hören.');
+  });
+
+  play.addEventListener('click', () => {
+    if (!bereit) return;
+    if (audio.paused) { if (audio.ended) audio.currentTime = 0; audio.play().catch(() => setStatus('Bitte noch einmal tippen.')); }
+    else audio.pause();
+  });
+  $('zurueck').addEventListener('click', () => { audio.currentTime = Math.max(0, audio.currentTime - 10); });
+  $('vorn').addEventListener('click', () => { audio.currentTime = 0; if (audio.paused) audio.play().catch(() => {}); });
+  $('langsam').addEventListener('click', e => {
+    const an = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', an);
+    audio.playbackRate = an ? 0.85 : 1;
+  });
+  pos.addEventListener('input', () => { pos.dataset.zieht = '1'; $('tNow').textContent = fmt(+pos.value); });
+  pos.addEventListener('change', () => { audio.currentTime = +pos.value; delete pos.dataset.zieht; });
+  document.addEventListener('keydown', e => { if (e.code === 'Space' && !$('overlay').classList.contains('offen') && e.target.tagName !== 'INPUT') { e.preventDefault(); play.click(); } });
+
+  /* Lehrkraft-Bereich: gedrückt halten (ohne Aufnahme genügt Antippen) */
+  const gear = $('gear'); let haltTimer = null;
+  const oeffnen = () => {
+    $('titelEin').value = $('titel').textContent; $('untertitelEin').value = $('untertitel').textContent;
+    $('overlay').classList.add('offen'); audio.pause();
+  };
+  gear.addEventListener('pointerdown', () => {
+    if (!bereit) return;
+    gear.classList.add('halten'); $('tip').style.display = 'block';
+    haltTimer = setTimeout(() => { ende(); oeffnen(); }, 1500);
+  });
+  const ende = () => { clearTimeout(haltTimer); gear.classList.remove('halten'); $('tip').style.display = 'none'; };
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => gear.addEventListener(ev, ende));
+  gear.addEventListener('click', () => { if (!bereit) oeffnen(); });
+  gear.addEventListener('contextmenu', e => e.preventDefault());
+
+  $('datei').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    if (objUrl) URL.revokeObjectURL(objUrl);
+    objUrl = URL.createObjectURL(f); quelle(objUrl, f.name);
+    try { await idbPut({ buf: await f.arrayBuffer(), type: f.type, name: f.name }); }
+    catch (err) { $('dateiInfo').textContent = 'Geladen: ' + f.name + ' (konnte nicht dauerhaft gespeichert werden)'; }
+  });
+  $('fertig').addEventListener('click', () => {
+    const t = $('titelEin').value.trim(), u = $('untertitelEin').value.trim();
+    if (t) { $('titel').textContent = t; ls('titel', t); }
+    $('untertitel').textContent = u; ls('untertitel', u);
+    $('overlay').classList.remove('offen');
+  });
+  $('reset').addEventListener('click', () => { ls('zaehler', '0'); zaehlerZeigen(); });
+  $('entfernen').addEventListener('click', async () => {
+    try { await idbDel(); } catch (e) {}
+    if (objUrl) URL.revokeObjectURL(objUrl); objUrl = null;
+    audio.removeAttribute('src'); audio.load(); bereit = false;
+    steuerung(false); setStatus('Keine Aufnahme'); $('dateiInfo').textContent = 'Keine Aufnahme gespeichert.';
+    ring.style.strokeDashoffset = U; $('tNow').textContent = $('tAll').textContent = '0:00';
+  });
+
+  const t = ls('titel'), u = ls('untertitel');
+  if (t) $('titel').textContent = t;
+  if (u !== null) $('untertitel').textContent = u;
+  zaehlerZeigen(); steuerung(false); setStatus('Lade Aufnahme …');
+  laden();
+}
+</script>
+</body>
+</html>
