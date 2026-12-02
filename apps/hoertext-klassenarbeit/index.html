@@ -29,12 +29,13 @@ header{background:var(--col-slate);color:#fff;padding:14px max(4vw,20px);display
 header h1{font-size:1.5rem;line-height:1.2;font-weight:700;text-wrap:balance}
 header .meta{font-size:.9rem;color:var(--col-slate-pale)}
 .mark{font-weight:800;font-size:1.3rem;white-space:nowrap}.mark span{color:#EBA882;font-size:.8rem;margin-left:4px}
-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;padding:24px max(4vw,20px);max-width:1100px;width:100%;margin:0 auto;align-items:stretch}
+main{flex:1;display:flex;flex-direction:column;gap:20px;padding:20px max(4vw,20px) 28px;max-width:900px;width:100%;margin:0 auto}
+.vol{display:flex;align-items:center;gap:18px;align-self:flex-start;background:var(--col-rust-pale);border-radius:14px;padding:12px 20px 12px 14px}
+.vol svg{width:150px;flex:none;overflow:visible}
+.vol h2{font-size:1.15rem;color:var(--col-rust-dark)}
+.vol p{font-size:1.05rem;max-width:34ch}
+.player{flex:1}
 .card{background:var(--col-white);border-radius:16px;box-shadow:0 2px 10px var(--col-shadow);padding:24px}
-.hint h2{font-size:1.2rem;margin-bottom:12px}
-.hint ol{list-style:none;display:grid;gap:14px}
-.hint li{display:flex;gap:12px;align-items:flex-start}
-.hint .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--col-slate-pale);color:var(--col-slate-dark);display:grid;place-items:center;font-weight:700}
 .player{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 .ring{position:relative;width:min(240px,46vw);aspect-ratio:1}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
@@ -45,6 +46,7 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);ga
   display:grid;place-items:center;box-shadow:0 6px 18px rgba(158,78,34,.35);transition:background .2s,transform .1s}
 .play:active{transform:scale(.97);background:#7D3C18}
 .play svg{width:42%;height:42%;position:static;transform:none;fill:#fff}
+.play svg[hidden]{display:none}
 .play:disabled{background:var(--col-disabled-bg);box-shadow:none;cursor:not-allowed}
 .play:disabled svg{fill:var(--col-disabled-text)}
 .status{font-size:1.15rem;font-weight:600;color:var(--col-slate-dark);text-align:center;min-height:1.6em}
@@ -58,7 +60,7 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);ga
 .btn[aria-pressed=true]{background:var(--col-slate);color:#fff}
 .btn:disabled{border-color:var(--col-disabled-bg);color:var(--col-disabled-text);cursor:not-allowed}
 .btn svg{width:22px;height:22px;fill:currentColor;flex:none}
-@media(max-width:760px){main{grid-template-columns:1fr}.hint{order:2}header h1{font-size:1.25rem}}
+@media(max-width:600px){.vol svg{width:110px}header h1{font-size:1.25rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -72,15 +74,19 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);ga
 </header>
 
 <main>
-  <section class="card hint" aria-labelledby="h-hint">
-    <h2 id="h-hint">So hörst du den Text</h2>
-    <ol>
-      <li><span class="n">1</span><span>Setze die Kopfhörer auf.</span></li>
-      <li><span class="n">2</span><span>Tippe auf den großen Knopf. Das Interview startet.</span></li>
-      <li><span class="n">3</span><span>Lies im Interview auf deinem Blatt mit.</span></li>
-      <li><span class="n">4</span><span>Du hast etwas nicht verstanden? Tippe auf <b>10 Sek. zurück</b>.</span></li>
-      <li><span class="n">5</span><span>Die Lautstärke stellst du mit den Tasten am iPad ein.</span></li>
-    </ol>
+  <section class="vol" aria-label="Lautstärke">
+    <svg viewBox="0 0 220 150" aria-hidden="true">
+      <rect x="10" y="24" width="200" height="120" rx="14" fill="#fff" stroke="#3E5668" stroke-width="4"/>
+      <rect x="22" y="34" width="176" height="96" rx="5" fill="#EEF3F7"/>
+      <ellipse cx="57" cy="17" rx="44" ry="12" fill="none" stroke="#9E4E22" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <rect x="22" y="11" width="30" height="11" rx="4" fill="#9E4E22"/>
+      <rect x="62" y="11" width="30" height="11" rx="4" fill="#9E4E22"/>
+      <g fill="#3E5668"><path d="M88 70h12l14-11v38l-14-11H88z"/><path d="M122 66a14 14 0 0 1 0 24" fill="none" stroke="#3E5668" stroke-width="4" stroke-linecap="round"/><path d="M130 58a25 25 0 0 1 0 40" fill="none" stroke="#3E5668" stroke-width="4" stroke-linecap="round"/></g>
+    </svg>
+    <div>
+      <h2>Lautstärke</h2>
+      <p>Die Tasten für die Lautstärke sind <b>oben links</b> am iPad. Drücke sie, bis du gut hörst.</p>
+    </div>
   </section>
 
   <section class="card player" aria-label="Abspieler">
