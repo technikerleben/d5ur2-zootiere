@@ -86,25 +86,25 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);ga
   <section class="card player" aria-label="Abspieler">
     <div class="ring">
       <svg viewBox="0 0 220 220" aria-hidden="true"><circle class="bg" cx="110" cy="110" r="100"/><circle class="fg" id="ringFg" cx="110" cy="110" r="100"/></svg>
-      <button class="play" id="play" aria-label="Abspielen" disabled>
+      <button class="play" id="play" aria-label="Abspielen">
         <svg viewBox="0 0 24 24" id="icoPlay"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
         <svg viewBox="0 0 24 24" id="icoPause" hidden><rect x="6" y="5" width="4.5" height="14" rx="1.2"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.2"/></svg>
       </button>
     </div>
     <p class="status" id="status" role="status" aria-live="polite">Bereit</p>
     <div class="bar">
-      <input type="range" id="pos" min="0" max="100" step="0.1" value="0" aria-label="Stelle im Hörtext" disabled>
+      <input type="range" id="pos" min="0" max="100" step="0.1" value="0" aria-label="Stelle im Hörtext">
       <div class="times"><span id="tNow">0:00</span><span id="tAll">0:00</span></div>
     </div>
     <div class="row">
-      <button class="btn" id="zurueck" disabled><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>10 Sek. zurück</button>
-      <button class="btn" id="vorn" disabled><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM10 12l9-6.5v13z"/></svg>Von vorn</button>
-      <button class="btn" id="langsam" aria-pressed="false" disabled><svg viewBox="0 0 24 24"><path d="M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 16a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm.75-11h-1.5v5.3l4.5 2.7.75-1.25-3.75-2.2z"/></svg>Langsamer</button>
+      <button class="btn" id="zurueck"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>10 Sek. zurück</button>
+      <button class="btn" id="vorn"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM10 12l9-6.5v13z"/></svg>Von vorn</button>
+      <button class="btn" id="langsam" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 16a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm.75-11h-1.5v5.3l4.5 2.7.75-1.25-3.75-2.2z"/></svg>Langsamer</button>
     </div>
   </section>
 </main>
 
-<audio id="audio" src="breitmaulnashorn.mp3" preload="auto"></audio>
+<audio id="audio" preload="auto"></audio>
 
 <script>
 {
@@ -112,22 +112,23 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);ga
   const audio = $('audio'), play = $('play'), pos = $('pos'), ring = $('ringFg');
   const U = 2 * Math.PI * 100;
   ring.style.strokeDasharray = U; ring.style.strokeDashoffset = U;
-  let wakeLock = null, bereit = false;
+  let wakeLock = null;
 
   const fmt = s => { if (!isFinite(s)) s = 0; s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const setStatus = t => { $('status').textContent = t; };
-  const steuerung = an => { [play, pos, $('zurueck'), $('vorn'), $('langsam')].forEach(b => b.disabled = !an); };
 
-  const start = () => {
-    if (bereit) return;
-    bereit = true; steuerung(true);
-    pos.max = isFinite(audio.duration) ? audio.duration : 0;
+  /* Pfad zur Aufnahme unabhängig davon, ob die Adresse mit oder ohne "/" am Ende aufgerufen wird */
+  const DATEI = 'breitmaulnashorn.mp3';
+  audio.src = location.protocol === 'file:' ? DATEI : '/apps/hoertext-klassenarbeit/' + DATEI;
+
+  const dauer = () => {
+    if (!isFinite(audio.duration)) return;
+    pos.max = audio.duration;
     $('tAll').textContent = fmt(audio.duration);
-    setStatus('Bereit. Tippe auf den Knopf.');
   };
-  audio.addEventListener('loadedmetadata', start);
-  if (audio.readyState >= 1) start();
-  audio.addEventListener('error', () => { steuerung(false); setStatus('Die Aufnahme lädt nicht. Sag deiner Lehrkraft Bescheid.'); });
+  audio.addEventListener('loadedmetadata', () => { dauer(); if (audio.paused) setStatus('Bereit. Tippe auf den Knopf.'); });
+  audio.addEventListener('durationchange', dauer);
+  audio.addEventListener('error', () => setStatus('Die Aufnahme lädt nicht. Sag deiner Lehrkraft Bescheid.'));
   audio.addEventListener('timeupdate', () => {
     const d = audio.duration, t = audio.currentTime;
     if (!pos.dataset.zieht) pos.value = t;
@@ -148,8 +149,7 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);ga
   audio.addEventListener('ended', () => setStatus('Fertig. Tippe, um noch einmal zu hören.'));
 
   play.addEventListener('click', () => {
-    if (!bereit) return;
-    if (audio.paused) { if (audio.ended) audio.currentTime = 0; audio.play().catch(() => setStatus('Bitte noch einmal tippen.')); }
+    if (audio.paused) { if (audio.ended) audio.currentTime = 0; audio.play().catch(err => setStatus(err && err.name === 'NotAllowedError' ? 'Bitte noch einmal tippen.' : 'Die Aufnahme lädt nicht. Sag deiner Lehrkraft Bescheid.')); }
     else audio.pause();
   });
   $('zurueck').addEventListener('click', () => { audio.currentTime = Math.max(0, audio.currentTime - 10); });
@@ -163,7 +163,7 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);ga
   pos.addEventListener('change', () => { audio.currentTime = +pos.value; delete pos.dataset.zieht; });
   document.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); play.click(); } });
 
-  steuerung(false); setStatus('Lade Aufnahme …');
+  setStatus('Bereit. Tippe auf den Knopf.');
 }
 </script>
 </body>
