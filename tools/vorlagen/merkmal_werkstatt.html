@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Merkmal-Werkstatt · Zootiere</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+__FONTS__
+:root{
+  --blau:#3E5668; --blau-d:#2C3D4C; --rost:#D97A4A; --rost-d:#9E4E22;
+  --gruen:#7DBB6F; --gruen-d:#4D8B3F; --bg:#F5F4F1; --text:#1E2A35; --linie:#D9D6CF;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Andika,system-ui,sans-serif;font-size:19px;line-height:1.4}
+button{font:inherit;cursor:pointer}
+.app{display:grid;grid-template-rows:auto 1fr;height:100vh}
+header{display:flex;align-items:center;gap:16px;padding:10px 20px;background:var(--blau-d);color:#fff}
+header h1{font-size:22px;margin:0;font-weight:700}
+header .tier{opacity:.85}
+header .sp{flex:1}
+header button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);border-radius:10px;padding:6px 14px}
+header button:hover{background:rgba(255,255,255,.12)}
+main{display:grid;grid-template-columns:1fr 440px;min-height:0}
+.buehne{position:relative;min-height:0;background:linear-gradient(#e7efe9,#f5f4f1)}
+.buehne canvas{display:block;width:100%;height:100%;touch-action:none}
+.buehne .tipp{position:absolute;left:16px;bottom:14px;background:rgba(255,255,255,.9);border-radius:10px;padding:6px 12px;font-size:16px;color:var(--blau-d)}
+.buehne .modellhinweis{position:absolute;left:16px;top:14px;background:rgba(255,255,255,.9);border-radius:10px;padding:6px 12px;font-size:16px}
+.panel{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--linie);background:#fff}
+.fortschritt{padding:14px 18px;border-bottom:1px solid var(--linie)}
+.balken{display:flex;gap:6px;margin-top:6px}
+.balken span{flex:1;height:14px;border-radius:7px;background:#e6e3dc}
+.balken span.voll{background:var(--gruen-d)}
+.fortschritt .klein{font-size:15px;color:#5a6670;margin-top:6px}
+.schritt{padding:16px 18px;overflow:auto;flex:1}
+.schritt h2{font-size:20px;margin:0 0 4px;color:var(--rost-d)}
+.schritt .auftrag{margin:0 0 12px}
+.optionen{display:flex;flex-direction:column;gap:10px}
+.optionen button{text-align:left;background:#fff;border:2px solid var(--blau);border-radius:12px;padding:10px 14px;color:var(--text)}
+.optionen button:hover:not(:disabled){background:#eef2f5}
+.optionen button.falsch{border-color:#bbb;color:#888;text-decoration:line-through;background:#f3f3f3}
+.optionen button.richtig{border-color:var(--gruen-d);background:#eaf5e6}
+.rueck{margin-top:12px;border-radius:12px;padding:10px 14px;display:none}
+.rueck.zeig{display:block}
+.rueck.nein{background:#fbeee6;border-left:6px solid var(--rost)}
+.rueck.ja{background:#eaf5e6;border-left:6px solid var(--gruen-d)}
+.rueck button{margin-top:8px;background:var(--rost);color:#fff;border:0;border-radius:10px;padding:6px 12px}
+.knopf{background:var(--blau);color:#fff;border:0;border-radius:12px;padding:10px 16px}
+.knopf.leise{background:#fff;color:var(--blau);border:2px solid var(--blau)}
+.speicher{border-top:1px solid var(--linie);padding:12px 18px;max-height:38%;overflow:auto;background:#fbfaf7}
+.speicher h3{margin:0 0 6px;font-size:17px;color:var(--blau-d)}
+.speicher ol{margin:0;padding-left:22px}
+.speicher li{margin-bottom:4px}
+.speicher .leer{color:#7a8590;font-size:16px}
+.chip{display:inline-block;background:#eef2f5;color:var(--blau-d);border-radius:8px;padding:1px 8px;font-size:15px;margin-left:4px}
+/* Interview */
+.interview{position:fixed;top:0;right:0;width:min(560px,100%);height:100%;background:#fff;box-shadow:-8px 0 30px rgba(0,0,0,.2);transform:translateX(105%);transition:transform .25s;z-index:20;display:flex;flex-direction:column}
+.interview.offen{transform:none}
+.interview .kopf{display:flex;align-items:center;gap:10px;padding:12px 18px;background:var(--blau);color:#fff}
+.interview .kopf h2{margin:0;font-size:20px;flex:1}
+.interview .kopf button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);border-radius:10px;padding:4px 12px}
+.interview .inhalt{padding:14px 20px;overflow:auto;font-size:18px}
+.interview .hinweis{font-size:15px;color:#5a6670}
+.interview p{margin:0 0 12px}
+.interview .frage{font-weight:700;margin-bottom:2px}
+.interview mark{background:#fde3c8;border-radius:4px;padding:1px 2px;outline:2px solid var(--rost)}
+.interview .zeile{display:inline-block;background:var(--rost-d);color:#fff;border-radius:6px;font-size:14px;padding:0 6px;margin-left:4px}
+.interview .woerter{border-top:1px solid var(--linie);padding-top:8px;font-size:16px}
+/* Start und Modal */
+.start{position:fixed;inset:0;background:var(--bg);z-index:30;overflow:auto;display:flex;align-items:center;justify-content:center}
+.start .karte{max-width:980px;padding:30px}
+.start h1{color:var(--blau-d);font-size:34px;margin:0 0 6px}
+.start .unter{font-size:20px;margin:0 0 22px}
+.start .so{background:#fff;border-radius:16px;padding:14px 20px;margin-bottom:22px;border:1px solid var(--linie)}
+.start .so ol{margin:6px 0 0;padding-left:24px}
+.tiere{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tiere button{background:#fff;border:3px solid var(--blau);border-radius:16px;padding:18px;text-align:left}
+.tiere button:hover{background:#eef2f5}
+.tiere .k{display:inline-block;background:var(--rost);color:#fff;border-radius:8px;padding:1px 10px;font-size:15px}
+.tiere .n{display:block;font-size:22px;font-weight:700;margin-top:8px;color:var(--blau-d)}
+.tiere .s{display:block;font-size:16px;color:var(--gruen-d);margin-top:4px;min-height:1.4em}
+.modal{position:fixed;inset:0;background:rgba(30,42,53,.5);z-index:40;display:none;align-items:center;justify-content:center}
+.modal.zeig{display:flex}
+.modal .box{background:#fff;border-radius:18px;max-width:640px;padding:24px 28px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal h2{margin:0 0 8px;color:var(--gruen-d);font-size:26px}
+.modal .text{background:var(--bg);border-radius:12px;padding:12px 16px;margin:12px 0}
+.modal .reihe{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.versteckt{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Merkmal-Werkstatt</h1><span class="tier" id="kopfTier"></span>
+    <span class="sp"></span>
+    <button id="btnInterview">Interview lesen</button>
+    <button id="btnStart">Anderes Tier</button>
+  </header>
+  <main>
+    <div class="buehne" id="buehne">
+      <div class="modellhinweis versteckt" id="modellhinweis"></div>
+      <div class="tipp">Ziehen: Tier drehen · Mausrad: näher/weiter · Klick: Körperteil untersuchen</div>
+    </div>
+    <aside class="panel">
+      <div class="fortschritt">
+        <div><b>Merkmale im Speicher: <span id="anzahl">0</span></b> <span class="chip">Ziel: <span id="ziel">4</span></span></div>
+        <div class="balken" id="balken"></div>
+        <div class="klein" id="detektiv"></div>
+      </div>
+      <div class="schritt" id="schritt"></div>
+      <div class="speicher">
+        <h3>Dein Merkmal-Speicher</h3>
+        <ol id="speicher"></ol>
+        <div class="leer" id="speicherLeer">Noch leer. Jeder richtige Satz landet hier.</div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<div class="interview" id="interview" aria-hidden="true">
+  <div class="kopf"><h2 id="ivTitel">Interview</h2><button id="ivZu">Schließen</button></div>
+  <div class="inhalt" id="ivInhalt"></div>
+</div>
+
+<div class="start" id="start">
+  <div class="karte">
+    <h1>Merkmal-Werkstatt</h1>
+    <p class="unter">Ein gutes Merkmal nennt den <b>Körperteil</b> und eine <b>genaue Angabe</b>: „Der Schwanz ist lang und buschig.“</p>
+    <div class="so"><b>So geht es:</b>
+      <ol>
+        <li>Dreh das Tier. Klicke auf ein <b>?</b> oder auf einen Körperteil.</li>
+        <li>Benenne den Körperteil.</li>
+        <li>Suche die Angabe aus dem Interview. Prüfe sie im Text.</li>
+        <li>Wähle den Satz, der in deinen Lexikontext passt.</li>
+      </ol>
+      Sammle vier Merkmale. Aber Vorsicht: Nicht zu jedem Körperteil steht etwas im Interview. Erfinde nichts!
+    </div>
+    <div class="tiere" id="tierwahl"></div>
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+
+<script>__THREE__</script>
+<script>
+const DATA = __DATA__;
+
+/* ---------- Hilfen ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mischen = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const gross = s => s.charAt(0).toUpperCase() + s.slice(1);
+const speicherSchluessel = 'zootiere-merkmal-werkstatt-v1';
+function ladeStand(){ try { return JSON.parse(localStorage.getItem(speicherSchluessel)) || {}; } catch(e){ return {}; } }
+function sichereStand(s){ try { localStorage.setItem(speicherSchluessel, JSON.stringify(s)); } catch(e){} }
+
+/* ---------- Zustand ---------- */
+let T = null;            // aktuelles Tier
+let geloest = {};        // teilId -> 'ok' | 'leer'
+let aktiv = null;        // aktuell untersuchtes Teil
+let welt = null;         // three.js-Szene
+
+/* ---------- Rückmeldungen ---------- */
+function rueckText(typ, eigen, teil){
+  if (eigen) return eigen;
+  const z = teil && teil.zeilen ? teil.zeilen : '';
+  switch(typ){
+    case 'z': return 'Prüfe im Interview' + (z ? ' (' + z + ')' : '') + '. Steht das dort so?';
+    case 'W': return 'Das ist eine Meinung von ' + T.person + '. Ein Merkmal kannst du am Tier prüfen.';
+    case 'V': return 'Das ist ein Vergleich aus dem Interview. Nimm nur die Sachangabe.';
+    case 'X': return 'Das gilt nur für ' + T.zootier + '. Du beschreibst alle ' + T.plural + '.';
+    case 'U': return 'Das ist eine Vermutung. Nimm nur sichere Angaben.';
+    case 'erf': return 'Das steht nicht im Interview. Erfinde nichts.';
+    case 'pron': return 'Wer oder was? Man weiß nicht, welcher Körperteil gemeint ist. Nenne ihn im Satz.';
+    case 'wo': return 'Wo am Tier? Nenne die Stelle im Satz.';
+    case 'klein': return 'Schau auf die Nomen. Nomen schreibst du groß.';
+    default: return 'Das passt noch nicht. Prüfe im Interview.';
+  }
+}
+
+/* ---------- Startseite ---------- */
+function zeigeStart(){
+  const stand = ladeStand();
+  $('#tierwahl').innerHTML = DATA.tiere.map(t => {
+    const s = stand[t.id];
+    const info = s ? (s.alle ? '✓ alles untersucht' : (s.ok >= DATA.ziel ? '✓ vier Merkmale gefunden' : '')) : '';
+    return '<button data-id="' + t.id + '"><span class="k">' + esc(t.kurz) + '</span><span class="n">' + esc(t.tier) + '</span><span class="s">' + info + '</span></button>';
+  }).join('');
+  $('#tierwahl').querySelectorAll('button').forEach(b => b.onclick = () => starteTier(b.dataset.id));
+  $('#start').classList.remove('versteckt');
+  schliesseInterview();
+}
+
+function starteTier(id){
+  T = DATA.tiere.find(t => t.id === id);
+  geloest = {}; aktiv = null;
+  $('#kopfTier').textContent = T.tier + ' · ' + T.kurz;
+  $('#start').classList.add('versteckt');
+  const mh = $('#modellhinweis');
+  if (T.hinweis){ mh.textContent = T.hinweis; mh.classList.remove('versteckt'); } else mh.classList.add('versteckt');
+  baueInterview();
+  welt.zeigeModell(T);
+  zeichneFortschritt();
+  zeichneSpeicher();
+  schrittWaehlen();
+}
+
+/* ---------- Interview ---------- */
+function baueInterview(){
+  const iv = T.iv;
+  $('#ivTitel').textContent = iv.titel;
+  let html = '<p class="hinweis">' + esc(iv.einleitung) + ' ' + esc(iv.fiktiv) + '</p>';
+  iv.paare.forEach(p => {
+    html += '<p><span class="frage">' + esc(p.frage) + '</span><br>' + p.teile.map(x =>
+      x.seg ? '<span data-seg="' + x.seg + '">' + esc(x.text) + '</span>' : esc(x.text)).join('') + '</p>';
+  });
+  if (iv.woerter && iv.woerter.length) html += '<div class="woerter"><b>Wörterhilfe:</b> ' + iv.woerter.map(w => '<b>' + esc(w[0]) + '</b> = ' + esc(w[1])).join(' · ') + '</div>';
+  $('#ivInhalt').innerHTML = html;
+}
+function oeffneInterview(segs){
+  const box = $('#ivInhalt');
+  box.querySelectorAll('mark').forEach(m => { m.replaceWith(...m.childNodes); });
+  box.querySelectorAll('.zeile').forEach(z => z.remove());
+  let erstes = null;
+  (segs || []).forEach(n => {
+    const sp = box.querySelector('[data-seg="' + n + '"]');
+    if (!sp) return;
+    const m = document.createElement('mark');
+    while (sp.firstChild) m.appendChild(sp.firstChild);
+    sp.appendChild(m);
+    const z = T.iv.zeilen[n];
+    if (z){ const b = document.createElement('span'); b.className = 'zeile'; b.textContent = z; sp.appendChild(b); }
+    if (!erstes) erstes = sp;
+  });
+  $('#interview').classList.add('offen');
+  $('#interview').setAttribute('aria-hidden', 'false');
+  if (erstes) setTimeout(() => erstes.scrollIntoView({block:'center', behavior:'smooth'}), 280);
+}
+function schliesseInterview(){ $('#interview').classList.remove('offen'); $('#interview').setAttribute('aria-hidden', 'true'); }
+
+/* ---------- Fortschritt und Speicher ---------- */
+function anzahlOk(){ return Object.values(geloest).filter(v => v === 'ok').length; }
+function zeichneFortschritt(){
+  const n = anzahlOk(), z = DATA.ziel;
+  $('#anzahl').textContent = n; $('#ziel').textContent = z;
+  $('#balken').innerHTML = Array.from({length: Math.max(z, 1)}, (_, i) => '<span class="' + (i < n ? 'voll' : '') + '"></span>').join('');
+  const leerAlle = T.teile.filter(t => t.leer).length;
+  const leerGef = Object.values(geloest).filter(v => v === 'leer').length;
+  const offen = T.teile.length - Object.keys(geloest).length;
+  $('#detektiv').textContent = 'Nichts erfunden: ' + leerGef + ' von ' + leerAlle + ' · noch ' + offen + ' Stellen offen';
+}
+function zeichneSpeicher(){
+  const saetze = T.teile.filter(t => geloest[t.id] === 'ok').map(t => t.satz);
+  $('#speicher').innerHTML = saetze.map(s => '<li>' + esc(s) + '</li>').join('');
+  $('#speicherLeer').classList.toggle('versteckt', saetze.length > 0);
+}
+
+/* ---------- Schritte ---------- */
+function schrittWaehlen(text){
+  aktiv = null; welt.markiere(null);
+  $('#schritt').innerHTML =
+    (text ? '<div class="rueck ja zeig" style="margin:0 0 14px">' + text + '</div>' : '') +
+    '<h2>Untersuche ' + esc(T.akk) + '</h2>' +
+    '<p class="auftrag">Dreh das Tier. Klicke auf ein <b>?</b> oder direkt auf einen Körperteil.</p>' +
+    '<p class="auftrag">Lege dein Interview daneben oder öffne es hier:</p>' +
+    '<button class="knopf leise" id="ivAuf">Interview lesen</button>';
+  $('#ivAuf').onclick = () => oeffneInterview([]);
+}
+
+function waehleTeil(id){
+  const teil = T.teile.find(t => t.id === id);
+  if (!teil) return;
+  schliesseInterview();
+  aktiv = teil; welt.markiere(id);
+  if (geloest[id]){
+    const fertig = geloest[id] === 'ok'
+      ? '<p>Das hast du schon untersucht:</p><div class="rueck ja zeig">' + esc(teil.satz) + '</div>'
+      : '<p>Das hast du schon untersucht:</p><div class="rueck ja zeig">Über diesen Körperteil steht nichts im Interview. Du hast nichts erfunden.</div>';
+    $('#schritt').innerHTML = '<h2>' + esc(gross(teil.name)) + '</h2>' + fertig + '<p><button class="knopf" id="weiter">Weiter untersuchen</button></p>';
+    $('#weiter').onclick = () => schrittWaehlen();
+    return;
+  }
+  frageRunde({
+    titel: 'Schritt 1 von 3 · Körperteil',
+    auftrag: 'Welcher Körperteil leuchtet?',
+    optionen: mischen([{t: gross(teil.name), ok: true}].concat(teil.falsch_namen.map(n => ({t: gross(n), fb: 'Schau genau hin: Welcher Körperteil leuchtet? Du kannst das Tier drehen.'})))),
+    weiter: () => schrittAngabe(teil)
+  });
+}
+
+function schrittAngabe(teil){
+  let opts = teil.angaben.map(a => ({t: a.t, ok: !!a.ok, fb: a.ok ? null : rueckText(a.typ, a.fb, teil), typ: a.typ}));
+  if (teil.leer) opts.push({t: 'Dazu steht nichts im Interview.', ok: true});
+  frageRunde({
+    titel: 'Schritt 2 von 3 · Angabe',
+    auftrag: 'Was steht im Interview? Ergänze: <b>' + esc(gross(teil.name)) + ' …</b>',
+    optionen: mischen(opts),
+    zeigeInterview: true,
+    teil,
+    weiter: () => {
+      if (teil.leer){
+        geloest[teil.id] = 'leer'; welt.setzeStatus(teil.id, 'leer'); nachLoesung();
+        schrittWaehlen('<b>Richtig!</b> Über diesen Körperteil steht nichts im Interview. Ein guter Tierdetektiv erfindet nichts.');
+      } else schrittSatz(teil);
+    }
+  });
+}
+
+function schrittSatz(teil){
+  const opts = [{t: teil.satz, ok: true}].concat(teil.saetze_falsch.map(s => ({t: s.t, fb: rueckText(s.typ, s.fb, teil)})));
+  frageRunde({
+    titel: 'Schritt 3 von 3 · Satz',
+    auftrag: 'Welcher Satz passt in deinen Lexikontext über <b>alle ' + esc(T.plural) + '</b>?',
+    optionen: mischen(opts),
+    weiter: () => {
+      geloest[teil.id] = 'ok'; welt.setzeStatus(teil.id, 'ok');
+      zeichneSpeicher(); nachLoesung();
+      schrittWaehlen('<b>Stark!</b> „' + esc(teil.satz) + '“ ist jetzt in deinem Speicher.');
+    }
+  });
+}
+
+function frageRunde(r){
+  $('#schritt').innerHTML =
+    '<h2>' + r.titel + '</h2><p class="auftrag">' + r.auftrag + '</p>' +
+    '<div class="optionen" id="opts"></div><div class="rueck" id="rueck"></div>' +
+    (r.zeigeInterview ? '<p><button class="knopf leise" id="ivTeil">Im Interview nachsehen</button></p>' : '');
+  if (r.zeigeInterview) $('#ivTeil').onclick = () => oeffneInterview(r.teil.seg || []);
+  const box = $('#opts');
+  r.optionen.forEach(o => {
+    const b = document.createElement('button');
+    b.textContent = o.t;
+    b.onclick = () => {
+      const rk = $('#rueck');
+      if (o.ok){
+        b.classList.add('richtig');
+        box.querySelectorAll('button').forEach(x => x.disabled = true);
+        rk.className = 'rueck ja zeig'; rk.innerHTML = '<b>Richtig!</b>';
+        setTimeout(r.weiter, 650);
+      } else {
+        b.classList.add('falsch'); b.disabled = true;
+        rk.className = 'rueck nein zeig';
+        rk.innerHTML = esc(o.fb || 'Das passt noch nicht.');
+        if (r.teil && r.teil.seg && r.teil.seg.length && ['z', 'V', 'W', 'X', 'U'].includes(o.typ)){
+          const k = document.createElement('button'); k.textContent = 'Stelle im Interview zeigen';
+          k.onclick = () => oeffneInterview(r.teil.seg); rk.appendChild(document.createElement('br')); rk.appendChild(k);
+        }
+      }
+    };
+    box.appendChild(b);
+  });
+}
+
+function nachLoesung(){
+  zeichneFortschritt();
+  const n = anzahlOk();
+  const alle = Object.keys(geloest).length === T.teile.length;
+  const stand = ladeStand();
+  stand[T.id] = {ok: Math.max(n, (stand[T.id] || {}).ok || 0), alle: alle || (stand[T.id] || {}).alle || false};
+  sichereStand(stand);
+  if (n === DATA.ziel && !alle) setTimeout(() => zeigeModal('ziel'), 700);
+  else if (alle) setTimeout(() => zeigeModal('alle'), 700);
+}
+
+function zeigeModal(art){
+  const saetze = T.teile.filter(t => geloest[t.id] === 'ok').map(t => t.satz).join(' ');
+  const titel = art === 'ziel' ? 'Vier Merkmale – geschafft!' : 'Alles untersucht!';
+  const text = art === 'ziel'
+    ? '<p>So könnte der Absatz <b>Aussehen</b> in deinem Lexikontext beginnen:</p>'
+    : '<p>Du hast jede Stelle geprüft und nichts erfunden. Dein Absatz <b>Aussehen</b>:</p>';
+  const knoepfe = art === 'ziel'
+    ? '<button class="knopf" id="mWeiter">Weiter forschen</button><button class="knopf leise" id="mStart">Anderes Tier</button>'
+    : '<button class="knopf" id="mStart">Anderes Tier</button><button class="knopf leise" id="mZu">Zurück zum Tier</button>';
+  $('#modalBox').innerHTML = '<h2>' + titel + '</h2>' + text + '<div class="text">' + esc(saetze) + '</div>' +
+    '<p>Jeder Satz nennt einen Körperteil und eine genaue Angabe aus dem Interview.</p><div class="reihe">' + knoepfe + '</div>';
+  $('#modal').classList.add('zeig');
+  const zu = () => $('#modal').classList.remove('zeig');
+  if ($('#mWeiter')) $('#mWeiter').onclick = zu;
+  if ($('#mZu')) $('#mZu').onclick = zu;
+  $('#mStart').onclick = () => { zu(); zeigeStart(); };
+}
+
+/* ---------- three.js ---------- */
+function baueWelt(container){
+  const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  container.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 100);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xb7c4a8, 1.1));
+  const sonne = new THREE.DirectionalLight(0xffffff, 1.6);
+  sonne.position.set(3, 6, 4); sonne.castShadow = true;
+  sonne.shadow.mapSize.set(1024, 1024);
+  Object.assign(sonne.shadow.camera, {left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 20});
+  scene.add(sonne);
+  const boden = new THREE.Mesh(new THREE.CircleGeometry(4.2, 48), new THREE.MeshStandardMaterial({color: 0xcfdcc0, roughness: 1}));
+  boden.rotation.x = -Math.PI / 2; boden.receiveShadow = true; scene.add(boden);
+
+  const drehteller = new THREE.Group(); scene.add(drehteller);
+  let modell = null, teile = {}, marker = {}, status = {}, markiert = null, zielAbstand = 7, abstand = 7, mitte = new THREE.Vector3(0, 1, 0);
+  let rotY = -0.55, rotX = 0.12;
+
+  function texturMarker(art, aktivm){
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const g = c.getContext('2d');
+    const farbe = art === 'ok' ? '#4D8B3F' : art === 'leer' ? '#8a96a0' : '#D97A4A';
+    if (aktivm){ g.beginPath(); g.arc(64, 64, 62, 0, 7); g.fillStyle = '#2C3D4C'; g.fill(); }
+    g.beginPath(); g.arc(64, 64, aktivm ? 50 : 56, 0, 7); g.fillStyle = farbe; g.fill();
+    g.lineWidth = 6; g.strokeStyle = '#fff'; g.stroke();
+    g.fillStyle = '#fff'; g.font = 'bold 72px Andika, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(art === 'ok' ? '✓' : art === 'leer' ? '–' : '?', 64, 68);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+  function aktualisiereMarker(id){
+    const m = marker[id]; if (!m) return;
+    m.material.map.dispose();
+    m.material.map = texturMarker(status[id], markiert === id);
+    m.material.needsUpdate = true;
+  }
+
+  function zeigeModell(tier){
+    if (modell){ drehteller.remove(modell); modell.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
+    Object.values(marker).forEach(m => { m.material.map.dispose(); m.material.dispose(); });
+    teile = {}; marker = {}; status = {}; markiert = null;
+    const bau = MODELLE[tier.modell]();
+    modell = bau.gruppe; teile = bau.teile;
+    modell.traverse(o => { if (o.isMesh){ o.castShadow = true; o.receiveShadow = true; } });
+    drehteller.add(modell);
+    const box = new THREE.Box3().setFromObject(modell);
+    const groesse = box.getSize(new THREE.Vector3()); box.getCenter(mitte);
+    const masz = Math.max(groesse.x, groesse.y, groesse.z);
+    zielAbstand = abstand = masz * (tier.modell === 'fischotter' ? 1.35 : 1.7);
+    const mGroesse = masz * 0.07;
+    tier.teile.forEach(t => {
+      const pos = bau.anker[t.id]; if (!pos) return;
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({map: texturMarker(null, false), depthTest: true, transparent: true}));
+      s.position.copy(pos); s.scale.set(mGroesse, mGroesse, 1); s.userData.teil = t.id; s.renderOrder = 2;
+      modell.add(s); marker[t.id] = s; status[t.id] = null;
+    });
+    rotY = -0.55; rotX = 0.12;
+  }
+  function markiere(id){
+    const alt = markiert; markiert = id;
+    Object.entries(teile).forEach(([tid, meshes]) => meshes.forEach(m => {
+      if (m.material && m.material.emissive) m.material.emissive.setHex(tid === id ? 0x6a3a10 : 0x000000);
+    }));
+    if (alt) aktualisiereMarker(alt);
+    if (id) aktualisiereMarker(id);
+  }
+  function setzeStatus(id, s){ status[id] = s; aktualisiereMarker(id); }
+
+  // Bedienung
+  const ray = new THREE.Raycaster(), zeiger = new THREE.Vector2();
+  let gedrueckt = false, bewegt = 0, lx = 0, ly = 0;
+  const el = renderer.domElement;
+  function treffer(ev){
+    const r = el.getBoundingClientRect();
+    zeiger.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(zeiger, camera);
+    const hits = ray.intersectObjects(modell ? modell.children : [], true);
+    for (const h of hits){
+      let o = h.object;
+      while (o && !o.userData.teil && o !== modell) o = o.parent;
+      if (o && o.userData.teil && T.teile.some(t => t.id === o.userData.teil)) return o.userData.teil;
+      if (h.object.isMesh) return null;   // verdeckt
+    }
+    return null;
+  }
+  el.addEventListener('pointerdown', e => { gedrueckt = true; bewegt = 0; lx = e.clientX; ly = e.clientY; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', e => {
+    if (gedrueckt){
+      const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
+      bewegt += Math.abs(dx) + Math.abs(dy);
+      rotY += dx * 0.01; rotX = Math.max(-0.25, Math.min(0.7, rotX + dy * 0.006));
+    } else if (modell){ el.style.cursor = treffer(e) ? 'pointer' : 'grab'; }
+  });
+  el.addEventListener('pointerup', e => { gedrueckt = false; if (bewegt < 6){ const id = treffer(e); if (id) waehleTeil(id); } });
+  el.addEventListener('wheel', e => { e.preventDefault(); abstand = Math.max(zielAbstand * 0.5, Math.min(zielAbstand * 1.5, abstand * (1 + Math.sign(e.deltaY) * 0.08))); }, {passive: false});
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape'){ schliesseInterview(); $('#modal').classList.remove('zeig'); }
+    if (e.target.tagName === 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) return;
+    if (e.key === 'ArrowLeft') rotY -= 0.15;
+    if (e.key === 'ArrowRight') rotY += 0.15;
+    if (e.key === 'ArrowUp') rotX = Math.max(-0.25, rotX - 0.1);
+    if (e.key === 'ArrowDown') rotX = Math.min(0.7, rotX + 0.1);
+  });
+
+  function groesse(){
+    const w = container.clientWidth, h = container.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / Math.max(h, 1); camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(groesse).observe(container); groesse();
+
+  const uhr = new THREE.Clock();
+  (function schleife(){
+    requestAnimationFrame(schleife);
+    const t = uhr.getElapsedTime();
+    drehteller.rotation.y += (rotY - drehteller.rotation.y) * 0.15;
+    camera.position.set(mitte.x, mitte.y + Math.sin(rotX) * abstand, mitte.z + Math.cos(rotX) * abstand);
+    camera.lookAt(mitte);
+    if (markiert && marker[markiert]){ const s = marker[markiert], b = s.userData.basis || (s.userData.basis = s.scale.x); const k = b * (1 + 0.15 * Math.sin(t * 5)); s.scale.set(k, k, 1); }
+    renderer.render(scene, camera);
+  })();
+  return {zeigeModell, markiere, setzeStatus};
+}
+
+/* ---------- Modelle (aus Grundkörpern, eigene Gestaltung) ---------- */
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+function werkzeug(){
+  const gruppe = new THREE.Group(), teile = {}, anker = {};
+  const mat = c => new THREE.MeshStandardMaterial({color: c, roughness: 0.85, flatShading: true});
+  function teil(id){ let g = gruppe.getObjectByName('teil-' + id); if (!g){ g = new THREE.Group(); g.name = 'teil-' + id; g.userData.teil = id; gruppe.add(g); teile[id] = []; } return g; }
+  function add(id, mesh){ teil(id).add(mesh); teile[id].push(mesh); return mesh; }
+  function ell(id, r, pos, c, rot){ const m = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), mat(c)); m.scale.set(r[0], r[1], r[2]); m.position.copy(pos); if (rot) m.rotation.set(rot[0], rot[1], rot[2]); return add(id, m); }
+  function glied(id, a, b, r1, r2, c){
+    const d = b.clone().sub(a), l = d.length();
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r2, r1, l, 10), mat(c));
+    m.position.copy(a.clone().add(b).multiplyScalar(0.5));
+    m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize());
+    return add(id, m);
+  }
+  function kasten(id, s, pos, c, rot){ const m = new THREE.Mesh(new THREE.BoxGeometry(s[0], s[1], s[2]), mat(c)); m.position.copy(pos); if (rot) m.rotation.set(rot[0], rot[1], rot[2]); return add(id, m); }
+  function spirale(id, start, richtung, laenge, windungen, radius, dicke, c){
+    const achse = richtung.clone().normalize();
+    const hilf = Math.abs(achse.y) < 0.9 ? V(0, 1, 0) : V(1, 0, 0);
+    const u = new THREE.Vector3().crossVectors(achse, hilf).normalize(), w = new THREE.Vector3().crossVectors(achse, u);
+    const punkte = [];
+    for (let i = 0; i <= 60; i++){
+      const f = i / 60, a = f * windungen * Math.PI * 2, rr = radius * (1 - f * 0.6);
+      punkte.push(start.clone().add(achse.clone().multiplyScalar(f * laenge)).add(u.clone().multiplyScalar(Math.cos(a) * rr)).add(w.clone().multiplyScalar(Math.sin(a) * rr)));
+    }
+    const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(punkte), 90, dicke, 8, false), mat(c));
+    return add(id, m);
+  }
+  return {gruppe, teile, anker, ell, glied, kasten, spirale, mat, add};
+}
+
+const MODELLE = {
+  elenantilope(){
+    const w = werkzeug(), FELL = 0xb9a385, DUNKEL = 0x3b3129, HELL = 0xf3efe4;
+    w.ell('koerper', [1.2, 0.62, 0.5], V(0, 1.55, 0), FELL);
+    w.ell('koerper', [0.6, 0.42, 0.44], V(0.72, 1.78, 0), FELL);           // Schulter
+    for (let i = 0; i < 6; i++){                                           // Querstreifen
+      const x = -0.3 + i * 0.13, zz = 0.5 * Math.sqrt(1 - (x / 1.2) ** 2) * 0.985;
+      [1, -1].forEach(s => w.kasten('seiten', [0.035, 0.5, 0.03], V(x, 1.62, s * zz), HELL, [s * 0.0, 0, 0]));
+    }
+    w.glied('hals', V(0.9, 1.85, 0), V(1.45, 2.4, 0), 0.26, 0.19, FELL);
+    w.ell('hals', [0.26, 0.3, 0.08], V(1.32, 1.72, 0), 0xa8916f, [0, 0, -0.5]); // Wamme
+    w.ell('kopf', [0.42, 0.21, 0.19], V(1.72, 2.42, 0), FELL, [0, 0, -0.55]);
+    w.ell('kopf', [0.13, 0.1, 0.12], V(1.98, 2.24, 0), DUNKEL);             // Maul
+    [1, -1].forEach(s => {
+      w.ell('kopf', [0.04, 0.04, 0.03], V(1.66, 2.5, s * 0.17), 0x111111);    // Auge
+      w.ell('ohren', [0.2, 0.08, 0.06], V(1.5, 2.64, s * 0.22), FELL, [0, s * 0.7, 0.5]);
+      w.spirale('hoerner', V(1.55, 2.62, s * 0.07), V(-0.35, 1, s * 0.08), 0.95, 2.2, 0.05, 0.04, DUNKEL);
+      w.glied('beine', V(0.75, 1.2, s * 0.25), V(0.72, 0.12, s * 0.25), 0.11, 0.07, FELL);
+      w.glied('beine', V(-0.75, 1.25, s * 0.25), V(-0.8, 0.12, s * 0.25), 0.13, 0.07, FELL);
+      w.glied('beine', V(0.72, 0.13, s * 0.25), V(0.72, 0.0, s * 0.25), 0.075, 0.08, DUNKEL);
+      w.glied('beine', V(-0.8, 0.13, s * 0.25), V(-0.8, 0.0, s * 0.25), 0.075, 0.08, DUNKEL);
+    });
+    w.glied('schwanz', V(-1.15, 1.75, 0), V(-1.3, 0.95, 0), 0.045, 0.035, FELL);
+    w.ell('schwanz', [0.06, 0.14, 0.06], V(-1.31, 0.85, 0), DUNKEL);
+    Object.assign(w.anker, {
+      koerper: V(-0.55, 1.35, 0.5), fell: V(-0.15, 2.25, 0.08), seiten: V(0.08, 1.95, 0.42), hals: V(1.36, 1.6, 0.18),
+      hoerner: V(1.25, 3.45, 0.15), ohren: V(1.48, 2.72, 0.34), schwanz: V(-1.33, 1.25, 0.1), beine: V(0.72, 0.6, 0.38)
+    });
+    return w;
+  },
+  hirschziegenantilope(){
+    const w = werkzeug(), SCHWARZ = 0x2a2622, WEISS = 0xf1eee8, BRAUN = 0x5a4a3c;
+    w.ell('ruecken', [0.85, 0.36, 0.29], V(0, 1.22, 0), SCHWARZ);
+    w.ell('bauch', [0.78, 0.3, 0.295], V(0, 1.08, 0), WEISS);
+    w.glied('ruecken', V(0.62, 1.32, 0), V(0.98, 1.8, 0), 0.15, 0.11, SCHWARZ);  // Hals
+    w.ell('ruecken', [0.3, 0.14, 0.13], V(1.16, 1.84, 0), SCHWARZ, [0, 0, -0.5]); // Kopf
+    w.ell('bauch', [0.1, 0.08, 0.1], V(1.36, 1.71, 0), WEISS);                   // Maul
+    [1, -1].forEach(s => {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.02, 8, 20), w.mat(WEISS));
+      ring.position.set(1.14, 1.9, s * 0.115); w.add('augen', ring);
+      w.ell('augen', [0.03, 0.03, 0.02], V(1.14, 1.9, s * 0.118), 0x111111);
+      w.ell('ohren', [0.13, 0.05, 0.04], V(1.0, 1.98, s * 0.14), SCHWARZ, [0, s * 0.6, 0.6]);
+      w.spirale('hoerner', V(1.06, 1.97, s * 0.05), V(-0.3, 1, s * 0.32), 0.85, 3.2, 0.045, 0.028, 0x2e2a26);
+      w.glied('beine', V(0.55, 0.95, s * 0.16), V(0.55, 0.05, s * 0.16), 0.07, 0.045, BRAUN);
+      w.glied('beine', V(-0.55, 0.98, s * 0.16), V(-0.6, 0.05, s * 0.16), 0.08, 0.045, BRAUN);
+      w.glied('beine', V(0.55, 0.45, s * 0.16), V(0.55, 0.05, s * 0.16), 0.047, 0.045, WEISS);
+      w.glied('beine', V(-0.6, 0.45, s * 0.16), V(-0.6, 0.05, s * 0.16), 0.047, 0.045, WEISS);
+    });
+    w.ell('deko', [0.05, 0.12, 0.05], V(-0.86, 1.15, 0), WEISS);                // Schwanz
+    Object.assign(w.anker, {
+      ruecken: V(-0.15, 1.66, 0.08), bauch: V(0.05, 0.72, 0.24), koerper: V(-0.45, 1.2, 0.34), augen: V(1.16, 1.94, 0.2),
+      hoerner: V(0.82, 2.72, 0.3), ohren: V(0.95, 2.06, 0.27), beine: V(0.45, 0.42, 0.24)
+    });
+    return w;
+  },
+  fischotter(){
+    const w = werkzeug(), FELL = 0x4b3425, HELL = 0x8f7055, NASE = 0x1a1412;
+    const k = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 1.05, 6, 14), w.mat(FELL));
+    k.rotation.z = Math.PI / 2; k.position.set(0, 0.45, 0); w.add('koerper', k);
+    w.ell('fell', [0.3, 0.15, 0.2], V(0.62, 0.36, 0), HELL);                    // heller Hals
+    w.ell('kopf', [0.3, 0.17, 0.25], V(0.92, 0.55, 0), FELL);
+    w.ell('schnauze', [0.13, 0.09, 0.13], V(1.17, 0.5, 0), HELL);
+    w.ell('schnauze', [0.04, 0.03, 0.05], V(1.29, 0.53, 0), NASE);
+    [1, -1].forEach(s => {
+      w.ell('kopf', [0.035, 0.035, 0.03], V(1.06, 0.62, s * 0.15), 0x111111);
+      w.ell('ohren', [0.045, 0.045, 0.03], V(0.8, 0.7, s * 0.19), FELL);
+      for (let i = 0; i < 3; i++) w.glied('schnauze', V(1.2, 0.5 - i * 0.02, s * 0.1), V(1.28, 0.53 - i * 0.05, s * (0.42 + i * 0.03)), 0.005, 0.003, 0xe8e2d8);
+      [0.45, -0.42].forEach(x => {
+        w.glied('beine', V(x, 0.34, s * 0.17), V(x + 0.03, 0.07, s * 0.19), 0.075, 0.06, FELL);
+        w.ell('zehen', [0.12, 0.025, 0.1], V(x + 0.08, 0.035, s * 0.2), HELL);
+      });
+    });
+    w.glied('schwanz', V(-0.75, 0.45, 0), V(-1.55, 0.18, 0), 0.15, 0.03, FELL);
+    Object.assign(w.anker, {
+      koerper: V(-0.15, 0.42, 0.33), fell: V(0.15, 0.85, 0.08), kopf: V(0.95, 0.8, 0.1), ohren: V(0.78, 0.82, 0.28),
+      schnauze: V(1.33, 0.62, 0.2), zehen: V(0.6, 0.06, 0.36), beine: V(-0.42, 0.22, 0.32), schwanz: V(-1.25, 0.42, 0.12)
+    });
+    return w;
+  }
+};
+
+/* ---------- Start ---------- */
+welt = baueWelt($('#buehne'));
+$('#btnInterview').onclick = () => T && oeffneInterview(aktiv && aktiv.seg ? aktiv.seg : []);
+$('#btnStart').onclick = zeigeStart;
+$('#ivZu').onclick = schliesseInterview;
+zeigeStart();
+</script>
+</body>
+</html>

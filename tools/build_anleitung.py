@@ -23,6 +23,7 @@ ABS = "https://raw.githack.com/technikerleben/d5ur2-zootiere/%s/" % BRANCH
 M = {
     "animation": ("Ablauf-Animation", "ausgabe/lernweg/Ablauf_Animation.html", "dig", None, ""),
     "kiosk": ("Kontroll-Kiosk", "apps/kontroll-kiosk/index.html", "dig", None, "auf dem Klassenlaptop speichern"),
+    "werkstatt": ("Merkmal-Werkstatt (Lernspiel)", "apps/merkmal-werkstatt/index.html", "dig", None, "Laptop; Merkmale mit Körperteil üben (Fischotter, Ü1, Ü2) – nach der Probearbeit bei offenem E3.2"),
     "zeilen": ("Interviews: Zeilenbelege", "ausgabe/pakete/lehrkraft/Interviews_Zeilenbelege_A4.pdf", "dig", None, "Lehrkraft: jede Textstelle mit Zeile und Einordnung"),
     "zip": ("Alle Druckpakete (ZIP)", "ausgabe/pakete/Zootiere_Druckpakete.zip", "dig", None, "Schülerpakete und Lehrkräfte-Material"),
     "in1": ("Input Etappe 1", "ausgabe/etappe1/Input_Etappe1.html", "dig", None, "Beamer"),
@@ -132,7 +133,7 @@ SCHRITTE = [
          "Wahlzeit beginnt: Projekte, Wiederholung oder Vertiefung nachholen. Unter 4 von 5 zuerst die offenen Ziele üben.",
      ],
      "druck": ["wahl", "training", "tp_otter", "tp_erd", "tp_panda"],
-     "digital": ["kiosk"]},
+     "digital": ["kiosk", "werkstatt"]},
     {"id": "ds7", "n": "7", "kurz": "Doppelstunde 7", "titel": "Klassenarbeit, früher Termin",
      "wann": "Doppelstunde 7",
      "tun": [

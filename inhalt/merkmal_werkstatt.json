@@ -1,0 +1,776 @@
+{
+  "_hinweis": "Inhalte der Merkmal-Werkstatt (Laptop-Lernspiel, three.js). Erzeugt wird apps/merkmal-werkstatt/index.html mit tools/build_merkmal_werkstatt.py. seg = Nummer der markierten Interviewstelle (Reihenfolge der [[...]] in inhalt/interviews.json); die Zeilenangabe kommt aus ausgabe/interviews/zeilen.json bzw. ausgabe/training/zeilen_training.json. Rückmeldetypen: z = falsch, im Interview prüfen · W Meinung · V Vergleich · X nur Zootier · U Vermutung · erf erfunden · pron Körperteil fehlt im Satz · wo Stelle fehlt im Satz · klein Nomen klein. Ein eigener Text in fb ersetzt die Standardrückmeldung. Keine Prüfungstiere (Waschbär, Biber, Breitmaulnashorn).",
+  "ziel": 4,
+  "tiere": [
+    {
+      "id": "fischotter",
+      "kurz": "Zum Üben",
+      "tier": "Der Fischotter",
+      "plural": "Fischotter",
+      "akk": "den Fischotter",
+      "interview": "fischotter",
+      "person": "Frau Berger",
+      "zootier": "Otto",
+      "modell": "fischotter",
+      "teile": [
+        {
+          "id": "koerper",
+          "name": "der Körper",
+          "falsch_namen": [
+            "der Hals",
+            "der Schwanz"
+          ],
+          "seg": [
+            12
+          ],
+          "angaben": [
+            {
+              "t": "lang und schmal",
+              "ok": true
+            },
+            {
+              "t": "fast wie ein Torpedo",
+              "typ": "V"
+            },
+            {
+              "t": "kurz und dick",
+              "typ": "z"
+            }
+          ],
+          "satz": "Der Körper ist lang und schmal.",
+          "saetze_falsch": [
+            {
+              "t": "Er ist lang und schmal.",
+              "typ": "pron"
+            },
+            {
+              "t": "Der körper ist lang und schmal.",
+              "typ": "klein"
+            }
+          ]
+        },
+        {
+          "id": "beine",
+          "name": "die Beine",
+          "falsch_namen": [
+            "die Ohren",
+            "der Schwanz"
+          ],
+          "seg": [
+            14
+          ],
+          "angaben": [
+            {
+              "t": "kurz",
+              "ok": true
+            },
+            {
+              "t": "lang und dünn",
+              "typ": "z"
+            },
+            {
+              "t": "richtig süß",
+              "typ": "W",
+              "fb": "„süß“ ist eine Meinung. Ein Merkmal kannst du am Tier prüfen."
+            }
+          ],
+          "satz": "Die Beine sind kurz.",
+          "saetze_falsch": [
+            {
+              "t": "Die sind dagegen richtig kurz.",
+              "typ": "pron",
+              "fb": "So spricht Frau Berger im Interview. Wer oder was ist kurz? Nenne den Körperteil."
+            },
+            {
+              "t": "Die beine sind kurz.",
+              "typ": "klein"
+            }
+          ]
+        },
+        {
+          "id": "kopf",
+          "name": "der Kopf",
+          "falsch_namen": [
+            "der Bauch",
+            "die Pfote"
+          ],
+          "seg": [
+            15
+          ],
+          "angaben": [
+            {
+              "t": "breit und flach",
+              "ok": true
+            },
+            {
+              "t": "wie ein Brett mit Nase",
+              "typ": "V"
+            },
+            {
+              "t": "rund und spitz",
+              "typ": "z"
+            }
+          ],
+          "satz": "Der Kopf ist breit und flach.",
+          "saetze_falsch": [
+            {
+              "t": "Der Kopf ist wie ein Brett mit Nase.",
+              "typ": "V"
+            },
+            {
+              "t": "Der kopf ist breit und flach.",
+              "typ": "klein"
+            }
+          ]
+        },
+        {
+          "id": "ohren",
+          "name": "die Ohren",
+          "falsch_namen": [
+            "die Augen",
+            "die Nase"
+          ],
+          "seg": [
+            17
+          ],
+          "angaben": [
+            {
+              "t": "klein",
+              "ok": true
+            },
+            {
+              "t": "groß und spitz",
+              "typ": "z"
+            },
+            {
+              "t": "lustig",
+              "typ": "W",
+              "fb": "„lustig“ ist eine Meinung. Wie groß sind die Ohren?"
+            }
+          ],
+          "satz": "Die Ohren sind klein.",
+          "saetze_falsch": [
+            {
+              "t": "Die sind ganz klein.",
+              "typ": "pron",
+              "fb": "So spricht Frau Berger im Interview. Wer oder was ist klein? Nenne den Körperteil."
+            },
+            {
+              "t": "Die ohren sind klein.",
+              "typ": "klein"
+            }
+          ]
+        },
+        {
+          "id": "fell",
+          "name": "das Fell",
+          "falsch_namen": [
+            "die Haut",
+            "die Federn"
+          ],
+          "seg": [
+            22,
+            23
+          ],
+          "angaben": [
+            {
+              "t": "sehr dicht, oben dunkelbraun, am Hals heller",
+              "ok": true
+            },
+            {
+              "t": "graubraun mit dunklen Ringen",
+              "typ": "z"
+            },
+            {
+              "t": "so weich, dass man es streicheln will",
+              "typ": "erf",
+              "fb": "Das fragt die Reporterin nur. Ob das Fell weich ist, steht nicht im Interview. Prüfe die Stelle."
+            }
+          ],
+          "satz": "Das Fell ist sehr dicht und oben dunkelbraun.",
+          "saetze_falsch": [
+            {
+              "t": "Es ist sehr dicht und oben dunkelbraun.",
+              "typ": "pron"
+            },
+            {
+              "t": "Ottos Fell ist sehr dicht und oben dunkelbraun.",
+              "typ": "X"
+            }
+          ]
+        },
+        {
+          "id": "schnauze",
+          "name": "die Schnauze",
+          "falsch_namen": [
+            "der Schwanz",
+            "das Ohr"
+          ],
+          "seg": [
+            24
+          ],
+          "angaben": [
+            {
+              "t": "lange Tasthaare",
+              "ok": true
+            },
+            {
+              "t": "kurze Stoppeln",
+              "typ": "z"
+            },
+            {
+              "t": "ein toller Schwimmer",
+              "typ": "W",
+              "fb": "„toll“ ist eine Meinung. Und was hat das mit der Schnauze zu tun? Schau im Interview nach."
+            }
+          ],
+          "satz": "An der Schnauze hat der Fischotter lange Tasthaare.",
+          "saetze_falsch": [
+            {
+              "t": "Er hat lange Tasthaare.",
+              "typ": "wo"
+            },
+            {
+              "t": "An der schnauze hat der Fischotter lange tasthaare.",
+              "typ": "klein"
+            }
+          ]
+        },
+        {
+          "id": "zehen",
+          "name": "die Zehen",
+          "falsch_namen": [
+            "die Ohren",
+            "der Kopf"
+          ],
+          "seg": [
+            26
+          ],
+          "angaben": [
+            {
+              "t": "Schwimmhäute zwischen den Zehen",
+              "ok": true
+            },
+            {
+              "t": "lange, spitze Krallen",
+              "typ": "z"
+            },
+            {
+              "t": "ein toller Schwimmer",
+              "typ": "W"
+            }
+          ],
+          "satz": "Zwischen den Zehen hat der Fischotter Schwimmhäute.",
+          "saetze_falsch": [
+            {
+              "t": "Er hat Schwimmhäute.",
+              "typ": "wo"
+            },
+            {
+              "t": "Der Fischotter ist ein toller Schwimmer.",
+              "typ": "W"
+            }
+          ]
+        },
+        {
+          "id": "schwanz",
+          "name": "der Schwanz",
+          "falsch_namen": [
+            "der Hals",
+            "das Bein"
+          ],
+          "leer": true,
+          "angaben": [
+            {
+              "t": "lang und buschig",
+              "typ": "erf",
+              "fb": "Im Interview steht nur, dass der Schwanz zur Länge dazukommt. Wie er aussieht, steht dort nicht."
+            },
+            {
+              "t": "kurz und flach",
+              "typ": "erf",
+              "fb": "Im Interview steht nur, dass der Schwanz zur Länge dazukommt. Wie er aussieht, steht dort nicht."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elenantilope",
+      "kurz": "Ü1",
+      "tier": "Die Elenantilope",
+      "plural": "Elenantilopen",
+      "akk": "die Elenantilope",
+      "interview": "elenantilope",
+      "person": "Frau Demir",
+      "zootier": "Kito",
+      "modell": "elenantilope",
+      "teile": [
+        {
+          "id": "koerper",
+          "name": "der Körper",
+          "falsch_namen": [
+            "der Hals",
+            "das Bein"
+          ],
+          "seg": [
+            6
+          ],
+          "angaben": [
+            {
+              "t": "groß und massig",
+              "ok": true
+            },
+            {
+              "t": "klein und zierlich",
+              "typ": "z"
+            },
+            {
+              "t": "so groß wie eine Kuh",
+              "typ": "X",
+              "fb": "Dass Kito für eine Kuh gehalten wird, erzählt Frau Demir über Kito. Das ist kein Merkmal aller Elenantilopen."
+            }
+          ],
+          "satz": "Der Körper ist groß und massig.",
+          "saetze_falsch": [
+            {
+              "t": "Er ist groß und massig.",
+              "typ": "pron"
+            },
+            {
+              "t": "Kitos Körper ist groß und massig.",
+              "typ": "X"
+            }
+          ]
+        },
+        {
+          "id": "fell",
+          "name": "das Fell",
+          "falsch_namen": [
+            "die Haut",
+            "die Mähne"
+          ],
+          "seg": [
+            7
+          ],
+          "angaben": [
+            {
+              "t": "hellbraun bis grau",
+              "ok": true
+            },
+            {
+              "t": "dunkelbraun",
+              "typ": "z"
+            },
+            {
+              "t": "wunderschön",
+              "typ": "W",
+              "fb": "„wunderschön“ ist eine Meinung. Welche Farbe hat das Fell?"
+            }
+          ],
+          "satz": "Das Fell ist hellbraun bis grau.",
+          "saetze_falsch": [
+            {
+              "t": "Es ist hellbraun bis grau.",
+              "typ": "pron"
+            },
+            {
+              "t": "Das fell ist hellbraun bis grau.",
+              "typ": "klein"
+            }
+          ]
+        },
+        {
+          "id": "seiten",
+          "name": "die Seiten",
+          "falsch_namen": [
+            "die Beine",
+            "der Kopf"
+          ],
+          "seg": [
+            8
+          ],
+          "angaben": [
+            {
+              "t": "schmale, helle Querstreifen",
+              "ok": true
+            },
+            {
+              "t": "dunkle Flecken",
+              "typ": "z"
+            },
+            {
+              "t": "gestreift wie ein Zebra",
+              "typ": "erf",
+              "fb": "Ein Zebra kommt im Interview nicht vor. Das ist ein Vergleich, den du dir ausgedacht hast. Nimm nur, was im Interview steht."
+            }
+          ],
+          "satz": "An den Seiten hat die Elenantilope schmale, helle Querstreifen.",
+          "saetze_falsch": [
+            {
+              "t": "Sie hat schmale, helle Querstreifen.",
+              "typ": "wo"
+            },
+            {
+              "t": "An den seiten hat die Elenantilope schmale, helle Querstreifen.",
+              "typ": "klein"
+            }
+          ]
+        },
+        {
+          "id": "hals",
+          "name": "der Hals",
+          "falsch_namen": [
+            "der Rücken",
+            "der Schwanz"
+          ],
+          "seg": [
+            9
+          ],
+          "angaben": [
+            {
+              "t": "eine große Hautfalte, die Wamme",
+              "ok": true
+            },
+            {
+              "t": "wackelt wie ein Vorhang",
+              "typ": "V"
+            },
+            {
+              "t": "eine dicke Mähne",
+              "typ": "z"
+            }
+          ],
+          "satz": "Am Hals hängt eine große Hautfalte, die Wamme.",
+          "saetze_falsch": [
+            {
+              "t": "Kitos Wamme wackelt wie ein Vorhang.",
+              "typ": "V"
+            },
+            {
+              "t": "Sie hat eine große Hautfalte.",
+              "typ": "wo"
+            }
+          ]
+        },
+        {
+          "id": "hoerner",
+          "name": "die Hörner",
+          "falsch_namen": [
+            "das Geweih",
+            "die Ohren"
+          ],
+          "seg": [
+            11,
+            12
+          ],
+          "angaben": [
+            {
+              "t": "lang und schraubenförmig gedreht",
+              "ok": true
+            },
+            {
+              "t": "kurz und gerade",
+              "typ": "z"
+            },
+            {
+              "t": "die schönsten im ganzen Zoo",
+              "typ": "W"
+            }
+          ],
+          "satz": "Die Hörner sind lang und schraubenförmig gedreht.",
+          "saetze_falsch": [
+            {
+              "t": "Sie sind lang und schraubenförmig gedreht.",
+              "typ": "pron"
+            },
+            {
+              "t": "Kito hat die schönsten Hörner.",
+              "typ": "W"
+            }
+          ]
+        },
+        {
+          "id": "ohren",
+          "name": "die Ohren",
+          "falsch_namen": [
+            "die Hörner",
+            "die Augen"
+          ],
+          "leer": true,
+          "angaben": [
+            {
+              "t": "groß und spitz",
+              "typ": "erf"
+            },
+            {
+              "t": "klein und rund",
+              "typ": "erf"
+            }
+          ]
+        },
+        {
+          "id": "schwanz",
+          "name": "der Schwanz",
+          "falsch_namen": [
+            "der Hals",
+            "das Bein"
+          ],
+          "leer": true,
+          "angaben": [
+            {
+              "t": "lang und buschig",
+              "typ": "erf"
+            },
+            {
+              "t": "kurz und geringelt",
+              "typ": "erf"
+            }
+          ]
+        },
+        {
+          "id": "beine",
+          "name": "die Beine",
+          "falsch_namen": [
+            "die Ohren",
+            "der Schwanz"
+          ],
+          "leer": true,
+          "angaben": [
+            {
+              "t": "lang und dünn",
+              "typ": "erf"
+            },
+            {
+              "t": "kurz und kräftig",
+              "typ": "erf",
+              "fb": "Das steht nicht im Interview. Dort steht nur, dass junge Tiere hoch springen. Wie die Beine aussehen, steht dort nicht."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hirschziegenantilope",
+      "kurz": "Ü2",
+      "tier": "Die Hirschziegenantilope",
+      "plural": "Hirschziegenantilopen",
+      "akk": "die Hirschziegenantilope",
+      "interview": "hirschziegenantilope",
+      "person": "Herr Lindner",
+      "zootier": "Raja",
+      "modell": "hirschziegenantilope",
+      "hinweis": "Dieses Modell zeigt ein Männchen.",
+      "teile": [
+        {
+          "id": "ruecken",
+          "name": "der Rücken",
+          "falsch_namen": [
+            "der Bauch",
+            "der Hals"
+          ],
+          "seg": [
+            3
+          ],
+          "angaben": [
+            {
+              "t": "beim Männchen fast schwarz",
+              "ok": true
+            },
+            {
+              "t": "rotbraun gefleckt",
+              "typ": "z"
+            },
+            {
+              "t": "total witzig",
+              "typ": "W"
+            }
+          ],
+          "satz": "Erwachsene Männchen sind auf dem Rücken fast schwarz.",
+          "saetze_falsch": [
+            {
+              "t": "Raja ist auf dem Rücken schwarz.",
+              "typ": "X"
+            },
+            {
+              "t": "Sie sind fast schwarz.",
+              "typ": "wo"
+            }
+          ]
+        },
+        {
+          "id": "bauch",
+          "name": "der Bauch",
+          "falsch_namen": [
+            "der Schwanz",
+            "der Kopf"
+          ],
+          "seg": [
+            5
+          ],
+          "angaben": [
+            {
+              "t": "bei Männchen und Weibchen weiß",
+              "ok": true
+            },
+            {
+              "t": "schwarz wie der Rücken",
+              "typ": "z"
+            },
+            {
+              "t": "hellbraun",
+              "typ": "z",
+              "fb": "Hellbraun ist der Rücken der Weibchen. Prüfe im Interview, welche Farbe der Bauch hat."
+            }
+          ],
+          "satz": "Der Bauch ist bei Männchen und Weibchen weiß.",
+          "saetze_falsch": [
+            {
+              "t": "Er ist weiß.",
+              "typ": "pron"
+            },
+            {
+              "t": "Der bauch ist weiß.",
+              "typ": "klein"
+            }
+          ]
+        },
+        {
+          "id": "augen",
+          "name": "die Augen",
+          "falsch_namen": [
+            "die Ohren",
+            "die Nase"
+          ],
+          "seg": [
+            6
+          ],
+          "angaben": [
+            {
+              "t": "ein weißer Ring um die Augen",
+              "ok": true
+            },
+            {
+              "t": "sieht aus wie eine Brille",
+              "typ": "V"
+            },
+            {
+              "t": "dunkle Flecken um die Augen",
+              "typ": "z"
+            }
+          ],
+          "satz": "Um die Augen haben Hirschziegenantilopen einen weißen Ring.",
+          "saetze_falsch": [
+            {
+              "t": "Raja hat eine Brille auf.",
+              "typ": "V"
+            },
+            {
+              "t": "Sie haben einen weißen Ring.",
+              "typ": "wo"
+            }
+          ]
+        },
+        {
+          "id": "hoerner",
+          "name": "die Hörner",
+          "falsch_namen": [
+            "das Geweih",
+            "die Ohren"
+          ],
+          "seg": [
+            9,
+            10,
+            11
+          ],
+          "angaben": [
+            {
+              "t": "nur bei Männchen; lang und schraubenförmig gewunden",
+              "ok": true
+            },
+            {
+              "t": "kurz und gerade",
+              "typ": "z"
+            },
+            {
+              "t": "länger als 50 cm – darauf ist er stolz",
+              "typ": "U",
+              "fb": "Das sagt Herr Lindner nur über Raja, und dass Raja stolz ist, vermutet er nur. Für alle Tiere gilt: etwa 50 Zentimeter."
+            }
+          ],
+          "satz": "Nur die Männchen haben Hörner. Die Hörner sind lang und schraubenförmig gewunden.",
+          "saetze_falsch": [
+            {
+              "t": "Raja hat die längsten Hörner und ist stolz darauf.",
+              "typ": "U"
+            },
+            {
+              "t": "Nur die Männchen haben hörner.",
+              "typ": "klein"
+            }
+          ]
+        },
+        {
+          "id": "koerper",
+          "name": "der Körper",
+          "falsch_namen": [
+            "der Kopf",
+            "der Schwanz"
+          ],
+          "leer": true,
+          "angaben": [
+            {
+              "t": "sehr schlank",
+              "typ": "X",
+              "fb": "„Er ist sehr schlank“ sagt Herr Lindner nur über Raja. Für alle Hirschziegenantilopen steht dazu nichts."
+            },
+            {
+              "t": "groß und massig",
+              "typ": "erf",
+              "fb": "Das steht im Interview zur Elenantilope, nicht hier. Erfinde nichts."
+            }
+          ]
+        },
+        {
+          "id": "ohren",
+          "name": "die Ohren",
+          "falsch_namen": [
+            "die Hörner",
+            "die Augen"
+          ],
+          "leer": true,
+          "angaben": [
+            {
+              "t": "groß und spitz",
+              "typ": "erf"
+            },
+            {
+              "t": "klein und rund",
+              "typ": "erf"
+            }
+          ]
+        },
+        {
+          "id": "beine",
+          "name": "die Beine",
+          "falsch_namen": [
+            "die Hörner",
+            "der Hals"
+          ],
+          "leer": true,
+          "angaben": [
+            {
+              "t": "lang und schnell",
+              "typ": "erf",
+              "fb": "Im Interview steht, dass die Tiere schnell rennen. Wie die Beine aussehen, steht dort nicht. Erfinde nichts."
+            },
+            {
+              "t": "kurz und kräftig",
+              "typ": "erf"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
