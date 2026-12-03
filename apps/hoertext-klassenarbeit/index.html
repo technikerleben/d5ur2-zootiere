@@ -60,6 +60,13 @@ main{flex:1;display:flex;flex-direction:column;gap:20px;padding:20px max(4vw,20p
 .btn[aria-pressed=true]{background:var(--col-slate);color:#fff}
 .btn:disabled{border-color:var(--col-disabled-bg);color:var(--col-disabled-text);cursor:not-allowed}
 .btn svg{width:22px;height:22px;fill:currentColor;flex:none}
+.qr{position:fixed;inset:0;z-index:10;background:rgba(30,42,53,.6);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+.qr.offen{opacity:1;pointer-events:auto}
+.qr-box{background:#fff;border-radius:18px;padding:24px 28px;display:grid;justify-items:center;gap:10px;max-width:92vw;transform:translateY(30px);transition:transform .25s}
+.qr.offen .qr-box{transform:none}
+.qr-box svg{width:min(320px,60vh);height:auto;background:#fff}
+.qr-box h2{font-size:1.2rem}
+.qr-box p{font-size:.95rem;color:var(--col-text-muted);text-align:center;overflow-wrap:anywhere}
 @media(max-width:600px){.vol svg{width:110px}header h1{font-size:1.25rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -109,6 +116,15 @@ main{flex:1;display:flex;flex-direction:column;gap:20px;padding:20px max(4vw,20p
     </div>
   </section>
 </main>
+
+<div class="qr" id="qr" role="dialog" aria-modal="true" aria-label="QR-Code zu dieser Seite" hidden>
+  <div class="qr-box">
+    <h2>Diese Seite öffnen</h2>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 37 37" shape-rendering="crispEdges" aria-hidden="true"><path class="qrline" stroke="#1e2a35" d="M0 0.5h7m2 0h3m6 0h4m1 0h2m1 0h7m-33 1h1m5 0h1m2 0h1m1 0h2m1 0h2m1 0h2m2 0h2m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h2m2 0h1m1 0h4m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m2 0h6m3 0h3m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h4m3 0h1m3 0h1m1 0h2m-23 1h1m1 0h5m2 0h3m1 0h2m2 0h2m1 0h1m1 0h1m3 0h5m-31 1h2m1 0h1m3 0h1m1 0h1m1 0h3m2 0h1m1 0h3m1 0h3m1 0h2m1 0h2m1 0h1m-33 1h3m3 0h1m1 0h4m1 0h4m3 0h2m2 0h3m1 0h1m1 0h1m-31 1h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h3m3 0h2m1 0h4m1 0h3m-31 1h4m1 0h3m2 0h2m3 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m-30 1h1m2 0h1m4 0h2m6 0h5m1 0h2m2 0h2m1 0h1m1 0h2m-33 1h2m1 0h2m1 0h1m1 0h2m1 0h3m1 0h3m2 0h1m3 0h3m1 0h2m1 0h1m-29 1h2m4 0h1m2 0h2m1 0h2m1 0h1m2 0h1m1 0h5m1 0h2m-30 1h2m1 0h3m2 0h5m1 0h1m1 0h1m4 0h1m2 0h1m1 0h2m3 0h1m-32 1h1m3 0h1m1 0h1m3 0h3m2 0h2m1 0h3m1 0h1m2 0h2m1 0h4m-32 1h1m1 0h1m2 0h4m4 0h4m2 0h3m3 0h3m1 0h2m-31 1h1m5 0h1m5 0h2m3 0h1m2 0h1m5 0h4m-30 1h1m2 0h1m1 0h2m2 0h3m1 0h2m1 0h1m1 0h1m5 0h1m2 0h2m-30 1h1m2 0h2m4 0h3m1 0h1m2 0h1m1 0h3m2 0h1m2 0h1m3 0h1m1 0h1m-33 1h1m1 0h1m2 0h3m1 0h7m1 0h1m4 0h1m2 0h1m1 0h1m1 0h3m-32 1h1m4 0h1m1 0h2m3 0h1m1 0h1m3 0h1m1 0h3m4 0h1m1 0h2m1 0h1m-33 1h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h2m1 0h1m1 0h1m2 0h1m1 0h6m1 0h2m-25 1h2m3 0h1m2 0h1m1 0h3m2 0h2m3 0h1m1 0h3m-33 1h7m3 0h2m2 0h2m2 0h1m2 0h4m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m2 0h2m1 0h1m5 0h5m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m4 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h3m2 0h2m1 0h1m2 0h2m2 0h2m3 0h1m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h1m4 0h1m1 0h6m2 0h1m-31 1h1m5 0h1m2 0h1m3 0h2m4 0h1m1 0h2m2 0h2m1 0h3m-31 1h7m1 0h4m1 0h1m1 0h3m1 0h2m1 0h6m1 0h1m1 0h1"/></svg>
+    <p>d5ur2-zootiere.vercel.app/apps/hoertext-klassenarbeit/</p>
+    <p>Zum Schließen tippen oder nach unten wischen.</p>
+  </div>
+</div>
 
 <audio id="audio" preload="auto"></audio>
 
@@ -168,6 +184,27 @@ main{flex:1;display:flex;flex-direction:column;gap:20px;padding:20px max(4vw,20p
   pos.addEventListener('input', () => { pos.dataset.zieht = '1'; $('tNow').textContent = fmt(+pos.value); });
   pos.addEventListener('change', () => { audio.currentTime = +pos.value; delete pos.dataset.zieht; });
   document.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); play.click(); } });
+
+
+  /* QR-Code: nach oben wischen oder Taste Q; schließen mit Tippen, nach unten wischen, Q oder Esc */
+  const qr = $('qr');
+  const qrZeigen = an => {
+    if (an) { qr.hidden = false; requestAnimationFrame(() => qr.classList.add('offen')); }
+    else { qr.classList.remove('offen'); setTimeout(() => { if (!qr.classList.contains('offen')) qr.hidden = true; }, 250); }
+  };
+  qr.addEventListener('click', () => qrZeigen(false));
+  let y0 = null, x0 = null;
+  document.addEventListener('touchstart', e => { if (e.touches.length === 1 && e.target !== pos) { y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; } else y0 = null; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (y0 === null) return;
+    const dy = e.changedTouches[0].clientY - y0, dx = e.changedTouches[0].clientX - x0; y0 = null;
+    if (Math.abs(dy) < 80 || Math.abs(dx) > Math.abs(dy)) return;
+    qrZeigen(dy < 0);
+  }, { passive: true });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'q' || e.key === 'Q') qrZeigen(!qr.classList.contains('offen'));
+    else if (e.key === 'Escape') qrZeigen(false);
+  });
 
   setStatus('Bereit. Tippe auf den Knopf.');
 }
