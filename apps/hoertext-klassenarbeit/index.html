@@ -2,15 +2,14 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hörtext Klassenarbeit</title>
 <style>
 /* VOICE: ruhig und klar, prüfungstauglich – nichts lenkt vom Hören ab
    IDEA: ein einfaches Abspielgerät, das neben dem Arbeitsblatt liegt
    PICTURE: der große runde Abspielknopf mit Fortschrittsring
    COLOUR and TYPE: HBG-SRL-Farben (Schieferblau, Rostorange, Salbeigrün), Systemschrift
-   LAYOUT: Querformat zweispaltig (Hinweise | Player), schmal gestapelt */
+   LAYOUT: Windows-Laptop, ein Abspieler mittig, Tastenkürzel */
 :root{
   --col-slate-dark:#2C3D4C;--col-slate:#3E5668;--col-slate-mid:#6A8599;--col-slate-pale:#D0DCE6;--col-slate-ghost:#EEF3F7;
   --col-rust-dark:#9E4E22;--col-rust:#D97A4A;--col-rust-pale:#F5DDD1;
@@ -22,28 +21,27 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html,body{height:100%}
-body{font:18px/1.5 -apple-system,'Helvetica Neue',Arial,sans-serif;background:var(--col-bg);color:var(--col-text);
-  display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body{font:18px/1.5 'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--col-bg);color:var(--col-text);
+  display:flex;flex-direction:column;overflow-x:clip}
 :focus-visible{outline:3px solid var(--col-focus);outline-offset:3px;border-radius:6px}
 header{background:var(--col-slate);color:#fff;padding:14px max(4vw,20px);display:flex;justify-content:space-between;align-items:center;gap:16px}
 header h1{font-size:1.5rem;line-height:1.2;font-weight:700;text-wrap:balance}
 header .meta{font-size:.9rem;color:var(--col-slate-pale)}
 .mark{font-weight:800;font-size:1.3rem;white-space:nowrap}.mark span{color:#EBA882;font-size:.8rem;margin-left:4px}
 main{flex:1;display:flex;flex-direction:column;gap:20px;padding:20px max(4vw,20px) 28px;max-width:900px;width:100%;margin:0 auto}
-.vol{display:flex;align-items:center;gap:18px;align-self:flex-start;background:var(--col-rust-pale);border-radius:14px;padding:12px 20px 12px 14px}
-.vol svg{width:150px;flex:none;overflow:visible}
-.vol h2{font-size:1.15rem;color:var(--col-rust-dark)}
-.vol p{font-size:1.05rem;max-width:34ch}
 .player{flex:1}
+.keys{font-size:.95rem;color:var(--col-text-muted);text-align:center}
+.keys kbd{font:600 .85rem inherit;font-family:inherit;border:1.5px solid var(--col-border);border-bottom-width:3px;border-radius:6px;padding:1px 8px;background:#fff;color:var(--col-text)}
 .card{background:var(--col-white);border-radius:16px;box-shadow:0 2px 10px var(--col-shadow);padding:24px}
 .player{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
-.ring{position:relative;width:min(240px,46vw);aspect-ratio:1}
+.ring{position:relative;width:clamp(170px,34vh,260px);aspect-ratio:1}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:10}
 .ring .bg{stroke:var(--col-slate-pale)}
 .ring .fg{stroke:var(--col-rust);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
 .play{position:absolute;inset:18px;border-radius:50%;border:none;background:var(--col-rust-dark);color:#fff;cursor:pointer;
   display:grid;place-items:center;box-shadow:0 6px 18px rgba(158,78,34,.35);transition:background .2s,transform .1s}
+.play:hover{background:#B55E2A}
 .play:active{transform:scale(.97);background:#7D3C18}
 .play svg{width:42%;height:42%;position:static;transform:none;fill:#fff}
 .play svg[hidden]{display:none}
@@ -56,9 +54,11 @@ main{flex:1;display:flex;flex-direction:column;gap:20px;padding:20px max(4vw,20p
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .btn{min-height:56px;min-width:56px;padding:10px 20px;border-radius:12px;border:2px solid var(--col-slate);background:var(--col-white);
   color:var(--col-slate);font:600 1.05rem/1.2 inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s}
+.btn:hover:not(:disabled){background:var(--col-slate-ghost)}
 .btn:active{background:var(--col-slate-ghost)}
 .btn[aria-pressed=true]{background:var(--col-slate);color:#fff}
 .btn:disabled{border-color:var(--col-disabled-bg);color:var(--col-disabled-text);cursor:not-allowed}
+.btn kbd{font:600 .8rem inherit;font-family:inherit;border:1.5px solid currentColor;border-radius:5px;padding:0 6px;opacity:.75}
 .btn svg{width:22px;height:22px;fill:currentColor;flex:none}
 .qr{position:fixed;inset:0;z-index:10;background:rgba(30,42,53,.6);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .2s}
 .qr.offen{opacity:1;pointer-events:auto}
@@ -67,8 +67,7 @@ main{flex:1;display:flex;flex-direction:column;gap:20px;padding:20px max(4vw,20p
 .qr-box svg{width:min(320px,60vh);height:auto;background:#fff}
 .qr-box h2{font-size:1.2rem}
 .qr-box p{font-size:.95rem;color:var(--col-text-muted);text-align:center;overflow-wrap:anywhere}
-@media(max-width:600px){.vol svg{width:110px}header h1{font-size:1.25rem}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -81,21 +80,6 @@ main{flex:1;display:flex;flex-direction:column;gap:20px;padding:20px max(4vw,20p
 </header>
 
 <main>
-  <section class="vol" aria-label="Lautstärke">
-    <svg viewBox="0 0 220 150" aria-hidden="true">
-      <rect x="10" y="24" width="200" height="120" rx="14" fill="#fff" stroke="#3E5668" stroke-width="4"/>
-      <rect x="22" y="34" width="176" height="96" rx="5" fill="#EEF3F7"/>
-      <ellipse cx="57" cy="17" rx="44" ry="12" fill="none" stroke="#9E4E22" stroke-width="2.5" stroke-dasharray="5 4"/>
-      <rect x="22" y="11" width="30" height="11" rx="4" fill="#9E4E22"/>
-      <rect x="62" y="11" width="30" height="11" rx="4" fill="#9E4E22"/>
-      <g fill="#3E5668"><path d="M88 70h12l14-11v38l-14-11H88z"/><path d="M122 66a14 14 0 0 1 0 24" fill="none" stroke="#3E5668" stroke-width="4" stroke-linecap="round"/><path d="M130 58a25 25 0 0 1 0 40" fill="none" stroke="#3E5668" stroke-width="4" stroke-linecap="round"/></g>
-    </svg>
-    <div>
-      <h2>Lautstärke</h2>
-      <p>Die Tasten für die Lautstärke sind <b>oben links</b> am iPad. Drücke sie, bis du gut hörst.</p>
-    </div>
-  </section>
-
   <section class="card player" aria-label="Abspieler">
     <div class="ring">
       <svg viewBox="0 0 220 220" aria-hidden="true"><circle class="bg" cx="110" cy="110" r="100"/><circle class="fg" id="ringFg" cx="110" cy="110" r="100"/></svg>
@@ -110,10 +94,11 @@ main{flex:1;display:flex;flex-direction:column;gap:20px;padding:20px max(4vw,20p
       <div class="times"><span id="tNow">0:00</span><span id="tAll">0:00</span></div>
     </div>
     <div class="row">
-      <button class="btn" id="zurueck"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>10 Sek. zurück</button>
-      <button class="btn" id="vorn"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM10 12l9-6.5v13z"/></svg>Von vorn</button>
-      <button class="btn" id="langsam" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 16a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm.75-11h-1.5v5.3l4.5 2.7.75-1.25-3.75-2.2z"/></svg>Langsamer</button>
+      <button class="btn" id="zurueck"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>10 Sek. zurück <kbd>←</kbd></button>
+      <button class="btn" id="vorn"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM10 12l9-6.5v13z"/></svg>Von vorn <kbd>Pos1</kbd></button>
+      <button class="btn" id="langsam" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 16a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm.75-11h-1.5v5.3l4.5 2.7.75-1.25-3.75-2.2z"/></svg>Langsamer <kbd>L</kbd></button>
     </div>
+    <p class="keys">Mit der Tastatur: <kbd>Leertaste</kbd> Start und Pause</p>
   </section>
 </main>
 
@@ -122,7 +107,7 @@ main{flex:1;display:flex;flex-direction:column;gap:20px;padding:20px max(4vw,20p
     <h2>Diese Seite öffnen</h2>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 37 37" shape-rendering="crispEdges" aria-hidden="true"><path class="qrline" stroke="#1e2a35" d="M0 0.5h7m2 0h3m6 0h4m1 0h2m1 0h7m-33 1h1m5 0h1m2 0h1m1 0h2m1 0h2m1 0h2m2 0h2m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h2m2 0h1m1 0h4m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m2 0h6m3 0h3m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h4m3 0h1m3 0h1m1 0h2m-23 1h1m1 0h5m2 0h3m1 0h2m2 0h2m1 0h1m1 0h1m3 0h5m-31 1h2m1 0h1m3 0h1m1 0h1m1 0h3m2 0h1m1 0h3m1 0h3m1 0h2m1 0h2m1 0h1m-33 1h3m3 0h1m1 0h4m1 0h4m3 0h2m2 0h3m1 0h1m1 0h1m-31 1h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h3m3 0h2m1 0h4m1 0h3m-31 1h4m1 0h3m2 0h2m3 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m-30 1h1m2 0h1m4 0h2m6 0h5m1 0h2m2 0h2m1 0h1m1 0h2m-33 1h2m1 0h2m1 0h1m1 0h2m1 0h3m1 0h3m2 0h1m3 0h3m1 0h2m1 0h1m-29 1h2m4 0h1m2 0h2m1 0h2m1 0h1m2 0h1m1 0h5m1 0h2m-30 1h2m1 0h3m2 0h5m1 0h1m1 0h1m4 0h1m2 0h1m1 0h2m3 0h1m-32 1h1m3 0h1m1 0h1m3 0h3m2 0h2m1 0h3m1 0h1m2 0h2m1 0h4m-32 1h1m1 0h1m2 0h4m4 0h4m2 0h3m3 0h3m1 0h2m-31 1h1m5 0h1m5 0h2m3 0h1m2 0h1m5 0h4m-30 1h1m2 0h1m1 0h2m2 0h3m1 0h2m1 0h1m1 0h1m5 0h1m2 0h2m-30 1h1m2 0h2m4 0h3m1 0h1m2 0h1m1 0h3m2 0h1m2 0h1m3 0h1m1 0h1m-33 1h1m1 0h1m2 0h3m1 0h7m1 0h1m4 0h1m2 0h1m1 0h1m1 0h3m-32 1h1m4 0h1m1 0h2m3 0h1m1 0h1m3 0h1m1 0h3m4 0h1m1 0h2m1 0h1m-33 1h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h2m1 0h1m1 0h1m2 0h1m1 0h6m1 0h2m-25 1h2m3 0h1m2 0h1m1 0h3m2 0h2m3 0h1m1 0h3m-33 1h7m3 0h2m2 0h2m2 0h1m2 0h4m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m2 0h2m1 0h1m5 0h5m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m4 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h3m2 0h2m1 0h1m2 0h2m2 0h2m3 0h1m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h1m4 0h1m1 0h6m2 0h1m-31 1h1m5 0h1m2 0h1m3 0h2m4 0h1m1 0h2m2 0h2m1 0h3m-31 1h7m1 0h4m1 0h1m1 0h3m1 0h2m1 0h6m1 0h1m1 0h1"/></svg>
     <p>d5ur2-zootiere.vercel.app/apps/hoertext-klassenarbeit/</p>
-    <p>Zum Schließen tippen oder nach unten wischen.</p>
+    <p>Zum Schließen klicken oder <b>Q</b> drücken.</p>
   </div>
 </div>
 
@@ -148,7 +133,7 @@ main{flex:1;display:flex;flex-direction:column;gap:20px;padding:20px max(4vw,20p
     pos.max = audio.duration;
     $('tAll').textContent = fmt(audio.duration);
   };
-  audio.addEventListener('loadedmetadata', () => { dauer(); if (audio.paused) setStatus('Bereit. Tippe auf den Knopf.'); });
+  audio.addEventListener('loadedmetadata', () => { dauer(); if (audio.paused) setStatus('Bereit. Klicke auf den Knopf.'); });
   audio.addEventListener('durationchange', dauer);
   audio.addEventListener('error', () => setStatus('Die Aufnahme lädt nicht. Sag deiner Lehrkraft Bescheid.'));
   audio.addEventListener('timeupdate', () => {
@@ -165,13 +150,13 @@ main{flex:1;display:flex;flex-direction:column;gap:20px;padding:20px max(4vw,20p
   audio.addEventListener('pause', () => {
     $('icoPlay').hidden = false; $('icoPause').hidden = true;
     play.setAttribute('aria-label', 'Abspielen');
-    if (!audio.ended) setStatus('Angehalten. Tippe zum Weiterhören.');
+    if (!audio.ended) setStatus('Angehalten. Klicke zum Weiterhören.');
     try { wakeLock && wakeLock.release(); } catch (e) {} wakeLock = null;
   });
-  audio.addEventListener('ended', () => setStatus('Fertig. Tippe, um noch einmal zu hören.'));
+  audio.addEventListener('ended', () => setStatus('Fertig. Klicke, um noch einmal zu hören.'));
 
   play.addEventListener('click', () => {
-    if (audio.paused) { if (audio.ended) audio.currentTime = 0; audio.play().catch(err => setStatus(err && err.name === 'NotAllowedError' ? 'Bitte noch einmal tippen.' : 'Die Aufnahme lädt nicht. Sag deiner Lehrkraft Bescheid.')); }
+    if (audio.paused) { if (audio.ended) audio.currentTime = 0; audio.play().catch(err => setStatus(err && err.name === 'NotAllowedError' ? 'Bitte noch einmal klicken.' : 'Die Aufnahme lädt nicht. Sag deiner Lehrkraft Bescheid.')); }
     else audio.pause();
   });
   $('zurueck').addEventListener('click', () => { audio.currentTime = Math.max(0, audio.currentTime - 10); });
@@ -183,10 +168,17 @@ main{flex:1;display:flex;flex-direction:column;gap:20px;padding:20px max(4vw,20p
   });
   pos.addEventListener('input', () => { pos.dataset.zieht = '1'; $('tNow').textContent = fmt(+pos.value); });
   pos.addEventListener('change', () => { audio.currentTime = +pos.value; delete pos.dataset.zieht; });
-  document.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); play.click(); } });
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) play.click(); }
+    else if (e.key === 'ArrowLeft' && e.target !== pos) { e.preventDefault(); $('zurueck').click(); }
+    else if (e.key === 'Home' && e.target !== pos) { e.preventDefault(); $('vorn').click(); }
+    else if (e.key === 'l' || e.key === 'L') $('langsam').click();
+  });
+  document.addEventListener('keyup', e => { if (e.code === 'Space') e.preventDefault(); });
 
 
-  /* QR-Code: nach oben wischen oder Taste Q; schließen mit Tippen, nach unten wischen, Q oder Esc */
+  /* QR-Code: Taste Q (am Touchscreen auch nach oben wischen); schließen mit Klick, Q oder Esc */
   const qr = $('qr');
   const qrZeigen = an => {
     if (an) { qr.hidden = false; requestAnimationFrame(() => qr.classList.add('offen')); }
@@ -206,7 +198,7 @@ main{flex:1;display:flex;flex-direction:column;gap:20px;padding:20px max(4vw,20p
     else if (e.key === 'Escape') qrZeigen(false);
   });
 
-  setStatus('Bereit. Tippe auf den Knopf.');
+  setStatus('Bereit. Klicke auf den Knopf.');
 }
 </script>
 </body>
