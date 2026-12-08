@@ -206,7 +206,7 @@ dialog::backdrop{background:rgba(20,35,45,.4)}
     <h1>Auswertung &amp; Rückmeldung</h1>
     <p>Lexikontext über ein Zootier (Biber oder Breitmaulnashorn) in den Bereichen K1–K6 auswerten, Rückmeldung erzeugen und die Note transparent aus den Punkten berechnen. Alle Daten bleiben ausschließlich im Browserspeicher dieses Geräts.</p>
   </div>
-  <div class="header-badge"><b>Notenlogik · Fach Deutsch</b><br>Sechs Kompetenzbereiche K1–K6 mit jeweils 0 bis 4 Punkten ergeben 24 Punkte. Notengrenzen nach Fachschaftsschlüssel. Textlänge allein ist kein Qualitätsmerkmal.</div>
+  <div class="header-badge"><b>Notenlogik · Fach Deutsch</b><br>Sechs Kompetenzbereiche K1–K6 mit jeweils 0 bis 4 Punkten ergeben 24 Punkte. Mindeststandard überall (12 Punkte) = befriedigend; 4 ab 80 % des Mindeststandards, 1 ab 80 % des Leistungsstandards. Textlänge allein ist kein Qualitätsmerkmal.</div>
 </div>
 </header>
 
@@ -365,7 +365,7 @@ dialog::backdrop{background:rgba(20,35,45,.4)}
 
 <dialog id="settingsDialog">
   <div class="dialog-head"><h2>Notenschlüssel · Fach Deutsch</h2><button class="btn secondary small" id="closeSettings">Schließen</button></div>
-  <p>Die Prozentgrenzen (Fachschaftsschlüssel wie in der Wunschbrief-Arbeit) beziehen sich auf <strong>24 Punkte</strong>.</p>
+  <p>Die Grenzen beziehen sich auf <strong>24 Punkte</strong>: ausreichend ab 80 % des Mindeststandards (10 Punkte), befriedigend bei Mindeststandard in allen Bereichen (12 Punkte), sehr gut ab 80 % des Leistungsstandards (20 Punkte).</p>
   <div class="settings-grid" id="settingsGrid"></div>
   <p class="notice">Fünf von sechs Mindeststandards sind eine pädagogische Orientierung, keine zweite Notenbedingung. Die Punkte bestimmen die rechnerische Note; die Lehrkraft begründet ihre Entscheidung pädagogisch.</p>
 </dialog>
@@ -392,7 +392,7 @@ const VARIANTS={
     }},
   nashorn:{name:"Das Breitmaulnashorn",animal:"Breitmaulnashorn",short:"Breitmaulnashorn",
     expect:{
-      K1:"Breitmaulnashorn · Maß mit Bezug: Kopf und Rumpf etwa 3,40 bis 3,80 m (Schwanz zusätzlich) oder erwachsenes Männchen bis 3600 kg · Lebensraum: Afrika, Savannen mit kurzem Gras · Nahrung: fast nur Gras. „Das Nashorn ist 3,80 m lang“ ohne Bezug ist ungenau.",
+      K1:"Breitmaulnashorn · Maß mit Bezug: Kopf und Rumpf etwa 3,40 bis 3,80 m (Schwanz zusätzlich) oder erwachsenes Männchen bis 3600 kg · Lebensraum: Afrika, Savannen mit kurzem Gras · Nahrung: fast nur Gras. „Das Nashorn ist 3,40 bis 3,80 m lang“ ohne Bezug reicht für den Mindeststandard; der Bezug (Kopf und Rumpf, Männchen) zählt ab dem Regelstandard.",
       K2:"großer, massiger Körper · graue, dicke, fast haarlose Haut · Buckel im Nacken · kurze, kräftige Beine · zwei Hörner auf der Nase, vorderes länger · sehr breite Lippen.",
       K4:"Geübte Fach- und Materialwörter: Savanne, massig, Buckel, Horn/Hörner, Lippen. Keine Wertungen wie „gefährlich“ oder „hässlich“."
     }}
@@ -401,51 +401,51 @@ const TERMINE={frueh:"früher Termin",spaet:"später Termin"};
 
 const CRITERIA=[
   {id:"K1",title:"K1 · Informationen aus dem Material nutzen",short:"Informationen aus dem Material",
-   desc:"Tiername, Maß mit Einheit und Bezug, Lebensraum und Nahrung – alles passt zum Material.",
+   desc:"Tiername, Maß mit Einheit, Lebensraum und Nahrung – alles passt zum Material. Der Bezug des Maßes zählt ab dem Regelstandard. Texte über das einzelne Zootier werden nur in K4 bewertet.",
    levels:[
     "Sachinformationen aus dem Material fehlen oder sind überwiegend falsch.",
     "Einzelne Angaben sind vorhanden; mehrere geforderte Informationen fehlen, sind ungenau oder passen nicht zum Material.",
-    "Tiername, eine richtige Größen- oder Gewichtsangabe, Lebensraum und Nahrung sind genannt und passen zum Material.",
+    "Tiername (auch allgemein, z. B. „Nashorn“), eine richtige Größen- oder Gewichtsangabe mit Einheit, Lebensraum und Nahrung sind genannt und passen zum Material; ein Bezug des Maßes ist noch nicht nötig.",
     "Die geforderten Informationen sind passend ausgewählt und in eigenen Worten richtig wiedergegeben; das Maß hat Einheit und Bezug.",
     "Informationen aus Bild und Text sind gezielt zusammengeführt; nur belegte Angaben, keine Vermutungen."]},
   {id:"K2",title:"K2 · Das Aussehen genau beschreiben",short:"Aussehen beschreiben",
-   desc:"Mindestens vier verschiedene äußere Merkmale genau beschreiben.",
+   desc:"Verschiedene äußere Merkmale beschreiben: drei für den Mindeststandard, vier genaue für den Regelstandard, fünf oder mehr präzise für den Leistungsstandard.",
    levels:[
     "Äußere Merkmale werden nicht beschrieben.",
-    "Ein bis drei Merkmale sind genannt oder die Merkmale sind noch ungenau bzw. teilweise falsch.",
-    "Mindestens vier verschiedene äußere Merkmale sind richtig und verständlich beschrieben.",
+    "Ein oder zwei Merkmale sind genannt oder die Merkmale sind noch ungenau bzw. teilweise falsch.",
+    "Mindestens drei verschiedene äußere Merkmale sind richtig und verständlich beschrieben.",
     "Mindestens vier kennzeichnende Merkmale sind genau beschrieben: Körperteil mit passender Form, Farbe oder Beschaffenheit.",
-    "Besonders kennzeichnende Merkmale sind präzise beschrieben; man kann das Tier von ähnlichen Tieren unterscheiden."]},
+    "Fünf oder mehr kennzeichnende Merkmale sind präzise beschrieben; man kann das Tier von ähnlichen Tieren unterscheiden."]},
   {id:"K3",title:"K3 · Informationen ordnen",short:"Aufbau",
-   desc:"Überschrift, Tiername und Überblick am Anfang; zusammengehörige Angaben stehen zusammen.",
+   desc:"Eine Ordnung ist erkennbar: Überblick am Anfang oder Zwischenüberschriften wie Aussehen, Lebensraum, Nahrung. Zusammengehörige Angaben stehen zusammen.",
    levels:[
     "Eine Ordnung ist nicht erkennbar.",
-    "Angaben stehen noch ungeordnet oder springen; Überschrift oder Überblick am Anfang fehlen.",
-    "Der Text beginnt mit Tiername und Überblick; danach folgen Aussehen, Lebensraum und Nahrung nachvollziehbar.",
+    "Die Angaben springen stark; weder ein Überblick am Anfang noch Zwischenüberschriften ordnen den Text.",
+    "Eine Ordnung ist erkennbar: Der Text beginnt mit Tiername und Überblick oder Zwischenüberschriften (z. B. Aussehen, Lebensraum, Nahrung) ordnen die Angaben, auch wenn sie aus dem Schreibplan übernommen sind.",
     "Der Schreibplan ist erkennbar genutzt; zusammengehörige Angaben sind gebündelt, Absätze machen den Aufbau deutlich.",
     "Der Text führt klar vom Überblick zu Einzelheiten; die Abschnitte sind sinnvoll verbunden, ohne Wiederholungen und Sprünge."]},
   {id:"K4",title:"K4 · Sachlich und treffend formulieren",short:"Sachlich formulieren",
-   desc:"Sachlich und im Präsens schreiben, ohne persönliche Wertungen.",
+   desc:"Sachlich und im Präsens über die Tierart schreiben, ohne persönliche Wertungen. Schreibt ein Kind über das einzelne Zootier (z. B. Nala, Bruno), wird das nur hier bewertet, nicht noch einmal in K1.",
    levels:[
     "Der Text ist nicht sachlich (z. B. Erzählung, Meinung) oder durchgehend nicht im Präsens.",
-    "Teilweise sachlich; Wertungen oder Wechsel der Zeitform kommen noch häufig vor.",
-    "Überwiegend sachlich und im Präsens; passende Nomen und Adjektive.",
+    "Wertungen, Erzählteile oder Wechsel der Zeitform überwiegen noch.",
+    "Überwiegend sachlich und im Präsens; einzelne Wertungen, umgangssprachliche Wörter oder Ausrutscher in der Zeitform sind möglich.",
     "Genaue Verben, Adjektive und passende Fachwörter aus dem Material; durchgehend sachlich im Präsens.",
     "Durchgehend präzise und sachlich; Fachwörter und abwechslungsreiche Formulierungen gezielt eingesetzt, ohne unnötig kompliziert zu schreiben."]},
   {id:"K5",title:"K5 · Verständliche Sätze schreiben",short:"Verständliche Sätze",
    desc:"Zusammenhängender Text aus vollständigen, verständlichen Sätzen; klare Bezüge.",
    levels:[
     "Keine verständlichen Sätze, z. B. nur Stichwörter.",
-    "Einzelne verständliche Sätze; viele Sätze unvollständig oder ohne Zusammenhang.",
-    "Kurzer, zusammenhängender Text aus überwiegend vollständigen und verständlichen Sätzen.",
+    "Nur einzelne Sätze sind verständlich; die meisten sind unvollständig oder ohne Zusammenhang.",
+    "Kurzer, zusammenhängender Text, den man überwiegend verstehen kann; einzelne unvollständige Sätze oder Satzreihen sind möglich.",
     "Sätze passend verbunden; unterschiedliche Satzanfänge und eindeutige Bezüge machen den Text gut lesbar.",
     "Informationen flüssig und abwechslungsreich verknüpft; auch längere Sätze bleiben klar."]},
   {id:"K6",title:"K6 · Sprachliche Richtigkeit: Nomen, Satzanfänge, Punkte",short:"Sprachliche Richtigkeit",
    desc:"Im ganzen Text: Nomen groß, Satzanfänge groß, Punkt am Satzende. Bewertet wird der ganze Text, nicht nur die geprüften Stellen.",
    levels:[
     "Im ganzen Text sind Nomen, Satzanfänge und Punkte überwiegend falsch; Satzgrenzen sind kaum zu erkennen.",
-    "Im ganzen Text gelingen Nomen, Satzanfänge und Punkte nur teilweise; in mindestens einem Bereich gibt es häufige Fehler.",
-    "Im ganzen Text sind Nomen, Satzanfänge und Punkte überwiegend richtig; einzelne Fehler stören das Lesen nicht.",
+    "Im ganzen Text sind Nomen, Satzanfänge und Punkte häufiger falsch als richtig.",
+    "Im ganzen Text ist bei Nomen, Satzanfängen und Punkten mehr richtig als falsch; auch mehrere Fehler in einem Bereich sind möglich.",
     "Im ganzen Text sind Nomen, Satzanfänge und Punkte weitgehend sicher; nur vereinzelte Fehler.",
     "Im ganzen Text sind Nomen, Satzanfänge und Punkte durchgehend richtig, auch bei zusammengesetzten Nomen und längeren Sätzen."]}
 ];
@@ -476,12 +476,12 @@ const FEEDBACK={
       "Du verbindest Informationen aus Bild und Text sehr gezielt und schreibst nur, was belegt ist."],
   K2:["Das Aussehen des Tieres beschreibst du noch nicht.",
       "Du beschreibst erste Merkmale. Es fehlen noch Merkmale oder sie sind ungenau.",
-      "Du beschreibst mindestens vier Merkmale des Tieres richtig.",
-      "Du beschreibst die Merkmale genau mit Form, Farbe oder Beschaffenheit.",
+      "Du beschreibst mindestens drei Merkmale des Tieres richtig.",
+      "Du beschreibst mindestens vier Merkmale genau mit Form, Farbe oder Beschaffenheit.",
       "Du beschreibst das Tier so präzise, dass man es von anderen Tieren unterscheiden kann."],
   K3:["Dein Text braucht noch eine Ordnung.",
       "Die Angaben in deinem Text springen noch hin und her.",
-      "Du beginnst mit dem Tiernamen und einem Überblick und ordnest die Angaben nachvollziehbar.",
+      "Dein Text hat eine erkennbare Ordnung, z. B. mit Überblick oder Zwischenüberschriften.",
       "Du nutzt deinen Schreibplan; zusammengehörige Angaben stehen zusammen.",
       "Dein Text führt klar vom Überblick zu den Einzelheiten."],
   K4:["Dein Text ist noch nicht sachlich geschrieben.",
@@ -502,7 +502,7 @@ const FEEDBACK={
 };
 const NEXT_STEPS={
   K1:"Lies den Sachtext Satz für Satz und markiere: Tiername, Maß (Zahl, Einheit und wozu sie gehört), Lebensraum, Nahrung. Prüfe, ob jede Angabe in deinem Text zum Material passt.",
-  K2:"Schau dir Foto und Text noch einmal an: Nenne Körperteil + genaue Angabe, z. B. Farbe, Form oder Beschaffenheit. Beschreibe mindestens vier verschiedene Merkmale.",
+  K2:"Schau dir Foto und Text noch einmal an: Nenne Körperteil + genaue Angabe, z. B. Farbe, Form oder Beschaffenheit. Beschreibe mindestens vier verschiedene Merkmale genau.",
   K3:"Nutze die Reihenfolge der Hilfeseite: Überschrift → Tiername und Überblick mit Maß → Aussehen → Lebensraum → Nahrung. Was zusammengehört, steht zusammen.",
   K4:"Schreibe wie im Lexikon: ohne Meinung („süß“, „toll“) und im Präsens. Ersetze allgemeine Wörter durch genaue Wörter aus dem Material.",
   K5:"Schreibe ganze Sätze mit Verb. Verbinde Sätze mit Wörtern wie „und“, „außerdem“ oder „dabei“ und beginne sie unterschiedlich.",
@@ -520,7 +520,7 @@ function skillFor(id,s){return s?.lrsNta&&id==="K6"?LRS_SKILL:SKILLS[id]}
 function strengthFor(id,s){return s?.lrsNta&&id==="K6"?LRS_STRENGTH:STRENGTHS[id]}
 
 const MAX_POINTS=24;
-const GRADE_PERCENTAGES={1:87,2:73,3:59,4:45,5:18};
+const GRADE_PERCENTAGES={1:80,2:66,3:50,4:40,5:18};
 const T=Object.fromEntries(Object.entries(GRADE_PERCENTAGES).map(([g,p])=>[g,Math.ceil(MAX_POINTS*p/100)]));
 const GRADE_NAMES={1:"sehr gut (1)",2:"gut (2)",3:"befriedigend (3)",4:"ausreichend (4)",5:"mangelhaft (5)",6:"ungenügend (6)"};
 const GRADE_ROWS=[1,2,3,4,5,6].map(n=>{
@@ -530,11 +530,11 @@ const GRADE_ROWS=[1,2,3,4,5,6].map(n=>{
 function gradeFor(p){p=Number(p)||0;for(const g of [1,2,3,4,5])if(p>=T[g])return g;return 6}
 function gradeDisplayFor(p){
   p=Number(p)||0;
-  if(p>=24)return "1+";if(p>=22)return "1";if(p>=21)return "1−";
-  if(p>=20)return "2+";if(p>=19)return "2";if(p>=18)return "2−";
-  if(p>=17)return "3+";if(p>=16)return "3";if(p>=15)return "3−";
-  if(p>=14)return "4+";if(p>=12)return "4";if(p>=11)return "4−";
-  if(p>=10)return "5+";if(p>=6)return "5";if(p>=5)return "5−";
+  if(p>=24)return "1+";if(p>=21)return "1";if(p>=20)return "1−";
+  if(p>=19)return "2+";if(p>=17)return "2";if(p>=16)return "2−";
+  if(p>=15)return "3+";if(p>=13)return "3";if(p>=12)return "3−";
+  if(p>=11)return "4";if(p>=10)return "4−";
+  if(p>=9)return "5+";if(p>=6)return "5";if(p>=5)return "5−";
   return "6";
 }
 
