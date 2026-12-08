@@ -262,7 +262,7 @@ dialog::backdrop{background:rgba(20,35,45,.4)}
           </div>
           <div class="box-field">
             <label class="check"><input id="lrsNta" type="checkbox"> Nachteilsausgleich Rechtschreibung (LRS)</label>
-            <span class="help">K6 bewertet dann nur die sichtbare Prüfung und Satzschlusszeichen.</span>
+            <span class="help">K6 bewertet dann nur die Punkte am Satzende im ganzen Text.</span>
             <input class="nta-text" id="ntaText" placeholder="weiterer Nachteilsausgleich, z. B. Zeitzugabe">
           </div>
         </div>
@@ -295,7 +295,7 @@ dialog::backdrop{background:rgba(20,35,45,.4)}
           <button class="btn orange" id="printFeedback">Rückmeldung drucken</button>
           <button class="btn danger" id="deleteStudent">Eintrag löschen</button>
         </div>
-        <div class="notice">Die Note wird ausschließlich aus den Punkten berechnet (24 Punkte = 6 Bereiche × 4). Hilfeseite und Vorlesen sind erlaubte Hilfen und führen nicht zu Abzug. Einen Fehler nicht mehrfach abwerten: K4 Wortwahl, K5 Satzbau, K6 Schreibung. Zieldifferent unterrichtete Kinder (Förderstandard) werden nicht mit diesem Schlüssel benotet. Der Druck erfolgt in Graustufen.</div>
+        <div class="notice">Die Note wird ausschließlich aus den Punkten berechnet (24 Punkte = 6 Bereiche × 4). Hilfeseite und Vorlesen sind erlaubte Hilfen und führen nicht zu Abzug. Einen Fehler nicht mehrfach abwerten: K4 Wortwahl, K5 Satzbau, K6 Nomen, Satzanfänge, Punkte. Zieldifferent unterrichtete Kinder (Förderstandard) werden nicht mit diesem Schlüssel benotet. Der Druck erfolgt in Graustufen.</div>
       </div>
     </div>
   </section>
@@ -440,32 +440,33 @@ const CRITERIA=[
     "Kurzer, zusammenhängender Text aus überwiegend vollständigen und verständlichen Sätzen.",
     "Sätze passend verbunden; unterschiedliche Satzanfänge und eindeutige Bezüge machen den Text gut lesbar.",
     "Informationen flüssig und abwechslungsreich verknüpft; auch längere Sätze bleiben klar."]},
-  {id:"K6",title:"K6 · Rechtschreibung und Satzzeichen prüfen",short:"Schreibung prüfen",
-   desc:"Satzanfänge, Nomen und Punkte prüfen und die Prüfung im Text zeigen.",
+  {id:"K6",title:"K6 · Sprachliche Richtigkeit: Nomen, Satzanfänge, Punkte",short:"Sprachliche Richtigkeit",
+   desc:"Im ganzen Text: Nomen groß, Satzanfänge groß, Punkt am Satzende. Bewertet wird der ganze Text, nicht nur die geprüften Stellen.",
    levels:[
-    "Keine Prüfung sichtbar; die Schreibung erschwert das Lesen stark.",
-    "Prüfung kaum oder unvollständig sichtbar; Satzanfänge, Nomen und Satzschlusszeichen sind oft fehlerhaft.",
-    "Prüfung sichtbar; Satzanfänge, Nomen, Satzschlusszeichen und geübte Tierwörter sind überwiegend richtig.",
-    "Prüfschritte gezielt genutzt und gefundene Fehler berichtigt; Satzgrenzen und geübte Schreibungen weitgehend sicher.",
-    "Auch bei abwechslungsreichen Sätzen weitgehend sicher; Unsicherheiten mit dem Material überprüft."]}
+    "Im ganzen Text sind Nomen, Satzanfänge und Punkte überwiegend falsch; Satzgrenzen sind kaum zu erkennen.",
+    "Im ganzen Text gelingen Nomen, Satzanfänge und Punkte nur teilweise; in mindestens einem Bereich gibt es häufige Fehler.",
+    "Im ganzen Text sind Nomen, Satzanfänge und Punkte überwiegend richtig; einzelne Fehler stören das Lesen nicht.",
+    "Im ganzen Text sind Nomen, Satzanfänge und Punkte weitgehend sicher; nur vereinzelte Fehler.",
+    "Im ganzen Text sind Nomen, Satzanfänge und Punkte durchgehend richtig, auch bei zusammengesetzten Nomen und längeren Sätzen."]}
 ];
-const K6_EXPECT="Sichtbare Prüfung laut Auftrag: ein Satzanfang eingekreist, zwei Nomen unterstrichen, ein Punkt markiert. Saubere Verbesserungen über dem Wort zählen positiv.";
+const K6_EXPECT="Gemessen wird der ganze Text: Ist jedes Nomen groß, jeder Satzanfang groß und steht am Satzende ein Punkt? Die Prüfspuren aus dem Auftrag (Satzanfang einkreisen, Nomen unterstreichen, Punkt markieren) zeigen, dass das Kind selbst geprüft hat; sie bringen allein keine Punkte. Saubere Verbesserungen zählen als richtig.";
 
-const LRS_K6={id:"K6",title:"K6 · Prüfen und Satzschlusszeichen",short:"Prüfen und Satzschlusszeichen",
-  desc:"Die Prüfung im Text zeigen und Satzschlusszeichen setzen (Nachteilsausgleich Rechtschreibung).",
+const K6_EXPECT_LRS="Gemessen wird der ganze Text: Steht am Ende jedes Satzes ein Punkt? Groß- und Kleinschreibung wird wegen des Nachteilsausgleichs nicht bewertet. Die Prüfspuren aus dem Auftrag bringen allein keine Punkte.";
+const LRS_K6={id:"K6",title:"K6 · Satzgrenzen: Punkte am Satzende",short:"Punkte am Satzende",
+  desc:"Im ganzen Text Satzgrenzen erkennen und Punkte setzen (Nachteilsausgleich Rechtschreibung: Groß- und Kleinschreibung wird nicht bewertet).",
   levels:[
-    "Keine Prüfung sichtbar; Satzschlusszeichen fehlen.",
-    "Prüfung in Ansätzen sichtbar; Satzschlusszeichen fehlen noch häufig.",
-    "Prüfung sichtbar; Satzschlusszeichen sind überwiegend gesetzt.",
-    "Prüfschritte gezielt genutzt; Satzgrenzen und Satzschlusszeichen meistens passend.",
-    "Sicher geprüft; Satzschlusszeichen durchgehend passend."]};
+    "Im ganzen Text fehlen Punkte am Satzende fast immer; Satzgrenzen sind kaum zu erkennen.",
+    "Im ganzen Text fehlen Punkte am Satzende noch häufig.",
+    "Im ganzen Text stehen Punkte am Satzende überwiegend richtig.",
+    "Im ganzen Text sind Satzgrenzen und Punkte weitgehend sicher.",
+    "Im ganzen Text sind Satzgrenzen und Punkte durchgehend richtig, auch bei längeren Sätzen."]};
 const LRS_K6_FEEDBACK=[
-  "Eine Prüfung deines Textes ist noch nicht sichtbar.",
-  "Du hast mit dem Prüfen angefangen. Achte noch auf die Punkte am Satzende.",
-  "Du zeigst deine Prüfung und setzt überwiegend Punkte am Satzende.",
-  "Du prüfst gezielt und setzt die Satzschlusszeichen meistens passend.",
-  "Du prüfst sicher und setzt die Satzschlusszeichen durchgehend passend."];
-const LRS_K6_NEXT="Lies deinen Text Satz für Satz: Wo endet ein Satz? Steht dort ein Punkt? Zeige deine Prüfung, indem du einen Punkt markierst.";
+  "In deinem Text fehlen die Punkte am Satzende noch fast immer.",
+  "In deinem Text fehlen noch oft Punkte am Satzende.",
+  "In deinem Text stehen die Punkte am Satzende meistens richtig.",
+  "Du erkennst im ganzen Text sicher, wo ein Satz endet, und setzt dort einen Punkt.",
+  "Im ganzen Text setzt du die Punkte am Satzende durchgehend richtig."];
+const LRS_K6_NEXT="Lies deinen Text am Ende Satz für Satz leise vor: Wo endet ein Satz? Steht dort ein Punkt?";
 
 const FEEDBACK={
   K1:["Die Informationen aus dem Material fehlen noch.",
@@ -493,11 +494,11 @@ const FEEDBACK={
       "Du schreibst einen zusammenhängenden Text aus verständlichen Sätzen.",
       "Du verbindest deine Sätze gut und beginnst sie unterschiedlich.",
       "Du schreibst flüssig und abwechslungsreich; auch längere Sätze sind klar."],
-  K6:["Eine Prüfung deines Textes ist noch nicht sichtbar.",
-      "Satzanfänge, Nomen und Punkte gelingen noch nicht sicher.",
-      "Du zeigst deine Prüfung; Satzanfänge, Nomen und Punkte sind überwiegend richtig.",
-      "Du prüfst gezielt und verbesserst gefundene Fehler.",
-      "Du schreibst sehr sicher und prüfst Unsicherheiten mit dem Material."]
+  K6:["Nomen, Satzanfänge und Punkte sind in deinem Text noch überwiegend falsch.",
+      "Nomen, Satzanfänge und Punkte gelingen in deinem Text erst teilweise.",
+      "Nomen, Satzanfänge und Punkte sind in deinem Text überwiegend richtig.",
+      "Nomen, Satzanfänge und Punkte sind in deinem ganzen Text fast immer richtig.",
+      "Nomen, Satzanfänge und Punkte sind in deinem ganzen Text durchgehend richtig."]
 };
 const NEXT_STEPS={
   K1:"Lies den Sachtext Satz für Satz und markiere: Tiername, Maß (Zahl, Einheit und wozu sie gehört), Lebensraum, Nahrung. Prüfe, ob jede Angabe in deinem Text zum Material passt.",
@@ -505,12 +506,12 @@ const NEXT_STEPS={
   K3:"Nutze die Reihenfolge der Hilfeseite: Überschrift → Tiername und Überblick mit Maß → Aussehen → Lebensraum → Nahrung. Was zusammengehört, steht zusammen.",
   K4:"Schreibe wie im Lexikon: ohne Meinung („süß“, „toll“) und im Präsens. Ersetze allgemeine Wörter durch genaue Wörter aus dem Material.",
   K5:"Schreibe ganze Sätze mit Verb. Verbinde Sätze mit Wörtern wie „und“, „außerdem“ oder „dabei“ und beginne sie unterschiedlich.",
-  K6:"Prüfe am Ende Satz für Satz: Großer Satzanfang? Nomen groß? Punkt am Ende? Vergleiche schwierige Tierwörter mit dem Material."
+  K6:"Prüfe am Ende jeden Satz deines ganzen Textes: Großer Satzanfang? Alle Nomen groß (Artikelprobe: der, die, das)? Punkt am Ende?"
 };
-const SKILLS={K1:"wichtige Informationen aus dem Material herausfinden",K2:"das Aussehen eines Tieres beschreiben",K3:"deinen Text ordnen",K4:"sachlich wie in einem Lexikon schreiben",K5:"verständliche Sätze schreiben",K6:"deinen Text prüfen"};
-const STRENGTHS={K1:"Deine Angaben passen zum Material",K2:"Man kann sich das Aussehen des Tieres vorstellen",K3:"Dein Text ist gut geordnet",K4:"Du schreibst sachlich und im Präsens",K5:"Man kann deine Sätze gut verstehen",K6:"Du prüfst deinen Text sichtbar"};
-const LRS_SKILL="deinen Text prüfen und Punkte setzen";
-const LRS_STRENGTH="Du prüfst deinen Text und setzt Punkte am Satzende";
+const SKILLS={K1:"wichtige Informationen aus dem Material herausfinden",K2:"das Aussehen eines Tieres beschreiben",K3:"deinen Text ordnen",K4:"sachlich wie in einem Lexikon schreiben",K5:"verständliche Sätze schreiben",K6:"Nomen, Satzanfänge und Punkte richtig schreiben"};
+const STRENGTHS={K1:"Deine Angaben passen zum Material",K2:"Man kann sich das Aussehen des Tieres vorstellen",K3:"Dein Text ist gut geordnet",K4:"Du schreibst sachlich und im Präsens",K5:"Man kann deine Sätze gut verstehen",K6:"Nomen, Satzanfänge und Punkte sind richtig"};
+const LRS_SKILL="Punkte am Satzende setzen";
+const LRS_STRENGTH="Du setzt Punkte am Satzende";
 
 function criterionFor(c,s){return s?.lrsNta&&c.id==="K6"?LRS_K6:c}
 function feedbackFor(c,s,lv){return s?.lrsNta&&c.id==="K6"?LRS_K6_FEEDBACK[lv]:FEEDBACK[c.id][lv]}
@@ -586,7 +587,7 @@ function renderRubric(){
     const c=criterionFor(base,s),lv=clampLv(s.levels[base.id]);
     let expect="";
     if(v&&v.expect[base.id])expect='<div class="expect"><b>Erwartung '+escapeHtml(v.short)+':</b> '+escapeHtml(v.expect[base.id])+'</div>';
-    if(base.id==="K6")expect='<div class="expect"><b>Prüfung:</b> '+escapeHtml(K6_EXPECT)+'</div>';
+    if(base.id==="K6")expect='<div class="expect"><b>So wird bewertet:</b> '+escapeHtml(s.lrsNta?K6_EXPECT_LRS:K6_EXPECT)+'</div>';
     return '<div class="criterion">'+
       '<div class="criterion-head"><div><h3>'+escapeHtml(c.title)+'</h3><p>'+escapeHtml(c.desc)+'</p></div><span class="grade-pill">'+lv+'</span></div>'+expect+
       '<div class="level-buttons">'+[0,1,2,3,4].map(n=>'<button type="button" class="level-btn '+(lv===n?'selected':'')+'" aria-pressed="'+(lv===n)+'" data-level="'+n+'" data-cid="'+base.id+'">'+n+' · '+LEVEL_NAMES[n]+'</button>').join("")+'</div>'+
