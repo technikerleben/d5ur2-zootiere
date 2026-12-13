@@ -231,7 +231,7 @@ p.print-next{margin:0;border:1.5px dashed #444;border-radius:10px;padding:12px 1
     <h1>Auswertung &amp; Rückmeldung</h1>
     <p>Lexikontext über ein Zootier (Biber oder Breitmaulnashorn) in den Bereichen K1–K7 auswerten, Rückmeldung erzeugen und die Note transparent aus den Punkten berechnen. Alle Daten bleiben ausschließlich im Browserspeicher dieses Geräts.</p>
   </div>
-  <div class="header-badge"><b>Notenlogik · Fach Deutsch</b><br>K1–K6 (Text) je 0–4 Punkte, K7 Schreibplan je Stufe 0,75 Punkte: zusammen 27 Punkte. Mindeststandard überall (13,5 Punkte) = befriedigend; 4 ab 80 % des Mindeststandards, 1 ab 80 % des Leistungsstandards.</div>
+  <div class="header-badge"><b>Notenlogik · Fach Deutsch</b><br>100 Punkte mit Schwerpunkten: Informationen und Aussehen je 22, Aufbau 15, Sachlich 13, Sätze 10, Richtigkeit 8, Schreibplan 10. Zusatz für Besonderheiten aus dem Interview: 0 · 5 · 10 (höchstens 100 zählen). 1 ab 80 · 2 ab 66 · 3 ab 50 (Mindeststandard überall) · 4 ab 40 · 5 ab 18.</div>
 </div>
 </header>
 
@@ -296,7 +296,7 @@ p.print-next{margin:0;border:1.5px dashed #444;border-radius:10px;padding:12px 1
         <div class="variant-hint hidden" id="variantHint">Bitte zuerst die Variante wählen – dann erscheinen bei K1, K2 und K4 die Erwartungen aus dem Material.</div>
 
         <div class="summary">
-          <div class="stat"><b id="corePoints">0 / 27</b><span>Punkte</span></div>
+          <div class="stat"><b id="corePoints">0 / 100</b><span>Punkte</span></div>
           <div class="stat level"><b id="overallLevel">–</b><span>Gesamtbild der Standards</span></div>
           <div class="stat"><b id="minCount">0 / 7</b><span>Bereiche mit Mindeststandard</span></div>
           <div class="stat grade"><b id="gradeSuggestion">–</b><span>Note</span></div>
@@ -310,6 +310,12 @@ p.print-next{margin:0;border:1.5px dashed #444;border-radius:10px;padding:12px 1
             <div class="feedback-text" id="autoFeedback"></div>
           </div>
           <div class="feedback-card">
+            <h3>Zusatz: Besonderheit aus dem Interview</h3>
+            <select id="bonus" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:9px;margin-bottom:10px">
+              <option value="0">0 Punkte – keine zusätzliche Besonderheit</option>
+              <option value="5">5 Punkte – eine passende Besonderheit (z. B. Schlamm schützt, nachts aktiv)</option>
+              <option value="10">10 Punkte – mehrere passende Besonderheiten</option>
+            </select>
             <h3>Zitat aus dem Text (für den Druck)</h3>
             <textarea id="quote" rows="2" placeholder="Optional: ein gelungener Satz des Kindes, z. B. Die Haut ist grau und dick."></textarea>
             <h3 style="margin-top:10px">Eigene Ergänzung</h3>
@@ -323,7 +329,7 @@ p.print-next{margin:0;border:1.5px dashed #444;border-radius:10px;padding:12px 1
           <button class="btn orange" id="printFeedback">Rückmeldung drucken</button>
           <button class="btn danger" id="deleteStudent">Eintrag löschen</button>
         </div>
-        <div class="notice">Die Note wird ausschließlich aus den Punkten berechnet (27 Punkte: K1–K6 je höchstens 4, K7 Schreibplan höchstens 3). Hilfeseite und Vorlesen sind erlaubte Hilfen und führen nicht zu Abzug. Einen Fehler nicht mehrfach abwerten: K4 Wortwahl, K5 Satzbau, K6 Nomen, Satzanfänge, Punkte. Zieldifferent unterrichtete Kinder (Förderstandard) werden nicht mit diesem Schlüssel benotet. Der Druck erfolgt in Graustufen.</div>
+        <div class="notice">Die Note wird ausschließlich aus den Punkten berechnet (100 Punkte mit Schwerpunkten auf Informationen und Aussehen; Zusatz für Besonderheiten, höchstens 100 zählen). Hilfeseite und Vorlesen sind erlaubte Hilfen und führen nicht zu Abzug. Einen Fehler nicht mehrfach abwerten: K4 Wortwahl, K5 Satzbau, K6 Nomen, Satzanfänge, Punkte. Zieldifferent unterrichtete Kinder (Förderstandard) werden nicht mit diesem Schlüssel benotet. Der Druck erfolgt in Graustufen.</div>
       </div>
     </div>
   </section>
@@ -366,7 +372,7 @@ p.print-next{margin:0;border:1.5px dashed #444;border-radius:10px;padding:12px 1
       <div class="print-cut">Für Eltern</div>
       <div class="print-parents-row">
         <div class="print-parents-text">
-          <p class="print-result-line"><span data-f="printFrontPoints"></span> von 27 Punkten · Note: <strong data-f="printFrontGrade"></strong><span data-f="printHelps"></span></p>
+          <p class="print-result-line"><span data-f="printFrontPoints"></span> von 100 Punkten · Note: <strong data-f="printFrontGrade"></strong><span data-f="printHelps"></span></p>
           <p class="print-parents-info">Was in den Bereichen K1–K7 bewertet wird und wie sich die Note ergibt, finden Sie auf der TaskCards-Pinnwand der Reihe (QR-Code).</p>
           <div class="print-signatures">
             <div><div class="print-sig-line"></div><div class="print-sig-label">Herr Wegemann · <span data-f="printToday"></span></div></div>
@@ -385,13 +391,13 @@ p.print-next{margin:0;border:1.5px dashed #444;border-radius:10px;padding:12px 1
     <div class="print-title-band"></div>
     <p class="print-back-intro">Das Raster zeigt, was bei der Klassenarbeit „Lexikontext über ein Zootier“ bewertet wird: dieselben Bereiche wie in der Probearbeit und auf „Dein Text: Das zählt“. Die Stufe Ihres Kindes steht auf seiner Rückmeldung. Mit Nachteilsausgleich Rechtschreibung (LRS) wird in K6 nur der Punkt am Satzende bewertet.</p>
     <div class="print-legend">
-      <span><b>0</b> nicht vorhanden</span><span><b>1</b> in Ansätzen vorhanden</span><span><b>2</b> Mindeststandard</span><span><b>3</b> Regelstandard</span><span><b>4</b> Leistungsstandard</span>
+      <span>Die Kästchen zeigen die Punkte je Stufe, von oben nach unten: nicht vorhanden · in Ansätzen · Mindeststandard · Regelstandard · Leistungsstandard.</span>
     </div>
     <div class="print-rubric-grid" data-f="printRubricGrid"></div>
     <div class="print-evaluation">
       <h3>Notenschlüssel</h3>
       <div class="print-key-grid" data-f="printGradeKey"></div>
-      <p class="print-points">Bewertungsbasis: 27 Punkte (K1–K6 je höchstens 4 Punkte, K7 Schreibplan höchstens 3 Punkte = 11 %).</p>
+      <p class="print-points">Bewertungsbasis: 100 Punkte. Zusatz für passende Besonderheiten aus dem Interview: 0 · 5 · 10 Punkte; er gleicht fehlende Punkte aus, höchstens 100 zählen.</p>
     </div>
     <div class="print-philosophy"><strong>Was wirklich zählt:</strong> Der Aufbau deiner Kompetenzen steht im Vordergrund. Eine Note kann nicht deinen gesamten Lernerfolg zeigen. Die Rückmeldung zu deinen Fähigkeiten und deinen nächsten Lernschritten ist deshalb wichtiger als die Note.</div>
   </section>
@@ -400,7 +406,7 @@ p.print-next{margin:0;border:1.5px dashed #444;border-radius:10px;padding:12px 1
 
 <dialog id="settingsDialog">
   <div class="dialog-head"><h2>Notenschlüssel · Fach Deutsch</h2><button class="btn secondary small" id="closeSettings">Schließen</button></div>
-  <p>Die Grenzen beziehen sich auf <strong>27 Punkte</strong> (K7 Schreibplan zählt 0,75 Punkte je Stufe): ausreichend ab 80 % des Mindeststandards (10,75 Punkte), befriedigend bei Mindeststandard in allen Bereichen (13,5 Punkte), sehr gut ab 80 % des Leistungsstandards (21,5 Punkte).</p>
+  <p>Die Grenzen beziehen sich auf <strong>100 Punkte</strong>: ausreichend ab 40 (80 % des Mindeststandards), befriedigend ab 50 (Mindeststandard in allen Bereichen), gut ab 66, sehr gut ab 80 (80 % des Leistungsstandards). Der Zusatz für Besonderheiten zählt mit, höchstens 100.</p>
   <div class="settings-grid" id="settingsGrid"></div>
   <p class="notice">Fünf von sechs Mindeststandards sind eine pädagogische Orientierung, keine zweite Notenbedingung. Die Punkte bestimmen die rechnerische Note; die Lehrkraft begründet ihre Entscheidung pädagogisch.</p>
 </dialog>
@@ -483,8 +489,8 @@ const CRITERIA=[
     "Im ganzen Text ist bei Nomen, Satzanfängen und Punkten mehr richtig als falsch; auch mehrere Fehler in einem Bereich sind möglich.",
     "Im ganzen Text sind Nomen, Satzanfänge und Punkte weitgehend sicher; nur vereinzelte Fehler.",
     "Im ganzen Text sind Nomen, Satzanfänge und Punkte durchgehend richtig, auch bei zusammengesetzten Nomen und längeren Sätzen."]},
-  {id:"K7",weight:0.75,title:"K7 · Schreibplan anlegen",short:"Schreibplan",
-   desc:"Stichwörter aus dem Interview richtig im Schreibplan ordnen: Überblick, Aussehen, Lebensraum, Nahrung. Zählt 0,75 Punkte je Stufe (höchstens 3 Punkte).",
+  {id:"K7",title:"K7 · Schreibplan anlegen",short:"Schreibplan",
+   desc:"Stichwörter aus dem Interview richtig im Schreibplan ordnen: Überblick, Aussehen, Lebensraum, Nahrung. Höchstens 10 von 100 Punkten.",
    levels:[
     "Es ist kein Schreibplan angelegt.",
     "Nur einzelne Felder sind ausgefüllt, oder die Angaben stehen meist im falschen Feld (z. B. keine äußeren Merkmale unter Aussehen).",
@@ -492,6 +498,9 @@ const CRITERIA=[
     "Alle Bereiche enthalten passende, richtige Stichwörter aus dem Interview: vier Merkmale und ein Maß mit Einheit.",
     "Der Plan ist vollständig, richtig und knapp, das Maß steht mit Bezug; er ist erkennbar die Grundlage des Textes."]}
 ];
+const POINTS={K1:[0,6,11,17,22],K2:[0,6,11,17,22],K3:[0,4,8,11,15],K4:[0,3,6,10,13],K5:[0,3,5,8,10],K6:[0,2,4,6,8],K7:[0,3,5,8,10]};
+CRITERIA.forEach(c=>c.points=POINTS[c.id]);
+const BONUS_LEVELS=[0,5,10];
 const K6_EXPECT="Gemessen wird der ganze Text: Ist jedes Nomen groß, jeder Satzanfang groß und steht am Satzende ein Punkt? Die Prüfspuren aus dem Auftrag (Satzanfang einkreisen, Nomen unterstreichen, Punkt markieren) zeigen, dass das Kind selbst geprüft hat; sie bringen allein keine Punkte. Saubere Verbesserungen zählen als richtig.";
 
 const K6_EXPECT_LRS="Gemessen wird der ganze Text: Steht am Ende jedes Satzes ein Punkt? Groß- und Kleinschreibung wird wegen des Nachteilsausgleichs nicht bewertet. Die Prüfspuren aus dem Auftrag bringen allein keine Punkte.";
@@ -579,10 +588,10 @@ function nextStepFor(c,s){return s?.lrsNta&&c.id==="K6"?LRS_K6_NEXT:NEXT_STEPS[c
 function skillFor(id,s){return s?.lrsNta&&id==="K6"?LRS_SKILL:SKILLS[id]}
 function strengthFor(id,s){return s?.lrsNta&&id==="K6"?LRS_STRENGTH:STRENGTHS[id]}
 
-const MAX_POINTS=CRITERIA.reduce((a,c)=>a+4*(c.weight||1),0);
+const MAX_POINTS=100;
 const GRADE_PERCENTAGES={1:80,2:66,3:50,4:40,5:18};
-const T=Object.fromEntries(Object.entries(GRADE_PERCENTAGES).map(([g,p])=>[g,Math.floor(MAX_POINTS*p/100*4)/4]));
-const MIN_POINTS=CRITERIA.reduce((a,c)=>a+2*(c.weight||1),0);
+const T=Object.fromEntries(Object.entries(GRADE_PERCENTAGES).map(([g,p])=>[g,Math.round(MAX_POINTS*p/100)]));
+const MIN_POINTS=CRITERIA.reduce((a,c)=>a+c.points[2],0);
 const fmtP=x=>String(Math.round(x*100)/100).replace('.',',');
 const GRADE_NAMES={1:"sehr gut (1)",2:"gut (2)",3:"befriedigend (3)",4:"ausreichend (4)",5:"mangelhaft (5)",6:"ungenügend (6)"};
 const GRADE_ROWS=[1,2,3,4,5,6].map(n=>{
@@ -592,8 +601,7 @@ function gradeFor(p){p=Number(p)||0;for(const g of [1,2,3,4,5])if(p>=T[g])return
 function gradeDisplayFor(p){
   p=Number(p)||0;const g=gradeFor(p);
   if(g===6)return "6";
-  const lo=T[g],hi=g===1?MAX_POINTS:T[g-1],span=hi-lo;
-  if(g===1)return p>=MAX_POINTS-0.001?"1+":p<lo+0.75?"1−":"1";
+  const lo=T[g],hi=g===1?MAX_POINTS+1:T[g-1],span=hi-lo;
   if(p>=hi-span/4)return g+"+";
   if(p<lo+span/4)return g+"−";
   return String(g);
@@ -607,7 +615,7 @@ function today(){return new Date().toISOString().slice(0,10)}
 function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[m]))}
 function clampLv(v){return Math.max(0,Math.min(4,Number(v)||0))}
 function normalize(list){return list.map(s=>({...s,lrsNta:Boolean(s.lrsNta),helps:{page:Boolean(s.helps?.page),read:Boolean(s.helps?.read)},levels:Object.fromEntries(CRITERIA.map(c=>[c.id,clampLv(s.levels?.[c.id])]))}))}
-function blankStudent(prev){return {id:uid(),name:"",className:prev?.className||"5.3",date:prev?.date||today(),variant:prev?.variant||"",termin:prev?.termin||"",helps:{page:false,read:false},lrsNta:false,ntaText:"",levels:Object.fromEntries(CRITERIA.map(c=>[c.id,0])),notes:{},teacherComment:"",quote:"",createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()}}
+function blankStudent(prev){return {id:uid(),name:"",className:prev?.className||"5.3",date:prev?.date||today(),variant:prev?.variant||"",termin:prev?.termin||"",helps:{page:false,read:false},lrsNta:false,ntaText:"",levels:Object.fromEntries(CRITERIA.map(c=>[c.id,0])),notes:{},teacherComment:"",quote:"",bonus:0,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()}}
 
 let students=normalize(load());
 let currentId=students[0]?.id||null;
@@ -616,12 +624,14 @@ function touch(s){s.updatedAt=new Date().toISOString();persist()}
 
 function metrics(s){
   const lv=CRITERIA.map(c=>clampLv(s.levels[c.id]));
-  const total=CRITERIA.reduce((a,c)=>a+clampLv(s.levels[c.id])*(c.weight||1),0);
+  const base=CRITERIA.reduce((a,c)=>a+c.points[clampLv(s.levels[c.id])],0);
+  const bonus=BONUS_LEVELS.includes(Number(s.bonus))?Number(s.bonus):0;
+  const total=Math.min(MAX_POINTS,base+bonus);
   const count=t=>lv.filter(v=>v>=t).length;
   const min=count(2),reg=count(3),perf=count(4);
   let overall="in Ansätzen";
   if(perf>=6)overall="Leistungsstandard";else if(reg>=6)overall="Regelstandard";else if(min>=6)overall="Mindeststandard";
-  return {total,min,reg,perf,overall,grade:gradeFor(total),gradeDisplay:gradeDisplayFor(total)};
+  return {total,base,bonus,min,reg,perf,overall,grade:gradeFor(total),gradeDisplay:gradeDisplayFor(total)};
 }
 function visibleStudents(){
   const fv=el("filterVariant").value,ft=el("filterTermin").value;
@@ -650,8 +660,8 @@ function renderRubric(){
     if(v&&v.expect[base.id])expect='<div class="expect"><b>Erwartung '+escapeHtml(v.short)+':</b> '+escapeHtml(v.expect[base.id])+'</div>';
     if(base.id==="K6")expect='<div class="expect"><b>So wird bewertet:</b> '+escapeHtml(s.lrsNta?K6_EXPECT_LRS:K6_EXPECT)+'</div>';
     return '<div class="criterion">'+
-      '<div class="criterion-head"><div><h3>'+escapeHtml(c.title)+'</h3><p>'+escapeHtml(c.desc)+'</p></div><span class="grade-pill">'+(base.weight?fmtP(lv*base.weight)+' P':lv)+'</span></div>'+expect+
-      '<div class="level-buttons">'+[0,1,2,3,4].map(n=>'<button type="button" class="level-btn '+(lv===n?'selected':'')+'" aria-pressed="'+(lv===n)+'" data-level="'+n+'" data-cid="'+base.id+'">'+n+' · '+LEVEL_NAMES[n]+'</button>').join("")+'</div>'+
+      '<div class="criterion-head"><div><h3>'+escapeHtml(c.title)+'</h3><p>'+escapeHtml(c.desc)+'</p></div><span class="grade-pill">'+base.points[lv]+' / '+base.points[4]+' P'+'</span></div>'+expect+
+      '<div class="level-buttons">'+[0,1,2,3,4].map(n=>'<button type="button" class="level-btn '+(lv===n?'selected':'')+'" aria-pressed="'+(lv===n)+'" data-level="'+n+'" data-cid="'+base.id+'">'+n+' · '+LEVEL_NAMES[n]+' ('+base.points[n]+')</button>').join("")+'</div>'+
       '<div class="descriptor">'+escapeHtml(c.levels[lv])+'</div>'+
       '<div class="criterion-note"><input data-note="'+base.id+'" value="'+escapeHtml(s.notes?.[base.id]||"")+'" placeholder="Optional: konkrete Beobachtung oder Textstelle"></div>'+
     '</div>';
@@ -676,6 +686,7 @@ function feedbackText(s){
   else if(best[0].lv>=2)parts.push("• "+feedbackFor(best[0].c,s,best[0].lv));
   else if(best[0].lv===1)parts.push("• Du hast erste Ansätze für deinen Lexikontext gezeigt.");
   else parts.push("• Wir besprechen gemeinsam deinen ersten Schritt.");
+  if(m.bonus>0)parts.push("• Du ergänzt passende Besonderheiten aus dem Interview.");
   if(m.grade>2){parts.push("","Dein nächster Übungstipp:","• "+nextStepFor(next.c,s))}
   parts.push("");
   if(m.grade<=2)parts.push("Weiter so – du arbeitest bereits sehr sicher.");
@@ -706,7 +717,7 @@ function renderAll(){
   el("studentName").value=s.name||"";el("studentClass").value=s.className||"5.3";el("studentDate").value=s.date||today();
   el("helpPage").checked=s.helps.page;el("helpRead").checked=s.helps.read;
   el("lrsNta").checked=s.lrsNta;el("ntaText").value=s.ntaText||"";
-  el("teacherComment").value=s.teacherComment||"";el("quote").value=s.quote||"";
+  el("teacherComment").value=s.teacherComment||"";el("quote").value=s.quote||"";el("bonus").value=String(s.bonus||0);
   renderSegs();renderRubric();renderSummary();
 }
 function openStudent(id){currentId=id;renderAll();window.scrollTo({top:0,behavior:"smooth"})}
@@ -714,15 +725,15 @@ function syncTop(){
   const s=current();if(!s)return;
   s.name=el("studentName").value.trim();s.className=el("studentClass").value.trim();s.date=el("studentDate").value;
   s.helps={page:el("helpPage").checked,read:el("helpRead").checked};
-  s.ntaText=el("ntaText").value;s.teacherComment=el("teacherComment").value;s.quote=el("quote").value;
+  s.ntaText=el("ntaText").value;s.teacherComment=el("teacherComment").value;s.quote=el("quote").value;s.bonus=Number(el("bonus").value)||0;
   touch(s);renderList();
 }
 function createStudent(){const s=blankStudent(current());students.push(s);currentId=s.id;persist();renderAll();el("studentName").focus()}
 function deleteCurrent(){const s=current();if(!s)return;if(!confirm('Eintrag für "'+(s.name||"dieses Kind")+'" wirklich löschen?'))return;students=students.filter(x=>x.id!==s.id);persist();currentId=students[0]?.id||null;renderAll()}
 function download(name,text,type){const blob=new Blob([text],{type});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function csv(){
-  const headers=["Name","Lerngruppe","Datum","Variante","Termin","Hilfeseite","Auftrag_vorgelesen","NTA_Rechtschreibung","Nachteilsausgleich",...CRITERIA.map(c=>c.id+" "+c.short),"Punkte","Note","Lehrkraft_Rueckmeldung","Zitat"];
-  const rows=students.map(s=>{const m=metrics(s);return [s.name,s.className,s.date,VARIANTS[s.variant]?.short||"",TERMINE[s.termin]||"",s.helps.page?"ja":"nein",s.helps.read?"ja":"nein",s.lrsNta?"ja":"nein",s.ntaText||"",...CRITERIA.map(c=>s.levels[c.id]+" – "+LEVEL_NAMES[s.levels[c.id]]),fmtP(m.total),m.gradeDisplay,s.teacherComment||"",s.quote||""]});
+  const headers=["Name","Lerngruppe","Datum","Variante","Termin","Hilfeseite","Auftrag_vorgelesen","NTA_Rechtschreibung","Nachteilsausgleich",...CRITERIA.map(c=>c.id+" "+c.short),"Zusatz","Punkte","Note","Lehrkraft_Rueckmeldung","Zitat"];
+  const rows=students.map(s=>{const m=metrics(s);return [s.name,s.className,s.date,VARIANTS[s.variant]?.short||"",TERMINE[s.termin]||"",s.helps.page?"ja":"nein",s.helps.read?"ja":"nein",s.lrsNta?"ja":"nein",s.ntaText||"",...CRITERIA.map(c=>s.levels[c.id]+" – "+LEVEL_NAMES[s.levels[c.id]]+" ("+c.points[s.levels[c.id]]+" P.)"),m.bonus,fmtP(m.total),m.gradeDisplay,s.teacherComment||"",s.quote||""]});
   const esc=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
   return "﻿"+[headers,...rows].map(r=>r.map(esc).join(";")).join("\n");
 }
@@ -760,6 +771,7 @@ function renderPrint(child,root){
   if(!can.length){can=rows.filter(r=>r.lv===1).slice(0,2);heading="Das gelingt dir schon in Ansätzen"}
   q("printStrengthsHeading").textContent=heading;
   q("printStrengths").replaceChildren(...(can.length?can.map(r=>li(feedbackFor(r.c,child,r.lv))):[li("Du hast einen eigenen Lexikontext geschrieben. Wir schauen gemeinsam, was dir beim nächsten Text hilft.")]));
+  if(m.bonus>0){const e=document.createElement("li");e.textContent=m.bonus>=10?"Du ergänzt mehrere passende Besonderheiten aus dem Interview.":"Du ergänzt eine passende Besonderheit aus dem Interview.";q("printStrengths").appendChild(e)}
   const quote=(child.quote||"").trim().replace(/^[„"“]+|[“"”]+$/g,"");
   q("printQuote").classList.toggle("hidden",!quote);
   q("printQuote").textContent=quote?"Du schreibst: „"+quote+"“":"";
@@ -779,9 +791,9 @@ function renderPrint(child,root){
 }
 function renderRaster(){
   const root=el("printRaster"),q=f=>root.querySelector('[data-f="'+f+'"]');
-  q("printRubricGrid").innerHTML=CRITERIA.map(c=>'<article class="print-rubric-card"><h3>'+escapeHtml(c.title)+'</h3><div class="print-rubric-desc">'+escapeHtml(c.desc)+'</div>'+
-      c.levels.map((d,i)=>'<div class="print-rubric-row"><span class="print-rubric-num">'+i+'</span><span>'+escapeHtml(d)+'</span></div>').join("")+'</article>').join("")+
-    '<article class="print-rubric-card print-rubric-notes"><p><strong>Wichtig:</strong> Ein guter Text muss nicht besonders lang sein. Es zählt, dass alle Angaben zum Material passen und gut geordnet sind.</p><p><strong>Hilfen:</strong> Die Hilfeseite und das Vorlesen des Auftrags sind erlaubt. Sie führen nicht zu weniger Punkten.</p><p><strong>Schreibplan:</strong> K7 zählt 0,75 Punkte je Stufe, höchstens 3 von 27 Punkten (11 %).</p></article>';
+  q("printRubricGrid").innerHTML=CRITERIA.map(c=>'<article class="print-rubric-card"><h3>'+escapeHtml(c.title)+' · bis '+c.points[4]+' P.</h3><div class="print-rubric-desc">'+escapeHtml(c.desc)+'</div>'+
+      c.levels.map((d,i)=>'<div class="print-rubric-row"><span class="print-rubric-num">'+c.points[i]+'</span><span>'+escapeHtml(d)+'</span></div>').join("")+'</article>').join("")+
+    '<article class="print-rubric-card print-rubric-notes"><p><strong>Wichtig:</strong> Ein guter Text muss nicht besonders lang sein. Es zählt, dass alle Angaben zum Material passen und gut geordnet sind.</p><p><strong>Hilfen:</strong> Die Hilfeseite und das Vorlesen des Auftrags sind erlaubt. Sie führen nicht zu weniger Punkten.</p><p><strong>Zusatz:</strong> Für passende Besonderheiten aus dem Interview gibt es 0 · 5 · 10 Punkte. Sie gleichen fehlende Punkte aus, höchstens 100 zählen.</p></article>';
   q("printGradeKey").innerHTML=GRADE_ROWS.map(r=>'<div class="print-key-cell"><strong>'+GRADE_NAMES[r.n]+'</strong><span>'+r.range+'</span></div>').join("");
 }
 
@@ -805,6 +817,7 @@ el("filterVariant").onchange=renderList;
 el("filterTermin").onchange=renderList;
 ["studentName","studentClass","studentDate","teacherComment","ntaText","quote"].forEach(id=>el(id).addEventListener("input",()=>{syncTop();if(id==="teacherComment")renderSummary()}));
 ["helpPage","helpRead"].forEach(id=>el(id).addEventListener("change",syncTop));
+el("bonus").addEventListener("change",()=>{syncTop();renderSummary();renderList()});
 el("lrsNta").addEventListener("change",()=>{const s=current();if(!s)return;s.lrsNta=el("lrsNta").checked;touch(s);renderRubric();renderSummary()});
 document.querySelectorAll("[data-variant]").forEach(b=>b.onclick=()=>{const s=current();s.variant=b.dataset.variant;touch(s);renderSegs();renderRubric();renderList()});
 document.querySelectorAll("[data-termin]").forEach(b=>b.onclick=()=>{const s=current();s.termin=b.dataset.termin;touch(s);renderSegs();renderList()});
