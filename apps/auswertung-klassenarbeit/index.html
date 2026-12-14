@@ -47,7 +47,7 @@ main{padding:20px 0 48px}
 .student-item.active{background:var(--mint-soft);border-color:#9de7df}
 .student-item strong{display:block;color:var(--blue2)}
 .student-item small{color:var(--muted)}
-.grade-pill{min-width:34px;height:34px;padding:0 6px;border-radius:999px;display:grid;place-items:center;background:#edf1f4;font-weight:950;color:var(--blue)}
+.grade-pill{min-width:34px;height:34px;padding:0 10px;white-space:nowrap;border-radius:999px;display:grid;place-items:center;background:#edf1f4;font-weight:950;color:var(--blue)}
 .empty{padding:22px 14px;text-align:center;color:var(--muted);line-height:1.5}
 .editor{padding:18px}
 .top-form{display:grid;grid-template-columns:1.3fr .5fr .7fr;gap:12px;margin-bottom:12px}
@@ -208,6 +208,11 @@ p.print-next{margin:0;border:1.5px dashed #444;border-radius:10px;padding:12px 1
 .print-parents-text{flex:1}
 .print-parents-info{font-size:8.5pt;color:#333;margin:2px 0 8px;line-height:1.3}
 .print-qr{width:27mm;height:27mm;flex:none}
+.print-status{margin-top:12px;border-radius:10px;padding:10px 14px;font-size:12pt;line-height:1.4}
+.print-status.is-passed{border:2.5px solid #111}
+.print-status.is-open{border:2.5px dashed #111}
+.print-status-check{margin-top:6px;font-size:12pt}
+.print-status-line{display:inline-block;width:70mm;border-bottom:1px solid #555;height:1em;vertical-align:bottom}
 @media print{
   html,body{margin:0!important;padding:0!important;background:#fff!important}
   body>header,body>main,body>dialog{display:none!important}
@@ -310,6 +315,8 @@ p.print-next{margin:0;border:1.5px dashed #444;border-radius:10px;padding:12px 1
             <div class="feedback-text" id="autoFeedback"></div>
           </div>
           <div class="feedback-card">
+            <h3>Re-Test</h3>
+            <div id="retestBox" style="margin-bottom:12px"></div>
             <h3>Zusatz: Besonderheit aus dem Interview</h3>
             <select id="bonus" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:9px;margin-bottom:10px">
               <option value="0">0 Punkte – keine zusätzliche Besonderheit</option>
@@ -346,6 +353,8 @@ p.print-next{margin:0;border:1.5px dashed #444;border-radius:10px;padding:12px 1
       <div class="print-meta-small">Arbeit vom <span data-f="printDate"></span></div>
     </div>
 
+    <div class="print-status" data-f="printStatus"></div>
+
     <h2 class="print-section" data-f="printStrengthsHeading">Das kannst du schon</h2>
     <div class="print-can-box">
       <ul class="print-can" data-f="printStrengths"></ul>
@@ -373,6 +382,7 @@ p.print-next{margin:0;border:1.5px dashed #444;border-radius:10px;padding:12px 1
       <div class="print-parents-row">
         <div class="print-parents-text">
           <p class="print-result-line"><span data-f="printFrontPoints"></span> von 100 Punkten · Note: <strong data-f="printFrontGrade"></strong><span data-f="printHelps"></span></p>
+          <p class="print-parents-info" data-f="printRetestParents"></p>
           <p class="print-parents-info">Was in den Bereichen K1–K7 bewertet wird und wie sich die Note ergibt, finden Sie auf der TaskCards-Pinnwand der Reihe (QR-Code).</p>
           <div class="print-signatures">
             <div><div class="print-sig-line"></div><div class="print-sig-label">Herr Wegemann · <span data-f="printToday"></span></div></div>
@@ -397,7 +407,7 @@ p.print-next{margin:0;border:1.5px dashed #444;border-radius:10px;padding:12px 1
     <div class="print-evaluation">
       <h3>Notenschlüssel</h3>
       <div class="print-key-grid" data-f="printGradeKey"></div>
-      <p class="print-points">Bewertungsbasis: 100 Punkte. Zusatz für passende Besonderheiten aus dem Interview: 0 · 5 · 10 Punkte; er gleicht fehlende Punkte aus, höchstens 100 zählen.</p>
+      <p class="print-points">Bewertungsbasis: 100 Punkte. Zusatz für passende Besonderheiten aus dem Interview: 0 · 5 · 10 Punkte; er gleicht fehlende Punkte aus, höchstens 100 zählen.<br><b>Bestanden ab ausreichend.</b> Bei befriedigend oder ausreichend ist ein Re-Test freiwillig möglich, bei mangelhaft oder ungenügend verpflichtend. Der Re-Test sichert höchstens drei Bereiche unter dem Regelstandard ab und zählt zur sonstigen Mitarbeit.</p>
     </div>
     <div class="print-philosophy"><strong>Was wirklich zählt:</strong> Der Aufbau deiner Kompetenzen steht im Vordergrund. Eine Note kann nicht deinen gesamten Lernerfolg zeigen. Die Rückmeldung zu deinen Fähigkeiten und deinen nächsten Lernschritten ist deshalb wichtiger als die Note.</div>
   </section>
@@ -501,6 +511,14 @@ const CRITERIA=[
 const POINTS={K1:[0,6,11,17,22],K2:[0,6,11,17,22],K3:[0,4,8,11,15],K4:[0,3,6,10,13],K5:[0,3,5,8,10],K6:[0,2,4,6,8],K7:[0,3,5,8,10]};
 CRITERIA.forEach(c=>c.points=POINTS[c.id]);
 const BONUS_LEVELS=[0,5,10];
+function retestStatus(grade){return grade>=5?"required":grade>=3?"optional":"none"}
+function autoRetestAreas(s){
+  return CRITERIA.filter(c=>clampLv(s.levels[c.id])<3)
+    .sort((a,b)=>clampLv(s.levels[a.id])-clampLv(s.levels[b.id])||b.points[4]-a.points[4]||a.id.localeCompare(b.id))
+    .slice(0,3).map(c=>c.id);
+}
+function retestAreas(s){return Array.isArray(s.retestAreas)?s.retestAreas.filter(id=>CRITERIA.some(c=>c.id===id)):autoRetestAreas(s)}
+const RETEST_LABEL={none:"bestanden",optional:"bestanden · Re-Test freiwillig",required:"Re-Test Pflicht"};
 const K6_EXPECT="Gemessen wird der ganze Text: Ist jedes Nomen groß, jeder Satzanfang groß und steht am Satzende ein Punkt? Die Prüfspuren aus dem Auftrag (Satzanfang einkreisen, Nomen unterstreichen, Punkt markieren) zeigen, dass das Kind selbst geprüft hat; sie bringen allein keine Punkte. Saubere Verbesserungen zählen als richtig.";
 
 const K6_EXPECT_LRS="Gemessen wird der ganze Text: Steht am Ende jedes Satzes ein Punkt? Groß- und Kleinschreibung wird wegen des Nachteilsausgleichs nicht bewertet. Die Prüfspuren aus dem Auftrag bringen allein keine Punkte.";
@@ -645,7 +663,7 @@ function renderList(){
   if(!list.length){el("studentList").innerHTML='<div class="empty">Keine Einträge.</div>';return}
   el("studentList").innerHTML=list.map(s=>{
     const m=metrics(s),v=VARIANTS[s.variant];
-    return '<button class="student-item '+(s.id===currentId?'active':'')+'" data-id="'+s.id+'"><span><strong>'+escapeHtml(s.name||"Ohne Namen")+'</strong><small>'+(v?v.short:'Variante offen')+(s.termin?' · '+(s.termin==="frueh"?"früh":"spät"):'')+' · '+fmtP(m.total)+' P.</small></span><span class="grade-pill">'+m.gradeDisplay+'</span></button>';
+    return '<button class="student-item '+(s.id===currentId?'active':'')+'" data-id="'+s.id+'"><span><strong>'+escapeHtml(s.name||"Ohne Namen")+'</strong><small>'+(v?v.short:'Variante offen')+(s.termin?' · '+(s.termin==="frueh"?"früh":"spät"):'')+' · '+fmtP(m.total)+' P. · '+RETEST_LABEL[retestStatus(m.grade)]+'</small></span><span class="grade-pill">'+m.gradeDisplay+'</span></button>';
   }).join("");
   document.querySelectorAll(".student-item").forEach(b=>b.onclick=()=>openStudent(b.dataset.id));
 }
@@ -695,8 +713,21 @@ function feedbackText(s){
   else parts.push("Arbeite Schritt für Schritt weiter. Nutze deine Rückmeldung, um genau eine Sache als Nächstes zu üben.");
   return parts.join("\n");
 }
+function renderRetest(){
+  const s=current(),box=el("retestBox");if(!s||!box)return;const m=metrics(s),st=retestStatus(m.grade);
+  if(st==="none"){box.innerHTML='<p class="muted" style="margin:0">Bestanden (Note 1–2): kein Re-Test.</p>';return}
+  const sel=new Set(retestAreas(s));
+  box.innerHTML='<p style="margin:0 0 6px;font-weight:800">'+(st==="required"?"Noch nicht bestanden: Re-Test verpflichtend":"Bestanden: Re-Test freiwillig möglich")+'</p>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:.88rem">'+CRITERIA.map(c=>'<label><input type="checkbox" data-retest="'+c.id+'"'+(sel.has(c.id)?' checked':'')+'> '+c.id+' '+escapeHtml(c.short)+' (Stufe '+clampLv(s.levels[c.id])+')</label>').join("")+'</div>'+
+    '<div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn secondary small" id="retestAuto">Vorschlag übernehmen</button>'+
+    (st==="required"?'<label style="font-size:.88rem">Termin: <input id="retestDate" type="text" style="width:150px" placeholder="z. B. 12.01., 3. Std." value="'+escapeHtml(s.retestDate||"")+'"></label>':'')+'</div>'+
+    '<p class="muted" style="margin:6px 0 0;font-size:.8rem">Vorschlag: höchstens drei Bereiche unter dem Regelstandard, zuerst Stufe 0–1, dann die stärker gewichteten.'+(Array.isArray(s.retestAreas)?' Auswahl von Hand geändert.':'')+'</p>';
+  box.querySelectorAll("[data-retest]").forEach(cb=>cb.addEventListener("change",()=>{s.retestAreas=[...box.querySelectorAll("[data-retest]:checked")].map(x=>x.dataset.retest);touch(s);renderRetest()}));
+  el("retestAuto").onclick=()=>{delete s.retestAreas;touch(s);renderRetest()};
+  const d=el("retestDate");if(d)d.addEventListener("input",()=>{s.retestDate=d.value;touch(s)});
+}
 function renderSummary(){
-  const s=current();if(!s)return;const m=metrics(s);
+  const s=current();if(!s)return;const m=metrics(s);renderRetest();
   el("corePoints").textContent=fmtP(m.total)+" / "+fmtP(MAX_POINTS);
   el("overallLevel").textContent=m.overall;
   el("minCount").textContent=m.min+" / "+CRITERIA.length;
@@ -732,8 +763,8 @@ function createStudent(){const s=blankStudent(current());students.push(s);curren
 function deleteCurrent(){const s=current();if(!s)return;if(!confirm('Eintrag für "'+(s.name||"dieses Kind")+'" wirklich löschen?'))return;students=students.filter(x=>x.id!==s.id);persist();currentId=students[0]?.id||null;renderAll()}
 function download(name,text,type){const blob=new Blob([text],{type});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function csv(){
-  const headers=["Name","Lerngruppe","Datum","Variante","Termin","Hilfeseite","Auftrag_vorgelesen","NTA_Rechtschreibung","Nachteilsausgleich",...CRITERIA.map(c=>c.id+" "+c.short),"Zusatz","Punkte","Note","Lehrkraft_Rueckmeldung","Zitat"];
-  const rows=students.map(s=>{const m=metrics(s);return [s.name,s.className,s.date,VARIANTS[s.variant]?.short||"",TERMINE[s.termin]||"",s.helps.page?"ja":"nein",s.helps.read?"ja":"nein",s.lrsNta?"ja":"nein",s.ntaText||"",...CRITERIA.map(c=>s.levels[c.id]+" – "+LEVEL_NAMES[s.levels[c.id]]+" ("+c.points[s.levels[c.id]]+" P.)"),m.bonus,fmtP(m.total),m.gradeDisplay,s.teacherComment||"",s.quote||""]});
+  const headers=["Name","Lerngruppe","Datum","Variante","Termin","Hilfeseite","Auftrag_vorgelesen","NTA_Rechtschreibung","Nachteilsausgleich",...CRITERIA.map(c=>c.id+" "+c.short),"Zusatz","Punkte","Note","Re-Test","Re-Test_Bereiche","Re-Test_Termin","Lehrkraft_Rueckmeldung","Zitat"];
+  const rows=students.map(s=>{const m=metrics(s);return [s.name,s.className,s.date,VARIANTS[s.variant]?.short||"",TERMINE[s.termin]||"",s.helps.page?"ja":"nein",s.helps.read?"ja":"nein",s.lrsNta?"ja":"nein",s.ntaText||"",...CRITERIA.map(c=>s.levels[c.id]+" – "+LEVEL_NAMES[s.levels[c.id]]+" ("+c.points[s.levels[c.id]]+" P.)"),m.bonus,fmtP(m.total),m.gradeDisplay,RETEST_LABEL[retestStatus(m.grade)],retestStatus(m.grade)==="none"?"":retestAreas(s).join(", "),s.retestDate||"",s.teacherComment||"",s.quote||""]});
   const esc=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
   return "﻿"+[headers,...rows].map(r=>r.map(esc).join(";")).join("\n");
 }
@@ -777,7 +808,16 @@ function renderPrint(child,root){
   q("printQuote").textContent=quote?"Du schreibst: „"+quote+"“":"";
   const canIds=new Set(can.map(r=>r.c.id));
   const pool=rows.filter(r=>r.lv<4);
-  const tip=[...pool].filter(r=>!canIds.has(r.c.id)).sort((a,b)=>a.lv-b.lv||a.i-b.i)[0]||[...pool].sort((a,b)=>a.lv-b.lv||a.i-b.i)[0];
+  const st=retestStatus(m.grade),rIds=st==="none"?[]:retestAreas(child),rSet=new Set(rIds);
+  const rNames=rIds.map(id=>{const c=CRITERIA.find(x=>x.id===id);return id+" "+criterionFor(c,child).short}).join(" · ");
+  const sb=q("printStatus");sb.className="print-status "+(st==="required"?"is-open":"is-passed");
+  if(st==="none")sb.innerHTML='<b>✓ Bestanden.</b> Du hast das Ziel der Lernerfolgskontrolle erreicht.';
+  else if(st==="optional")sb.innerHTML='<b>✓ Bestanden.</b> Du hast das Ziel erreicht. Wenn du möchtest, kannst du einen <b>freiwilligen Re-Test</b> schreiben. Er übt: <b>'+escapeHtml(rNames)+'</b>'+'<div class="print-status-check">☐ Ich möchte den Re-Test schreiben.</div>';
+  else sb.innerHTML='<b>Noch nicht bestanden.</b> Du schreibst einen <b>Re-Test</b>. Er übt: <b>'+escapeHtml(rNames)+'</b>'+'<div class="print-status-check">Termin mit Herrn Wegemann: '+(child.retestDate?'<b>'+escapeHtml(child.retestDate)+'</b>':'<span class="print-status-line"></span>')+'</div>';
+  q("printRetestParents").textContent=st==="none"?"":"Der Re-Test sichert die Grundlagen in den genannten Bereichen ab. Er ist "+(st==="required"?"verpflichtend":"freiwillig")+" und wird als Teil der sonstigen Mitarbeit gewertet.";
+  q("printRetestParents").classList.toggle("hidden",st==="none");
+  const tipPool=[...pool].filter(r=>!rSet.has(r.c.id));
+  const tip=tipPool.filter(r=>!canIds.has(r.c.id)).sort((a,b)=>a.lv-b.lv||a.i-b.i)[0]||tipPool.sort((a,b)=>a.lv-b.lv||a.i-b.i)[0]||[...pool].sort((a,b)=>a.lv-b.lv||a.i-b.i)[0];
   q("printTip").textContent=tip?(child.lrsNta&&tip.c.id==="K6"?MAERCHEN_NEXT_LRS_K6:MAERCHEN_NEXT[tip.c.id]):"Probiere im Märchen genaue Verben und Adjektive aus, die zu deinen Figuren passen.";
   const com=(child.teacherComment||"").trim();
   q("printCustom").classList.toggle("hidden",!com);
