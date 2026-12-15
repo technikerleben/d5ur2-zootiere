@@ -1,0 +1,118 @@
+{
+ "_hinweis": "Re-Test Zootiere: Kinder-PINs ohne Namen. Zuordnung PIN → Name hat nur die Lehrkraft.",
+ "start": "2026-12-21",
+ "lehrkraft": {
+  "salt": "e2c31f8226880053",
+  "hash": "3b42ec9a12bad80a0774190bede666381faa042a83c35a3b887867b4075cfeb7"
+ },
+ "kinder": {
+  "755": {
+   "bereiche": [
+    "K1",
+    "K3",
+    "K4"
+   ],
+   "lrs": false,
+   "pflicht": false
+  },
+  "434": {
+   "bereiche": [
+    "K1",
+    "K2",
+    "K4"
+   ],
+   "lrs": false,
+   "pflicht": false
+  },
+  "515": {
+   "bereiche": [
+    "K1",
+    "K2",
+    "K3"
+   ],
+   "lrs": true,
+   "pflicht": false
+  },
+  "693": {
+   "bereiche": [
+    "K1",
+    "K2",
+    "K7"
+   ],
+   "lrs": false,
+   "pflicht": false
+  },
+  "362": {
+   "bereiche": [
+    "K2",
+    "K3",
+    "K7"
+   ],
+   "lrs": false,
+   "pflicht": false
+  },
+  "347": {
+   "bereiche": [
+    "K1",
+    "K2",
+    "K7"
+   ],
+   "lrs": true,
+   "pflicht": false
+  },
+  "917": {
+   "bereiche": [
+    "K1",
+    "K2",
+    "K3"
+   ],
+   "lrs": false,
+   "pflicht": false
+  },
+  "397": {
+   "bereiche": [
+    "K2",
+    "K3",
+    "K7"
+   ],
+   "lrs": true,
+   "pflicht": false
+  },
+  "174": {
+   "bereiche": [
+    "K2",
+    "K4",
+    "K7"
+   ],
+   "lrs": false,
+   "pflicht": false
+  },
+  "315": {
+   "bereiche": [
+    "K1",
+    "K2",
+    "K3"
+   ],
+   "lrs": false,
+   "pflicht": false
+  },
+  "987": {
+   "bereiche": [
+    "K1",
+    "K2",
+    "K6"
+   ],
+   "lrs": false,
+   "pflicht": false
+  },
+  "576": {
+   "bereiche": [
+    "K1",
+    "K2",
+    "K3"
+   ],
+   "lrs": false,
+   "pflicht": false
+  }
+ }
+}

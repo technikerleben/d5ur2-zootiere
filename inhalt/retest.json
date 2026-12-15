@@ -1,0 +1,909 @@
+{
+ "_hinweis": "Re-Test Zootiere (Deutsch Jg. 5). Übungen nur an bekannten Tieren (Fischotter, Erdmännchen, Roter Panda, Elenantilope), Re-Test am Steppenzebra. Prüfungstiere (Waschbär, Biber, Breitmaulnashorn) kommen nicht vor. Die richtige Antwort steht jeweils an erster Stelle und wird in der App gemischt.",
+ "bereiche": {
+  "K1": {
+   "titel": "Informationen aus dem Material",
+   "merk": [
+    "Ein Lexikontext informiert über die Tierart, nicht über ein einzelnes Zootier.",
+    "In den Überblick gehören vier Angaben: Tiername, Maß mit Zahl, Einheit und Bezug, Lebensraum und Nahrung.",
+    "Prüfe jede Angabe im Interview: Steht sie dort wirklich so?"
+   ],
+   "beispiel": "Fischotter sind meistens 60 bis 90 Zentimeter lang, wenn man den Schwanz nicht mitzählt. Sie leben an Flüssen und Seen und fressen hauptsächlich Fische.",
+   "uebung": [
+    {
+     "frage": "Welcher Satz gehört in einen Lexikontext über Fischotter?",
+     "antworten": [
+      "Fischotter leben an Flüssen und Seen.",
+      "Otto wartet morgens schon am Gitter.",
+      "Otto ist der süßeste Otter der Welt."
+     ],
+     "richtig": 0,
+     "warum": "Der Lexikontext informiert über die Tierart. Otto ist ein einzelnes Zootier."
+    },
+    {
+     "frage": "Welche Maßangabe ist vollständig?",
+     "antworten": [
+      "Kopf und Rumpf sind zusammen etwa 25 bis 29 Zentimeter lang.",
+      "Das Erdmännchen ist 25 bis 29 lang.",
+      "Kiki ist ziemlich klein."
+     ],
+     "richtig": 0,
+     "warum": "Eine vollständige Maßangabe hat eine Zahl, eine Einheit und einen Bezug (Kopf und Rumpf)."
+    },
+    {
+     "frage": "Was fressen Rote Pandas hauptsächlich?",
+     "antworten": [
+      "Bambus",
+      "Fische",
+      "Gras"
+     ],
+     "richtig": 0,
+     "warum": "Im Interview steht: Rote Pandas fressen hauptsächlich Bambus."
+    },
+    {
+     "frage": "Wo leben Erdmännchen?",
+     "antworten": [
+      "im trockenen Gras- und Buschland im Süden von Afrika",
+      "in Bergwäldern in Asien",
+      "an Flüssen und Seen"
+     ],
+     "richtig": 0,
+     "warum": "Das steht im Interview mit Herrn Yıldız."
+    },
+    {
+     "frage": "Welche vier Angaben gehören in den Überblick?",
+     "antworten": [
+      "Tiername, Maß, Lebensraum, Nahrung",
+      "Name des Pflegers, Lieblingsfutter, Alter des Zootiers",
+      "Farbe, Ohren, Schwanz, Fell"
+     ],
+     "richtig": 0,
+     "warum": "Farbe, Ohren und Schwanz gehören zum Aussehen. Der Pfleger gehört gar nicht in den Text."
+    },
+    {
+     "frage": "Welcher Satz beschreibt die Tierart und nicht ein einzelnes Zootier?",
+     "antworten": [
+      "Elenantilopen leben in Savannen und im Buschland.",
+      "Kito springt über jeden Zaun.",
+      "Kito hat die schönsten Hörner im Zoo."
+     ],
+     "richtig": 0,
+     "warum": "Kito ist ein einzelnes Zootier. Im Lexikontext geht es um alle Elenantilopen."
+    }
+   ],
+   "retest": [
+    {
+     "frage": "Wo leben Steppenzebras in der Natur?",
+     "antworten": [
+      "in Savannen und Steppen im Osten und Süden Afrikas",
+      "in Bergwäldern in Asien",
+      "an Flüssen und Seen in Europa"
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Was fressen Steppenzebras vor allem?",
+     "antworten": [
+      "Gras",
+      "Möhren",
+      "Fische"
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Welche Maßangabe ist vollständig und richtig?",
+     "antworten": [
+      "Ein Steppenzebra ist von Kopf bis Rumpf etwa 2,30 Meter lang.",
+      "Zara ist 2,20 Meter lang.",
+      "Ein Steppenzebra ist etwa 2,30 lang."
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Welcher Satz gehört in einen Lexikontext über Steppenzebras?",
+     "antworten": [
+      "Steppenzebras leben in Herden.",
+      "Zara steht immer ganz vorne.",
+      "Zara ist die Mutigste in der Gruppe."
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Wie schwer ist ein Steppenzebra?",
+     "antworten": [
+      "etwa 175 bis 385 Kilogramm",
+      "etwa 175 bis 385 Gramm",
+      "etwa 2,30 Kilogramm"
+     ],
+     "richtig": 0,
+     "warum": ""
+    }
+   ]
+  },
+  "K2": {
+   "titel": "Aussehen beschreiben",
+   "merk": [
+    "Ein Merkmal beschreibst du genau: Körperteil + genaue Angabe zu Form, Farbe oder Größe.",
+    "Nenne mehrere verschiedene Merkmale, zum Beispiel Fell, Kopf, Ohren, Beine, Schwanz.",
+    "Wörter wie „schön“ oder „süß“ beschreiben nichts genau."
+   ],
+   "beispiel": "Der Schwanz ist lang und buschig. Er hat hellere und dunklere Ringe.",
+   "uebung": [
+    {
+     "frage": "Welcher Satz beschreibt ein Merkmal genau?",
+     "antworten": [
+      "Der Schwanz ist lang und buschig.",
+      "Der Rote Panda sieht schön aus.",
+      "Er hat einen Schwanz."
+     ],
+     "richtig": 0,
+     "warum": "Genau heißt: Körperteil und genaue Angabe, hier „lang und buschig“."
+    },
+    {
+     "frage": "Welcher Satz beschreibt ein äußeres Merkmal?",
+     "antworten": [
+      "Die Ohren sind ganz klein.",
+      "Fischotter fressen Fische.",
+      "Fischotter leben an Flüssen."
+     ],
+     "richtig": 0,
+     "warum": "Ohren sieht man von außen. Nahrung und Lebensraum sind keine Merkmale des Aussehens."
+    },
+    {
+     "frage": "Welche Wörter beschreiben den Körper des Fischotters genau?",
+     "antworten": [
+      "lang und schmal",
+      "süß und lieb",
+      "groß und massig"
+     ],
+     "richtig": 0,
+     "warum": "Im Interview steht: Sein Körper ist lang und schmal."
+    },
+    {
+     "frage": "Wie viele verschiedene Merkmale stehen hier? „Das Fell ist hellbraun. Die Schnauze ist spitz. Um die Augen hat es dunkle Flecken.“",
+     "antworten": [
+      "drei",
+      "eins",
+      "zwei"
+     ],
+     "richtig": 0,
+     "warum": "Fell, Schnauze und Augen: drei verschiedene Merkmale."
+    },
+    {
+     "frage": "Welcher Satz ist KEIN Merkmal des Aussehens?",
+     "antworten": [
+      "Erdmännchen fressen Insekten.",
+      "Die Schnauze ist spitz.",
+      "An den Pfoten haben sie lange Krallen."
+     ],
+     "richtig": 0,
+     "warum": "Was ein Tier frisst, gehört zur Nahrung."
+    },
+    {
+     "frage": "Welche Beschreibung der Hörner ist am genauesten?",
+     "antworten": [
+      "Die Hörner sind lang und schraubenförmig gedreht.",
+      "Es hat Hörner.",
+      "Die Hörner sind toll."
+     ],
+     "richtig": 0,
+     "warum": "Lang und schraubenförmig gedreht: Man kann sich die Hörner genau vorstellen."
+    }
+   ],
+   "retest": [
+    {
+     "frage": "Welcher Satz beschreibt ein Merkmal des Zebras genau?",
+     "antworten": [
+      "Am Hals hat es eine kurze Mähne, die nach oben steht.",
+      "Das Zebra sieht toll aus.",
+      "Es hat eine Mähne."
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Welcher Satz beschreibt ein äußeres Merkmal?",
+     "antworten": [
+      "Am Ende des Schwanzes hängt eine schwarze Quaste.",
+      "Zebras fressen vor allem Gras.",
+      "Zebras leben in Herden."
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Wie sind die Ohren des Zebras?",
+     "antworten": [
+      "groß und rund",
+      "klein und spitz",
+      "so klein, dass man sie kaum sieht"
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Welcher Satz beschreibt das Fell genau?",
+     "antworten": [
+      "Das Fell ist schwarz-weiß gestreift.",
+      "Das Fell ist schön.",
+      "Es hat ein Fell."
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Welcher Satz ist KEIN Merkmal des Aussehens?",
+     "antworten": [
+      "Allein fühlt sich ein Zebra nicht sicher.",
+      "An jedem Fuß hat es einen Huf.",
+      "Der Kopf ist lang."
+     ],
+     "richtig": 0,
+     "warum": ""
+    }
+   ]
+  },
+  "K3": {
+   "titel": "Aufbau",
+   "merk": [
+    "Ein Lexikontext beginnt mit einer Überschrift und einem Überblick: Tiername, Maß, Lebensraum, Nahrung.",
+    "Danach folgen die Abschnitte, zum Beispiel Aussehen, Lebensraum, Nahrung.",
+    "Was zusammengehört, steht zusammen. Zwischenüberschriften helfen beim Ordnen."
+   ],
+   "beispiel": "Der Rote Panda → Überblick → Aussehen → Lebensraum → Nahrung",
+   "uebung": [
+    {
+     "frage": "Womit beginnt ein Lexikontext?",
+     "antworten": [
+      "mit Überschrift und Überblick",
+      "mit der Nahrung",
+      "mit einer Besonderheit"
+     ],
+     "richtig": 0,
+     "warum": "Zuerst kommen Überschrift und Überblick, damit man gleich weiß, um welches Tier es geht."
+    },
+    {
+     "frage": "Welche Reihenfolge passt?",
+     "antworten": [
+      "Überblick → Aussehen → Lebensraum → Nahrung",
+      "Nahrung → Überblick → Aussehen → Lebensraum",
+      "Aussehen → Nahrung → Überblick → Lebensraum"
+     ],
+     "richtig": 0,
+     "warum": "Der Überblick steht am Anfang. Danach folgen die einzelnen Abschnitte."
+    },
+    {
+     "frage": "Welche Überschrift passt zu einem Lexikontext?",
+     "antworten": [
+      "Der Rote Panda",
+      "Mein Besuch im Zoo",
+      "Mei klettert, wenn es dunkel wird"
+     ],
+     "richtig": 0,
+     "warum": "Die Überschrift nennt die Tierart."
+    },
+    {
+     "frage": "In welchen Abschnitt gehört „Die Ohren sind groß und spitz.“?",
+     "antworten": [
+      "Aussehen",
+      "Lebensraum",
+      "Nahrung"
+     ],
+     "richtig": 0,
+     "warum": "Ohren gehören zum Aussehen."
+    },
+    {
+     "frage": "Was hilft dir, die Angaben zu ordnen?",
+     "antworten": [
+      "Zwischenüberschriften wie Aussehen, Lebensraum, Nahrung",
+      "alles in einen langen Satz schreiben",
+      "viele Ausrufezeichen"
+     ],
+     "richtig": 0,
+     "warum": "Zwischenüberschriften zeigen, welche Angaben zusammengehören."
+    },
+    {
+     "frage": "Was ist richtig?",
+     "antworten": [
+      "Alle Angaben zum Aussehen stehen zusammen.",
+      "Das Aussehen steht am Anfang und noch einmal am Ende.",
+      "Jede Angabe steht an einer anderen Stelle."
+     ],
+     "richtig": 0,
+     "warum": "Zusammengehörige Angaben stehen zusammen."
+    }
+   ],
+   "retest": [
+    {
+     "frage": "Womit beginnt dein Lexikontext über das Steppenzebra?",
+     "antworten": [
+      "mit Tiername, Maß, Lebensraum und Nahrung im Überblick",
+      "mit der Fütterung im Zoo",
+      "mit der Quaste am Schwanz"
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Welche Überschrift passt?",
+     "antworten": [
+      "Das Steppenzebra",
+      "Zara steht nie allein",
+      "Mein Lieblingstier"
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "In welchen Abschnitt gehört „Die Beine sind lang und dünn.“?",
+     "antworten": [
+      "Aussehen",
+      "Lebensraum",
+      "Nahrung"
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Welche Reihenfolge passt?",
+     "antworten": [
+      "Überblick → Aussehen → Lebensraum → Nahrung",
+      "Aussehen → Überblick → Nahrung → Lebensraum",
+      "Nahrung → Lebensraum → Überblick → Aussehen"
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Ein Kind beschreibt die Streifen am Anfang und die Mähne erst ganz am Ende. Was ist besser?",
+     "antworten": [
+      "Alle Merkmale zum Aussehen in einen Abschnitt schreiben.",
+      "Es so lassen.",
+      "Die Mähne weglassen."
+     ],
+     "richtig": 0,
+     "warum": ""
+    }
+   ]
+  },
+  "K4": {
+   "titel": "Sachlich formulieren",
+   "merk": [
+    "Ein Lexikontext steht im Präsens: Zebras leben, fressen, haben.",
+    "Er enthält keine Meinungen wie „süß“, „toll“ oder „ich finde“.",
+    "Er erzählt nichts über ein einzelnes Zootier oder einen Zoobesuch."
+   ],
+   "beispiel": "Statt „Otto ist der süßeste Otter“: „Fischotter haben ein dichtes Fell.“",
+   "uebung": [
+    {
+     "frage": "Welcher Satz ist sachlich?",
+     "antworten": [
+      "Fischotter haben ein dichtes Fell.",
+      "Fischotter sind die süßesten Tiere.",
+      "Ich finde Fischotter toll."
+     ],
+     "richtig": 0,
+     "warum": "Sachlich heißt: ohne Meinung, nur Informationen."
+    },
+    {
+     "frage": "Welcher Satz steht im Präsens?",
+     "antworten": [
+      "Erdmännchen leben in Afrika.",
+      "Erdmännchen lebten in Afrika.",
+      "Erdmännchen haben in Afrika gelebt."
+     ],
+     "richtig": 0,
+     "warum": "Präsens ist die Gegenwart: leben."
+    },
+    {
+     "frage": "Welcher Satz ist eine Meinung und gehört nicht in den Lexikontext?",
+     "antworten": [
+      "Das ist der schönste Anblick im ganzen Zoo!",
+      "Der Schwanz ist lang und schmal.",
+      "Sie gehören zu den Mangusten."
+     ],
+     "richtig": 0,
+     "warum": "„Der schönste Anblick“ ist eine Meinung."
+    },
+    {
+     "frage": "Welcher Satz erzählt von einem einzelnen Tier?",
+     "antworten": [
+      "Gestern hat Otto einen Krebs geknackt.",
+      "Fischotter fressen auch Krebse.",
+      "Fischotter gehören zu den Mardern."
+     ],
+     "richtig": 0,
+     "warum": "Otto ist ein einzelnes Zootier. Das gehört nicht in den Lexikontext."
+    },
+    {
+     "frage": "Wie schreibst du sachlich über die Größe?",
+     "antworten": [
+      "Rote Pandas sind ohne Schwanz etwa 60 Zentimeter lang.",
+      "Rote Pandas sind voll klein.",
+      "Mei ist ungefähr so groß wie meine Katze."
+     ],
+     "richtig": 0,
+     "warum": "Sachlich mit Zahl und Einheit, ohne Umgangssprache."
+    },
+    {
+     "frage": "Wie heißt die große Hautfalte am Hals der Elenantilope?",
+     "antworten": [
+      "Wamme",
+      "Ding",
+      "Kragen"
+     ],
+     "richtig": 0,
+     "warum": "Das Fachwort aus dem Interview ist „Wamme“."
+    }
+   ],
+   "retest": [
+    {
+     "frage": "Welcher Satz ist sachlich?",
+     "antworten": [
+      "Zebras haben ein schwarz-weiß gestreiftes Fell.",
+      "Zebras sind die coolsten Tiere.",
+      "Ich mag Zebras sehr."
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Welcher Satz steht im Präsens?",
+     "antworten": [
+      "Zebras fressen vor allem Gras.",
+      "Zebras fraßen vor allem Gras.",
+      "Zebras haben vor allem Gras gefressen."
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Welcher Satz ist eine Meinung und gehört nicht in den Lexikontext?",
+     "antworten": [
+      "Die Fütterung ist das Schönste am ganzen Tag!",
+      "Zebras leben in Afrika.",
+      "Der Kopf ist lang."
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Welcher Satz erzählt von einem einzelnen Zootier?",
+     "antworten": [
+      "Zara bekommt Möhren als Belohnung.",
+      "Steppenzebras fressen vor allem Gras.",
+      "Steppenzebras leben in Herden."
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Welcher Satz ist sachlich formuliert?",
+     "antworten": [
+      "Die Mähne ist kurz und steht nach oben.",
+      "Die Mähne ist voll lustig.",
+      "Die Mähne sieht witzig aus, finde ich."
+     ],
+     "richtig": 0,
+     "warum": ""
+    }
+   ]
+  },
+  "K5": {
+   "titel": "Verständliche Sätze",
+   "merk": [
+    "Schreibe ganze Sätze: Wer? + was tut er / wie ist er?",
+    "Ein Satz endet mit einem Punkt. Dann beginnt ein neuer Satz.",
+    "Beginne Sätze unterschiedlich, zum Beispiel mit „Sie“, „Am Hals …“ oder „Ihr Fell …“."
+   ],
+   "beispiel": "Erdmännchen leben in Afrika. Dort graben sie unterirdische Gänge.",
+   "uebung": [
+    {
+     "frage": "Welcher Satz ist vollständig?",
+     "antworten": [
+      "Erdmännchen graben unterirdische Gänge.",
+      "Unterirdische Gänge graben.",
+      "Erdmännchen und Gänge."
+     ],
+     "richtig": 0,
+     "warum": "Ein vollständiger Satz sagt, wer etwas tut und was er tut."
+    },
+    {
+     "frage": "Du hast zweimal „Der Fischotter“ geschrieben. Wie beginnst du den nächsten Satz besser?",
+     "antworten": [
+      "Sein Fell ist sehr dicht.",
+      "Der Fischotter Fell ist sehr dicht.",
+      "Fell dicht."
+     ],
+     "richtig": 0,
+     "warum": "„Sein Fell …“ ist abwechslungsreich und ein ganzer Satz."
+    },
+    {
+     "frage": "Welches Wort passt? „Die Beine sind kurz, ___ der Körper ist lang.“",
+     "antworten": [
+      "aber",
+      "weil",
+      "damit"
+     ],
+     "richtig": 0,
+     "warum": "„aber“ zeigt einen Gegensatz: kurz – lang."
+    },
+    {
+     "frage": "Wie trennst du richtig? „Der Kopf ist rund die Ohren sind groß“",
+     "antworten": [
+      "Der Kopf ist rund. Die Ohren sind groß.",
+      "Der Kopf ist rund die Ohren. Sind groß.",
+      "Der Kopf. Ist rund die Ohren sind groß."
+     ],
+     "richtig": 0,
+     "warum": "Zwei Aussagen, zwei Sätze."
+    },
+    {
+     "frage": "Welcher Satz ist verständlich?",
+     "antworten": [
+      "Elenantilopen fressen vor allem Blätter, Früchte und Schoten.",
+      "Fressen vor allem Blätter Elenantilopen Früchte.",
+      "Blätter, Früchte, Schoten, fressen."
+     ],
+     "richtig": 0,
+     "warum": "Die Wörter stehen in der richtigen Reihenfolge."
+    },
+    {
+     "frage": "Welches Wort passt? „Erdmännchen leben in Afrika. ___ graben dort Gänge.“",
+     "antworten": [
+      "Sie",
+      "Er",
+      "Es"
+     ],
+     "richtig": 0,
+     "warum": "Für „Erdmännchen“ (mehrere) setzt man „Sie“ ein."
+    }
+   ],
+   "retest": [
+    {
+     "frage": "Welcher Satz ist vollständig?",
+     "antworten": [
+      "Steppenzebras leben in Herden.",
+      "In Herden leben.",
+      "Steppenzebras und Herden."
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Wie trennst du richtig? „Das Fell ist gestreift die Mähne ist kurz“",
+     "antworten": [
+      "Das Fell ist gestreift. Die Mähne ist kurz.",
+      "Das Fell. Ist gestreift die Mähne ist kurz.",
+      "Das Fell ist gestreift die Mähne. Ist kurz."
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Welches Wort passt? „Steppenzebras leben in Afrika. ___ fressen dort vor allem Gras.“",
+     "antworten": [
+      "Sie",
+      "Er",
+      "Ihr"
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Welches Wort passt? „Die Beine sind lang ___ dünn.“",
+     "antworten": [
+      "und",
+      "weil",
+      "obwohl"
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Du hast zweimal „Das Zebra“ geschrieben. Welcher nächste Satz ist abwechslungsreich?",
+     "antworten": [
+      "Am Hals hat es eine kurze Mähne.",
+      "Das Zebra hat am Hals eine kurze Mähne.",
+      "Mähne am Hals kurz."
+     ],
+     "richtig": 0,
+     "warum": ""
+    }
+   ]
+  },
+  "K6": {
+   "titel": "Sprachliche Richtigkeit",
+   "merk": [
+    "Jeder Satz beginnt groß.",
+    "Nomen schreibt man groß. Artikelprobe: Passt der, die oder das davor? Dann ist es ein Nomen.",
+    "Am Satzende steht ein Punkt."
+   ],
+   "beispiel": "Am Hals hängt eine große Hautfalte.  → Hals, Hautfalte: Nomen, groß.",
+   "uebung": [
+    {
+     "frage": "Welcher Satz ist richtig geschrieben?",
+     "antworten": [
+      "Der Schwanz ist lang und buschig.",
+      "der Schwanz ist lang und buschig.",
+      "Der schwanz ist lang und buschig"
+     ],
+     "richtig": 0,
+     "warum": "Satzanfang groß, Nomen groß, Punkt am Ende."
+    },
+    {
+     "frage": "Welches Wort ist ein Nomen?",
+     "antworten": [
+      "Fell",
+      "dicht",
+      "ist"
+     ],
+     "richtig": 0,
+     "warum": "Artikelprobe: das Fell."
+    },
+    {
+     "frage": "Wie prüfst du, ob „krallen“ großgeschrieben wird?",
+     "antworten": [
+      "Ich setze einen Artikel davor: die Krallen.",
+      "Ich zähle die Buchstaben.",
+      "Ich schaue, ob es am Satzende steht."
+     ],
+     "richtig": 0,
+     "warum": "Passt ein Artikel davor, ist es ein Nomen und wird großgeschrieben."
+    },
+    {
+     "frage": "Wo fehlt ein Punkt? „Rote Pandas fressen Bambus Sie fressen auch Beeren.“",
+     "antworten": [
+      "nach „Bambus“",
+      "nach „Pandas“",
+      "nach „auch“"
+     ],
+     "richtig": 0,
+     "warum": "Nach „Bambus“ endet der erste Satz.",
+     "punkt": true
+    },
+    {
+     "frage": "In welchem Satz sind alle Nomen groß?",
+     "antworten": [
+      "Am Hals hängt eine große Hautfalte.",
+      "Am hals hängt eine große hautfalte.",
+      "Am Hals hängt eine Große Hautfalte."
+     ],
+     "richtig": 0,
+     "warum": "Hals und Hautfalte sind Nomen. „große“ ist ein Adjektiv."
+    },
+    {
+     "frage": "Wie viele Sätze sind das? „Erdmännchen leben in Afrika. Sie graben Gänge. Sie fressen Insekten.“",
+     "antworten": [
+      "drei",
+      "einer",
+      "zwei"
+     ],
+     "richtig": 0,
+     "warum": "Drei Punkte, drei Sätze.",
+     "punkt": true
+    }
+   ],
+   "retest": [
+    {
+     "frage": "Welcher Satz ist richtig geschrieben?",
+     "antworten": [
+      "Die Ohren sind groß und rund.",
+      "die Ohren sind groß und rund.",
+      "Die ohren sind groß und rund"
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Welches Wort ist ein Nomen?",
+     "antworten": [
+      "Quaste",
+      "schwarz",
+      "hängt"
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Wo fehlt ein Punkt? „Zebras fressen Gras Sie fressen auch Rinde.“",
+     "antworten": [
+      "nach „Gras“",
+      "nach „Zebras“",
+      "nach „auch“"
+     ],
+     "richtig": 0,
+     "warum": "",
+     "punkt": true
+    },
+    {
+     "frage": "In welchem Satz sind alle Nomen groß?",
+     "antworten": [
+      "Am Ende des Schwanzes hängt eine Quaste.",
+      "Am ende des schwanzes hängt eine Quaste.",
+      "Am Ende des Schwanzes Hängt eine Quaste."
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Wie viele Sätze sind das? „Zebras leben in Afrika. Sie fressen Gras. Sie leben in Herden.“",
+     "antworten": [
+      "drei",
+      "einer",
+      "zwei"
+     ],
+     "richtig": 0,
+     "warum": "",
+     "punkt": true
+    }
+   ]
+  },
+  "K7": {
+   "titel": "Schreibplan",
+   "merk": [
+    "Im Schreibplan sammelst du Stichwörter aus dem Interview, keine ganzen Sätze.",
+    "Jede Angabe kommt in das passende Feld: Überblick, Aussehen, Lebensraum, Nahrung.",
+    "Meinungen und Erlebnisse mit dem Zootier kommen nicht in den Plan."
+   ],
+   "beispiel": "Aussehen: Schwanz lang, buschig, Ringe · Lebensraum: Bergwälder Asien · Nahrung: Bambus",
+   "uebung": [
+    {
+     "frage": "In welches Feld gehört „lange Krallen an den Pfoten“?",
+     "antworten": [
+      "Aussehen",
+      "Lebensraum",
+      "Nahrung"
+     ],
+     "richtig": 0,
+     "warum": "Krallen sieht man von außen: Aussehen."
+    },
+    {
+     "frage": "In welches Feld gehört „Bergwälder in Asien“?",
+     "antworten": [
+      "Lebensraum",
+      "Aussehen",
+      "Überblick"
+     ],
+     "richtig": 0,
+     "warum": "Wo ein Tier lebt, ist der Lebensraum."
+    },
+    {
+     "frage": "Wie schreibst du in den Schreibplan?",
+     "antworten": [
+      "in Stichwörtern",
+      "ganze Sätze aus dem Interview abschreiben",
+      "die Meinungen der Pflegerin"
+     ],
+     "richtig": 0,
+     "warum": "Stichwörter reichen. Die Sätze schreibst du später selbst."
+    },
+    {
+     "frage": "Welche Angabe gehört NICHT in den Schreibplan?",
+     "antworten": [
+      "Mei ist das hübscheste Tier hier.",
+      "Schwanz lang, buschig, Ringe",
+      "hauptsächlich Bambus"
+     ],
+     "richtig": 0,
+     "warum": "Das ist eine Meinung über ein einzelnes Zootier."
+    },
+    {
+     "frage": "Was gehört in das Feld Überblick?",
+     "antworten": [
+      "Fischotter, 60–90 cm ohne Schwanz",
+      "Fell dunkelbraun",
+      "Fische, Frösche, Krebse"
+     ],
+     "richtig": 0,
+     "warum": "Tiername und Maß gehören in den Überblick."
+    },
+    {
+     "frage": "Wie viele Merkmale sammelst du für das Aussehen mindestens?",
+     "antworten": [
+      "vier",
+      "eins",
+      "keins"
+     ],
+     "richtig": 0,
+     "warum": "Vier genaue Merkmale sind das Ziel."
+    }
+   ],
+   "retest": [
+    {
+     "frage": "In welches Feld gehört „kurze Mähne, steht nach oben“?",
+     "antworten": [
+      "Aussehen",
+      "Lebensraum",
+      "Nahrung"
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "In welches Feld gehört „Savannen und Steppen, Osten und Süden Afrikas“?",
+     "antworten": [
+      "Lebensraum",
+      "Nahrung",
+      "Aussehen"
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Was gehört in das Feld Überblick?",
+     "antworten": [
+      "Steppenzebra, Kopf und Rumpf etwa 2,30 m",
+      "Quaste am Schwanz",
+      "Gras, Blätter, Rinde"
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Welche Angabe gehört NICHT in den Schreibplan?",
+     "antworten": [
+      "Zara ist die Mutigste.",
+      "Fell schwarz-weiß gestreift",
+      "vor allem Gras"
+     ],
+     "richtig": 0,
+     "warum": ""
+    },
+    {
+     "frage": "Wie notierst du im Schreibplan?",
+     "antworten": [
+      "in Stichwörtern: Ohren groß, rund",
+      "Frau Lindner sagt, dass die Ohren groß und rund sind.",
+      "gar nicht, ich schreibe gleich den Text"
+     ],
+     "richtig": 0,
+     "warum": ""
+    }
+   ]
+  }
+ },
+ "interview": {
+  "titel": "„Zara steht nie allein“",
+  "einleitung": "Die Schülerzeitung „Zoo-Reporter“ war im Zoo. Frau Lindner ist Tierpflegerin. Sie kümmert sich um die Steppenzebras.",
+  "hinweis": "Das Interview ist ausgedacht. Die Angaben über das Tier stimmen.",
+  "paare": [
+   [
+    "Frau Lindner, was machen die Zebras gerade?",
+    "Sie fressen Heu. Unsere Zara steht wie immer ganz vorne. Ich finde, sie ist die Mutigste in der Gruppe!"
+   ],
+   [
+    "Leben Zebras immer in Gruppen?",
+    "Ja. In der Natur leben Steppenzebras in Herden. Allein fühlt sich ein Zebra nicht sicher."
+   ],
+   [
+    "Wo leben Steppenzebras, wenn sie nicht im Zoo sind?",
+    "In Afrika, vor allem im Osten und im Süden. Dort leben sie in Savannen und Steppen, wo viel Gras wächst."
+   ],
+   [
+    "Was fressen sie dort?",
+    "Vor allem Gras. Manchmal fressen sie auch Blätter und Rinde. Zara bekommt bei uns zusätzlich Heu und als Belohnung ein paar Möhren."
+   ],
+   [
+    "Woran erkennt man ein Zebra?",
+    "Natürlich an den Streifen! Das Fell ist schwarz-weiß gestreift. Das Muster ist bei jedem Zebra ein bisschen anders. Am Hals hat es eine kurze Mähne, die steif nach oben steht."
+   ],
+   [
+    "Und was fällt Ihnen noch auf?",
+    "Der Kopf ist lang, ein bisschen wie bei einem Esel. Die Ohren sind groß und rund. Am Ende des Schwanzes hängt eine schwarze Quaste. Die Beine sind lang und dünn, und an jedem Fuß hat ein Zebra einen Huf."
+   ],
+   [
+    "Wie groß ist so ein Zebra?",
+    "Zara habe ich einmal gemessen. Sie war 2,20 Meter lang. Ein Steppenzebra ist von Kopf bis Rumpf etwa 2,30 Meter lang. Der Schwanz kommt noch dazu. Es wiegt etwa 175 bis 385 Kilogramm."
+   ],
+   [
+    "Vielen Dank, Frau Lindner!",
+    "Gern. Kommt doch mal zur Fütterung. Das ist das Schönste am ganzen Tag!"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Re-Test · Zootiere</title>
+<style>
+/*FONTS*/
+:root{--bg:#F5F4F1;--card:#fff;--line:#DAD7D0;--muted:#55626E;--text:#1E2A35;--slate:#3E5668;--slate-dark:#2C3D4C;--slate-pale:#D0DCE6;--slate-ghost:#EEF3F7;--rust:#D97A4A;--rust-dark:#9E4E22;--rust-ghost:#FBF0EB;--sage:#7DBB6F;--sage-dark:#3F7533;--sage-ghost:#EFF7EC}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Andika,"Segoe UI",Arial,sans-serif;font-size:19px;line-height:1.5}
+header.top{background:var(--slate-dark);color:#fff;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header.top h1{margin:0;font-size:1.15rem}
+header.top small{opacity:.8}
+main{max-width:860px;margin:0 auto;padding:22px 18px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px}
+h2{font-size:1.35rem;margin:.2em 0 .6em}
+h3{font-size:1.1rem;margin:.2em 0 .5em}
+.btn{font:inherit;font-weight:700;border:2px solid var(--slate);background:var(--slate);color:#fff;border-radius:12px;padding:10px 18px;cursor:pointer;min-height:48px}
+.btn.secondary{background:#fff;color:var(--slate)}
+.btn.rust{background:var(--rust);border-color:var(--rust)}
+.btn.small{min-height:36px;padding:5px 12px;font-size:.85rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}
+.pinbox{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.pinbox span{width:56px;height:64px;border:2px solid var(--slate);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;background:#fff}
+.keypad{display:grid;grid-template-columns:repeat(3,84px);gap:10px;justify-content:center}
+.keypad button{font:inherit;font-size:1.5rem;font-weight:700;height:64px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.keypad button.wide{font-size:1rem}
+.err{color:#A12B2B;font-weight:700;text-align:center;min-height:1.5em}
+.area{border-left:7px solid var(--slate);}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;background:var(--slate-ghost);color:var(--slate-dark)}
+.badge.rust{background:var(--rust-ghost);color:var(--rust-dark)}
+.badge.ok{background:var(--sage-ghost);color:var(--sage-dark)}
+.say{border:1px solid var(--line);background:#fff;border-radius:10px;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;color:var(--slate)}
+.say svg{width:22px;height:22px}
+.say.on{background:var(--slate);color:#fff;border-color:var(--slate)}
+.block{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.block:last-child{border-bottom:0}
+.block .txt{flex:1}
+.block .q{font-weight:700}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{font:inherit;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--slate-ghost);display:inline-flex;align-items:center;justify-content:center}
+.opt.sel{border-color:var(--slate);background:var(--slate-ghost)}
+.opt.right{border-color:var(--sage-dark);background:var(--sage-ghost)}
+.opt.wrong{border-color:#A12B2B;background:#FBEDED}
+.feedback{margin-top:12px;padding:12px 14px;border-radius:12px;font-weight:700}
+.feedback.ok{background:var(--sage-ghost);color:var(--sage-dark)}
+.feedback.no{background:var(--rust-ghost);color:var(--rust-dark)}
+.progress{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.progress i{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:.8rem;cursor:pointer}
+.progress i.done{background:var(--slate-pale)}
+.progress i.cur{border:2px solid var(--slate-dark);font-weight:700}
+details.iv{border:1px dashed var(--slate);border-radius:12px;padding:8px 12px;margin-bottom:14px;background:#fff}
+details.iv summary{cursor:pointer;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}
+#report{display:none}
+@media print{
+  @page{size:A4;margin:14mm 15mm}
+  body{background:#fff;font-size:10.5pt}
+  header.top,main,#app{display:none!important}
+  #report{display:block!important}
+  #report h1{font-size:16pt;margin:0 0 4px}
+  #report h2{font-size:12pt;margin:12px 0 4px}
+  #report table{font-size:9pt}
+  #report .r{color:#1f5e20}
+  #report .f{color:#9c1d1d;font-weight:700}
+  #report tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top"><div><h1>Zootiere · Re-Test</h1><small>Deutsch · Jahrgang 5</small></div><div id="who"></div></header>
+<main id="app"></main>
+<section id="report"></section>
+<script>
+const CONTENT=/*CONTENT*/;
+const PINS=/*PINS*/;
+const AREAS=["K1","K2","K3","K4","K5","K6","K7"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS="rt-zootiere-v1",LS_UNLOCK="rt-zootiere-geraet";
+let DB={};try{DB=JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){DB={}}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(DB))}catch(e){}};
+const unlocked=()=>{try{return localStorage.getItem(LS_UNLOCK)==="1"}catch(e){return false}};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const retestOpen=()=>today()>=PINS.start;
+const fmtDate=iso=>iso.split("-").reverse().join(".");
+const fmtTime=ms=>new Date(ms).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function teacherOk(pin){return (await sha(PINS.lehrkraft.salt+pin))===PINS.lehrkraft.hash}
+function rec(pin){DB[pin]=DB[pin]||{practice:{},retest:null};return DB[pin]}
+const LETTERS="ABCD";
+
+/* ---------- Vorlesen: nur der jeweilige Textblock ---------- */
+const TTS="speechSynthesis" in window;
+const ICON_SAY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+function sayBtn(text){return TTS?'<button class="say" type="button" data-say="'+esc(text)+'" aria-label="Vorlesen" title="Vorlesen">'+ICON_SAY+'</button>':""}
+function stopSay(){if(TTS){speechSynthesis.cancel();document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"))}}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-say]");if(!b)return;
+  const ss=window.speechSynthesis;
+  if(b.classList.contains("on")){stopSay();return}
+  stopSay();
+  const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang="de-DE";u.rate=0.9;
+  const v=ss.getVoices().find(v=>/^de/i.test(v.lang));if(v)u.voice=v;
+  u.onend=u.onerror=()=>b.classList.remove("on");
+  b.classList.add("on");ss.speak(u);
+});
+function questionSpeech(q,opts){return q.frage+" "+opts.map((o,i)=>"Antwort "+LETTERS[i]+": "+o).join(". ")+"."}
+
+/* ---------- Ansichten ---------- */
+const view=html=>{stopSay();$("#app").innerHTML=html;window.scrollTo(0,0)};
+let ME=null; // aktuelle Kinder-PIN
+
+function showLock(){
+  $("#who").textContent="";
+  view('<div class="card"><h2>Diese Seite ist nur für die Schule</h2><p>Die Übungen und der Re-Test laufen nur auf den Schulgeräten. Bitte frage deine Lehrkraft.</p>'+
+    '<details><summary class="muted">Für die Lehrkraft: Gerät freischalten</summary><div class="row" style="margin-top:10px"><input id="tpin" type="password" inputmode="numeric" maxlength="8" placeholder="Lehrkraft-PIN" style="font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--line);width:180px"><button class="btn" id="tgo">Freischalten</button></div><p class="err" id="terr"></p></details></div>');
+  $("#tgo").onclick=async()=>{if(await teacherOk($("#tpin").value.trim())){try{localStorage.setItem(LS_UNLOCK,"1")}catch(e){}showLogin()}else $("#terr").textContent="Die PIN stimmt nicht."};
+}
+
+function keypad(title,len,onDone,extra){
+  let v="";
+  const draw=()=>{$("#pinbox").innerHTML=Array.from({length:len},(_,i)=>'<span>'+(v[i]?"•":"")+'</span>').join("")};
+  view('<div class="card" style="text-align:center"><h2>'+title+'</h2><div class="pinbox" id="pinbox"></div><p class="err" id="perr"></p>'+
+    '<div class="keypad">'+[1,2,3,4,5,6,7,8,9].map(n=>'<button data-k="'+n+'">'+n+'</button>').join("")+'<button class="wide" data-k="del">Löschen</button><button data-k="0">0</button><button class="wide" data-k="ok">OK</button></div>'+(extra||"")+'</div>');
+  draw();
+  $("#app").querySelector(".keypad").onclick=e=>{const k=e.target.closest("button")?.dataset.k;if(!k)return;$("#perr").textContent="";
+    if(k==="del")v=v.slice(0,-1);else if(k==="ok"){if(v.length===len)onDone(v,msg=>{$("#perr").textContent=msg;v="";draw()});}else if(v.length<len)v+=k;draw();
+    if(v.length===len&&k!=="ok"&&k!=="del")onDone(v,msg=>{$("#perr").textContent=msg;v="";draw()});};
+}
+
+function showLogin(){
+  ME=null;$("#who").textContent="";
+  keypad("Gib deine PIN ein",3,(v,fail)=>{if(PINS.kinder[v]){ME=v;showHome()}else fail("Diese PIN gibt es nicht. Versuche es noch einmal.")},
+    '<p style="margin-top:22px"><button class="btn secondary small" id="tbtn">Lehrkraft</button></p>');
+  $("#tbtn").onclick=showTeacherLogin;
+}
+
+function areaTitle(id){return id+" · "+CONTENT.bereiche[id].titel}
+function myAreas(){return PINS.kinder[ME].bereiche.slice().sort()}
+
+function showHome(){
+  const k=PINS.kinder[ME],r=rec(ME);
+  $("#who").innerHTML='PIN '+ME+' <button class="btn secondary small" id="logout" style="margin-left:8px">Abmelden</button>';
+  $("#logout").onclick=showLogin;
+  const rt=r.retest;
+  let rtCard;
+  if(rt&&rt.submittedAt)rtCard='<p>Du hast den Re-Test am '+fmtTime(rt.submittedAt)+' abgegeben. Gut gemacht!</p>';
+  else if(!retestOpen())rtCard='<p>Der Re-Test ist ab <b>'+fmtDate(PINS.start)+'</b> hier freigeschaltet. Bis dahin kannst du üben.</p>';
+  else rtCard='<p>Der Re-Test ist freigeschaltet. Er hat '+myAreas().length*5+' Aufgaben zum Steppenzebra.</p><button class="btn rust" id="rtgo">'+(rt?"Re-Test fortsetzen":"Re-Test starten")+'</button>';
+  view('<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Deine Übungen</h2>'+(k.pflicht?'<span class="badge rust">Re-Test: Pflicht</span>':'<span class="badge">Re-Test: freiwillig</span>')+'</div>'+
+    '<p class="muted" style="margin:.4em 0 0">Hier übst du die Bereiche, die du noch sicherer können sollst. Lies zuerst die Merkkarte, dann übe.</p></div>'+
+    myAreas().map(id=>{const p=(r.practice[id]||{});return '<div class="card area"><h3>'+esc(areaTitle(id))+'</h3><p class="muted" style="margin:0 0 10px">'+(p.rounds?'Geübt: '+p.rounds+'× · beste Runde: '+p.best+' von '+CONTENT.bereiche[id].uebung.length:'Noch nicht geübt')+'</p><div class="row"><button class="btn secondary" data-merk="'+id+'">Merkkarte</button><button class="btn" data-ueb="'+id+'">Üben</button></div></div>'}).join("")+
+    '<div class="card" style="border-left:7px solid var(--rust)"><h3>Re-Test</h3>'+rtCard+'</div>');
+  $("#app").querySelectorAll("[data-merk]").forEach(b=>b.onclick=()=>showMerk(b.dataset.merk));
+  $("#app").querySelectorAll("[data-ueb]").forEach(b=>b.onclick=()=>startPractice(b.dataset.ueb));
+  const g=$("#rtgo");if(g)g.onclick=()=>rt?showRetestQ(0):showRetestIntro();
+}
+
+function showMerk(id){
+  const b=CONTENT.bereiche[id];
+  view('<div class="card"><h2>Merkkarte: '+esc(areaTitle(id))+'</h2>'+
+    b.merk.map(m=>'<div class="block">'+sayBtn(m)+'<div class="txt">'+esc(m)+'</div></div>').join("")+
+    '<div class="block">'+sayBtn("Beispiel: "+b.beispiel)+'<div class="txt"><b>Beispiel:</b> '+esc(b.beispiel)+'</div></div></div>'+
+    '<div class="row"><button class="btn secondary" id="back">Zurück</button><button class="btn" id="go">Jetzt üben</button></div>');
+  $("#back").onclick=showHome;$("#go").onclick=()=>startPractice(id);
+}
+
+function itemsFor(id,kind){
+  let items=CONTENT.bereiche[id][kind];
+  if(id==="K6"&&PINS.kinder[ME]&&PINS.kinder[ME].lrs){const p=items.filter(x=>x.punkt);if(p.length>=2)items=p}
+  return items;
+}
+
+let PR=null;
+function startPractice(id){
+  const items=shuffle(itemsFor(id,"uebung")).map(q=>({q,opts:shuffle(q.antworten)}));
+  PR={id,items,i:0,score:0};showPracticeQ();
+}
+function showPracticeQ(){
+  const {id,items,i}=PR,it=items[i];
+  view('<div class="card"><div class="row" style="justify-content:space-between"><span class="badge">'+esc(areaTitle(id))+'</span><span class="muted">Aufgabe '+(i+1)+' von '+items.length+'</span></div>'+
+    '<div class="block">'+sayBtn(questionSpeech(it.q,it.opts))+'<div class="txt q">'+esc(it.q.frage)+'</div></div>'+
+    '<div class="opts">'+it.opts.map((o,k)=>'<button class="opt" data-k="'+k+'"><b>'+LETTERS[k]+'</b><span>'+esc(o)+'</span></button>').join("")+'</div><div id="fb"></div></div>');
+  let done=false;
+  $("#app").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(done)return;const k=+b.dataset.k,right=it.opts[k]===it.q.antworten[it.q.richtig];
+    b.classList.add(right?"right":"wrong");
+    if(right){done=true;if(!it.tried)PR.score++;
+      $("#fb").innerHTML='<div class="feedback ok">Richtig! '+esc(it.q.warum)+'</div><div class="row" style="margin-top:12px"><button class="btn" id="next">'+(i+1<items.length?"Weiter":"Fertig")+'</button></div>';
+      $("#next").onclick=()=>{PR.i++;PR.i<items.length?showPracticeQ():showPracticeEnd()};
+    }else{it.tried=true;$("#fb").innerHTML='<div class="feedback no">Noch nicht. Lies die Aufgabe noch einmal und versuche es erneut.</div>'}
+  });
+}
+function showPracticeEnd(){
+  const r=rec(ME),p=r.practice[PR.id]||{rounds:0,best:0,log:[]};
+  p.rounds++;p.best=Math.max(p.best,PR.score);p.log=(p.log||[]).concat([{t:Date.now(),score:PR.score,of:PR.items.length}]).slice(-20);
+  r.practice[PR.id]=p;save();
+  view('<div class="card"><h2>Geschafft!</h2><p>Beim ersten Versuch richtig: <b>'+PR.score+' von '+PR.items.length+'</b>.</p><p class="muted">Du kannst noch einmal üben oder einen anderen Bereich wählen.</p><div class="row"><button class="btn secondary" id="again">Noch einmal</button><button class="btn" id="home">Zur Übersicht</button></div></div>');
+  const id=PR.id;$("#again").onclick=()=>startPractice(id);$("#home").onclick=showHome;
+}
+
+/* ---------- Re-Test ---------- */
+function interviewHTML(){
+  const iv=CONTENT.interview;
+  return '<h3>'+esc(iv.titel)+'</h3><div class="block">'+sayBtn(iv.einleitung)+'<div class="txt"><i>'+esc(iv.einleitung)+'</i></div></div>'+
+    iv.paare.map(([f,a])=>'<div class="block">'+sayBtn(f+" "+a)+'<div class="txt"><b>'+esc(f)+'</b><br>'+esc(a)+'</div></div>').join("")+
+    '<p class="muted" style="font-size:.8rem;margin:.6em 0 0">'+esc(iv.hinweis)+'</p>';
+}
+function showRetestIntro(){
+  const intro="Im Re-Test liest du ein Interview über das Steppenzebra. Danach beantwortest du "+myAreas().length*5+" Aufgaben. Bei jeder Aufgabe ist genau eine Antwort richtig. Du kannst das Interview jederzeit wieder öffnen. Du gibst den Re-Test nur einmal ab.";
+  view('<div class="card"><h2>Re-Test</h2><div class="block">'+sayBtn(intro)+'<div class="txt">'+esc(intro)+'</div></div></div>'+
+    '<div class="row"><button class="btn secondary" id="back">Zurück</button><button class="btn rust" id="go">Los geht’s</button></div>');
+  $("#back").onclick=showHome;
+  $("#go").onclick=()=>{const r=rec(ME);
+    const order=[];myAreas().forEach(id=>itemsFor(id,"retest").forEach((q,qi)=>order.push({id,qi,opts:shuffle(q.antworten)})));
+    r.retest={startedAt:Date.now(),order,answers:{},submittedAt:null};save();showInterview()};
+}
+function showInterview(){
+  view('<div class="card">'+interviewHTML()+'</div><div class="row"><button class="btn" id="go">Zu den Aufgaben</button></div>');
+  $("#go").onclick=()=>showRetestQ(0);
+}
+function rtItem(o){return itemsFor(o.id,"retest")[o.qi]}
+function showRetestQ(i){
+  const rt=rec(ME).retest,o=rt.order[i],q=rtItem(o),ans=rt.answers[i];
+  view('<div class="progress">'+rt.order.map((_,k)=>'<i class="'+(rt.answers[k]!=null?"done ":"")+(k===i?"cur":"")+'" data-go="'+k+'">'+(k+1)+'</i>').join("")+'</div>'+
+    '<details class="iv"><summary>Interview ansehen</summary>'+interviewHTML()+'</details>'+
+    '<div class="card"><div class="row" style="justify-content:space-between"><span class="badge">Aufgabe '+(i+1)+' von '+rt.order.length+'</span></div>'+
+    '<div class="block">'+sayBtn(questionSpeech(q,o.opts))+'<div class="txt q">'+esc(q.frage)+'</div></div>'+
+    '<div class="opts">'+o.opts.map((t,k)=>'<button class="opt'+(ans===k?" sel":"")+'" data-k="'+k+'"><b>'+LETTERS[k]+'</b><span>'+esc(t)+'</span></button>').join("")+'</div></div>'+
+    '<div class="row"><button class="btn secondary" id="prev"'+(i===0?" disabled":"")+'>Zurück</button>'+(i+1<rt.order.length?'<button class="btn" id="next">Weiter</button>':'<button class="btn rust" id="fin">Abgeben</button>')+'</div>');
+  $("#app").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{rt.answers[i]=+b.dataset.k;save();$("#app").querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b));$("#app").querySelector('[data-go="'+i+'"]').classList.add("done")});
+  $("#app").querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>showRetestQ(+x.dataset.go));
+  $("#prev").onclick=()=>showRetestQ(i-1);
+  if($("#next"))$("#next").onclick=()=>showRetestQ(i+1);
+  if($("#fin"))$("#fin").onclick=()=>showSubmit();
+}
+function showSubmit(){
+  const rt=rec(ME).retest,open=rt.order.map((_,k)=>k).filter(k=>rt.answers[k]==null);
+  view('<div class="card"><h2>Abgeben?</h2>'+(open.length?'<p>Du hast noch <b>'+open.length+'</b> Aufgabe(n) nicht beantwortet: '+open.map(k=>k+1).join(", ")+'.</p>':'<p>Du hast alle Aufgaben beantwortet.</p>')+
+    '<p>Nach dem Abgeben kannst du nichts mehr ändern.</p><div class="row"><button class="btn secondary" id="back">Noch einmal prüfen</button><button class="btn rust" id="ok">Ja, abgeben</button></div></div>');
+  $("#back").onclick=()=>showRetestQ(open.length?open[0]:0);
+  $("#ok").onclick=()=>{rt.submittedAt=Date.now();save();showDone()};
+}
+function evaluate(pin){
+  const rt=rec(pin).retest;const by={};
+  rt.order.forEach((o,k)=>{const q=itemsFor2(pin,o.id)[o.qi],a=rt.answers[k],ok=a!=null&&o.opts[a]===q.antworten[q.richtig];by[o.id]=by[o.id]||{n:0,r:0};by[o.id].n++;if(ok)by[o.id].r++});
+  Object.values(by).forEach(v=>v.gesichert=v.r>v.n/2);return by;
+}
+function itemsFor2(pin,id){const keep=ME;ME=pin;const it=itemsFor(id,"retest");ME=keep;return it}
+function showDone(){
+  const by=evaluate(ME);
+  view('<div class="card"><h2>Abgegeben!</h2><p>Danke. Herr Wegemann schaut sich deinen Re-Test an.</p>'+
+    Object.entries(by).map(([id,v])=>'<p><span class="badge '+(v.gesichert?"ok":"rust")+'">'+(v.gesichert?"gesichert":"weiter üben")+'</span> '+esc(areaTitle(id))+'</p>').join("")+
+    '<div class="row"><button class="btn secondary" id="pdf">PDF speichern</button><button class="btn" id="home">Fertig</button></div><p class="muted" style="font-size:.85rem">Beim PDF wählst du im Druckfenster „Als PDF speichern“.</p></div>');
+  $("#pdf").onclick=()=>printReport(ME);$("#home").onclick=showLogin;
+}
+
+/* ---------- PDF-Bericht ---------- */
+function printReport(pin){
+  const r=rec(pin),rt=r.retest,k=PINS.kinder[pin];
+  let h='<h1>Re-Test Zootiere · PIN '+esc(pin)+'</h1><p>Re-Test-Bereiche: '+k.bereiche.slice().sort().map(id=>esc(areaTitle(id))).join(" · ")+(k.lrs?' · Nachteilsausgleich Rechtschreibung':'')+(k.pflicht?' · <b>Pflicht</b>':' · freiwillig')+'</p>';
+  if(rt&&rt.startedAt){
+    const end=rt.submittedAt||Date.now(),min=Math.round((end-rt.startedAt)/60000);
+    h+='<p>Begonnen: '+fmtTime(rt.startedAt)+' · '+(rt.submittedAt?'Abgegeben: '+fmtTime(rt.submittedAt):'<b>noch nicht abgegeben</b>')+' · Dauer: '+min+' Min.</p>';
+    const by=evaluate(pin);
+    h+='<h2>Ergebnis je Bereich (gesichert ab mehr als der Hälfte richtig)</h2><table><tr><th>Bereich</th><th>richtig</th><th>Ergebnis</th></tr>'+
+      Object.entries(by).map(([id,v])=>'<tr><td>'+esc(areaTitle(id))+'</td><td>'+v.r+' von '+v.n+'</td><td>'+(v.gesichert?'<span class="r">gesichert</span>':'<span class="f">noch nicht gesichert</span>')+'</td></tr>').join("")+'</table>';
+    h+='<h2>Antworten</h2><table><tr><th>Nr.</th><th>Bereich</th><th>Aufgabe</th><th>Gewählt</th><th>Richtig</th><th></th></tr>'+
+      rt.order.map((o,i)=>{const q=itemsFor2(pin,o.id)[o.qi],a=rt.answers[i],ch=a!=null?o.opts[a]:"– keine Antwort –",right=q.antworten[q.richtig],ok=ch===right;
+        return '<tr><td>'+(i+1)+'</td><td>'+o.id+'</td><td>'+esc(q.frage)+'</td><td>'+esc(ch)+'</td><td>'+esc(right)+'</td><td>'+(ok?'<span class="r">✓</span>':'<span class="f">✗</span>')+'</td></tr>'}).join("")+'</table>';
+  }else h+='<p><b>Der Re-Test wurde noch nicht begonnen.</b></p>';
+  const pr=r.practice||{};
+  h+='<h2>Bearbeitete Übungen</h2>'+(Object.keys(pr).length?'<table><tr><th>Bereich</th><th>Runden</th><th>beste Runde</th><th>Verlauf (Datum: richtig beim ersten Versuch)</th></tr>'+
+    Object.entries(pr).map(([id,p])=>'<tr><td>'+esc(areaTitle(id))+'</td><td>'+p.rounds+'</td><td>'+p.best+' von '+CONTENT.bereiche[id].uebung.length+'</td><td>'+(p.log||[]).map(l=>fmtTime(l.t)+': '+l.score+'/'+l.of).join("<br>")+'</td></tr>').join("")+'</table>':'<p>Keine Übungen auf diesem Gerät.</p>');
+  h+='<p style="margin-top:14px;font-size:8.5pt;color:#555">Erstellt am '+fmtTime(Date.now())+' auf diesem Gerät. Die Daten liegen nur im Browserspeicher dieses Geräts.</p>';
+  $("#report").innerHTML=h;setTimeout(()=>window.print(),50);
+}
+
+/* ---------- Lehrkraft ---------- */
+function showTeacherLogin(){
+  view('<div class="card"><h2>Lehrkraft</h2><div class="row"><input id="tpin" type="password" inputmode="numeric" maxlength="8" placeholder="Lehrkraft-PIN" style="font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--line);width:180px"><button class="btn" id="tgo">Weiter</button><button class="btn secondary" id="back">Zurück</button></div><p class="err" id="terr"></p></div>');
+  $("#tpin").focus();$("#back").onclick=showLogin;
+  const go=async()=>{if(await teacherOk($("#tpin").value.trim()))showTeacher();else $("#terr").textContent="Die PIN stimmt nicht."};
+  $("#tgo").onclick=go;$("#tpin").onkeydown=e=>{if(e.key==="Enter")go()};
+}
+function showTeacher(){
+  $("#who").innerHTML='Lehrkraft <button class="btn secondary small" id="logout" style="margin-left:8px">Beenden</button>';$("#logout").onclick=showLogin;
+  const rows=Object.keys(PINS.kinder).sort().map(pin=>{const k=PINS.kinder[pin],r=DB[pin],rt=r&&r.retest;const pr=r?Object.values(r.practice||{}).reduce((a,p)=>a+p.rounds,0):0;
+    let st=rt&&rt.submittedAt?'abgegeben '+fmtTime(rt.submittedAt):rt?'begonnen':'–';
+    if(rt&&rt.submittedAt){const by=evaluate(pin);st+=' · '+Object.entries(by).map(([id,v])=>id+' '+v.r+'/'+v.n).join(", ")}
+    return '<tr><td><b>'+pin+'</b></td><td>'+k.bereiche.slice().sort().join(", ")+(k.lrs?" · LRS":"")+'</td><td>'+pr+'</td><td>'+st+'</td><td class="row"><button class="btn small" data-pdf="'+pin+'">PDF</button>'+(rt?'<button class="btn secondary small" data-reset="'+pin+'">Re-Test zurücksetzen</button>':'')+'</td></tr>'}).join("");
+  view('<div class="card"><h2>Übersicht auf diesem Gerät</h2><p class="muted">Re-Test freigeschaltet ab '+fmtDate(PINS.start)+(retestOpen()?' (jetzt offen)':' (noch geschlossen)')+'. Die Daten liegen nur auf diesem Gerät.</p>'+
+    '<table><tr><th>PIN</th><th>Bereiche</th><th>Übungsrunden</th><th>Re-Test</th><th></th></tr>'+rows+'</table></div>'+
+    '<div class="card"><h3>Vorschau</h3><p class="muted">Interview und alle Re-Test-Aufgaben ansehen, ohne etwas zu speichern.</p><button class="btn secondary" id="prev">Re-Test-Vorschau</button></div>'+
+    '<div class="card"><h3>Gerät</h3><button class="btn secondary" id="lock">Gerät wieder sperren</button></div>');
+  $("#app").querySelectorAll("[data-pdf]").forEach(b=>b.onclick=()=>printReport(b.dataset.pdf));
+  $("#app").querySelectorAll("[data-reset]").forEach(b=>b.onclick=()=>{if(confirm("Re-Test für PIN "+b.dataset.reset+" wirklich zurücksetzen? Die Antworten gehen verloren.")){rec(b.dataset.reset).retest=null;save();showTeacher()}});
+  $("#lock").onclick=()=>{try{localStorage.removeItem(LS_UNLOCK)}catch(e){}showLock()};
+  $("#prev").onclick=showPreview;
+}
+function showPreview(){
+  view('<div class="card">'+interviewHTML()+'</div>'+AREAS.map(id=>'<div class="card"><h3>'+esc(areaTitle(id))+'</h3>'+CONTENT.bereiche[id].retest.map((q,i)=>'<div class="block">'+sayBtn(questionSpeech(q,q.antworten))+'<div class="txt"><b>'+(i+1)+'. '+esc(q.frage)+'</b><br>'+q.antworten.map((a,k)=>(k===q.richtig?'✓ ':'· ')+esc(a)).join("<br>")+'</div></div>').join("")+'</div>').join("")+
+    '<button class="btn" id="back">Zurück</button>');
+  $("#back").onclick=showTeacher;
+}
+
+/* ---------- Start ---------- */
+unlocked()?showLogin():showLock();
+</script>
+</body>
+</html>
