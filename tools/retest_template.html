@@ -36,8 +36,11 @@ h3{font-size:1.1rem;margin:.2em 0 .5em}
 .badge.ok{background:var(--sage-ghost);color:var(--sage-dark)}
 .say{border:1px solid var(--line);background:#fff;border-radius:10px;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;color:var(--slate)}
 .say svg{width:22px;height:22px}
+.sayhint{flex-basis:100%;font-size:.9em;color:var(--rust-dark);background:var(--rust-ghost);border-radius:8px;padding:6px 10px;margin-top:6px}
+.notice{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--slate-ghost);border-left:6px solid var(--slate);border-radius:10px;padding:10px 12px;margin:6px 0 4px}
+.notice .txt{flex:1;line-height:1.45}
 .say.on{background:var(--slate);color:#fff;border-color:var(--slate)}
-.block{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.block{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
 .block:last-child{border-bottom:0}
 .block .txt{flex:1}
 .block .q{font-weight:700}
@@ -101,17 +104,43 @@ const LETTERS="ABCD";
 const TTS="speechSynthesis" in window;
 const ICON_SAY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
 function sayBtn(text){return TTS?'<button class="say" type="button" data-say="'+esc(text)+'" aria-label="Vorlesen" title="Vorlesen">'+ICON_SAY+'</button>':""}
-function stopSay(){if(TTS){speechSynthesis.cancel();document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"))}}
+function stopSay(){if(TTS){clearTimeout(SAY_TIMER);SAY_Q=[];speechSynthesis.cancel();document.querySelectorAll(".say.on").forEach(x=>x.classList.remove("on"))}}
+/* Mobil robust: Stimmen nachladen, Text in Sätze teilen (Chrome bricht lange Texte ab),
+   Utterances festhalten (sonst räumt Chrome sie weg), nach cancel() kurz warten (Android),
+   erste Ausgabe direkt im Tipp (iOS), Hinweis wenn nichts startet. */
+let VOICES=[],SAY_Q=[],SAY_TIMER=null;
+function loadVoices(){if(TTS)VOICES=speechSynthesis.getVoices()||[]}
+if(TTS){loadVoices();try{speechSynthesis.addEventListener("voiceschanged",loadVoices)}catch(e){speechSynthesis.onvoiceschanged=loadVoices}}
+function deVoice(){const de=VOICES.filter(v=>/^de([-_]|$)/i.test(v.lang||""));
+  return de.find(v=>/de[-_]DE/i.test(v.lang)&&v.localService)||de.find(v=>/de[-_]DE/i.test(v.lang))||de[0]||null}
+function chunks(t){const parts=String(t).replace(/\s+/g," ").trim().match(/[^.!?:;]+[.!?:;]*["“”»«]?\s*/g)||[t];const out=[];let cur="";
+  parts.forEach(p=>{if((cur+p).length>180&&cur){out.push(cur.trim());cur=p}else cur+=p});if(cur.trim())out.push(cur.trim());return out}
+function sayHint(b,msg){const blk=b.closest(".block")||b.parentElement;if(!blk||blk.querySelector(".sayhint"))return;
+  const d=document.createElement("div");d.className="sayhint";d.textContent=msg;blk.appendChild(d);setTimeout(()=>d.remove(),9000)}
+function speakNow(b,text){
+  const ss=window.speechSynthesis;try{ss.resume()}catch(e){}
+  const v=deVoice();let started=false;
+  SAY_Q=chunks(text).map((c,i,a)=>{const u=new SpeechSynthesisUtterance(c);u.lang=v?v.lang.replace("_","-"):"de-DE";if(v)u.voice=v;u.rate=0.9;u.volume=1;
+    u.onstart=()=>{started=true};
+    if(i===a.length-1)u.onend=()=>{b.classList.remove("on");SAY_Q=[]};
+    u.onerror=ev=>{if(ev&&(ev.error==="interrupted"||ev.error==="canceled"))return;b.classList.remove("on");SAY_Q=[];
+      sayHint(b,"Vorlesen klappt auf diesem Gerät gerade nicht ("+(ev&&ev.error||"Fehler")+").")};
+    return u});
+  b.classList.add("on");SAY_Q.forEach(u=>ss.speak(u));
+  clearTimeout(SAY_TIMER);
+  SAY_TIMER=setTimeout(()=>{if(!started&&!ss.speaking&&b.classList.contains("on")){b.classList.remove("on");
+    sayHint(b,"Es ist nichts zu hören? Lautstärke prüfen, Stummschalter aus, und in den Einstellungen eine deutsche Sprachausgabe einrichten.")}},2500);
+}
 document.addEventListener("click",e=>{
-  const b=e.target.closest("[data-say]");if(!b)return;
+  const b=e.target.closest("[data-say]");if(!b||!TTS)return;
   const ss=window.speechSynthesis;
   if(b.classList.contains("on")){stopSay();return}
+  const busy=ss.speaking||ss.pending;
   stopSay();
-  const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang="de-DE";u.rate=0.9;
-  const v=ss.getVoices().find(v=>/^de/i.test(v.lang));if(v)u.voice=v;
-  u.onend=u.onerror=()=>b.classList.remove("on");
-  b.classList.add("on");ss.speak(u);
+  if(!VOICES.length)loadVoices();
+  if(busy)setTimeout(()=>speakNow(b,b.dataset.say),150);else speakNow(b,b.dataset.say);
 });
+const NOTICE="Gut zu wissen: Der Re-Test ist keine Klassenarbeit. Er zählt nur für die sonstige Mitarbeit. Ziel ist, dass du die Grundlagen sicher kannst.";
 function questionSpeech(q,opts){return q.frage+" "+opts.map((o,i)=>"Antwort "+LETTERS[i]+": "+o).join(". ")+"."}
 
 /* ---------- Ansichten ---------- */
@@ -125,10 +154,10 @@ function showLock(){
   $("#tgo").onclick=async()=>{if(await teacherOk($("#tpin").value.trim())){try{localStorage.setItem(LS_UNLOCK,"1")}catch(e){}showLogin()}else $("#terr").textContent="Die PIN stimmt nicht."};
 }
 
-function keypad(title,len,onDone,extra){
+function keypad(title,len,onDone,extra,intro){
   let v="";
   const draw=()=>{$("#pinbox").innerHTML=Array.from({length:len},(_,i)=>'<span>'+(v[i]?"•":"")+'</span>').join("")};
-  view('<div class="card" style="text-align:center"><h2>'+title+'</h2><div class="pinbox" id="pinbox"></div><p class="err" id="perr"></p>'+
+  view('<div class="card" style="text-align:center"><h2>'+title+'</h2>'+(intro||"")+'<div class="pinbox" id="pinbox"></div><p class="err" id="perr"></p>'+
     '<div class="keypad">'+[1,2,3,4,5,6,7,8,9].map(n=>'<button data-k="'+n+'">'+n+'</button>').join("")+'<button class="wide" data-k="del">Löschen</button><button data-k="0">0</button><button class="wide" data-k="ok">OK</button></div>'+(extra||"")+'</div>');
   draw();
   $("#app").querySelector(".keypad").onclick=e=>{const k=e.target.closest("button")?.dataset.k;if(!k)return;$("#perr").textContent="";
@@ -139,7 +168,8 @@ function keypad(title,len,onDone,extra){
 function showLogin(){
   ME=null;$("#who").textContent="";
   keypad("Gib deine PIN ein",3,(v,fail)=>{if(PINS.kinder[v]){ME=v;showHome()}else fail("Diese PIN gibt es nicht. Versuche es noch einmal.")},
-    '<p style="margin-top:22px"><button class="btn secondary small" id="tbtn">Lehrkraft</button></p>');
+    '<p style="margin-top:22px"><button class="btn secondary small" id="tbtn">Lehrkraft</button></p>',
+    '<div class="notice">'+sayBtn(NOTICE)+'<div class="txt"><b>Gut zu wissen:</b> Der Re-Test ist <b>keine Klassenarbeit</b>. Er zählt nur für die <b>sonstige Mitarbeit</b>. Ziel ist, dass du die <b>Grundlagen sicher kannst</b>.</div></div>');
   $("#tbtn").onclick=showTeacherLogin;
 }
 
